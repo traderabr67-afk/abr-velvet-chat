@@ -3,348 +3,308 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ABR VelvetLounge</title>
-  <link rel="manifest" href="manifest.json" />
+  <title>ABR Lounge</title>
   <style>
     :root {
-      --bg: #060509;
-      --panel: rgba(16, 12, 26, 0.82);
-      --panel2: rgba(28, 22, 44, 0.86);
-      --gold: #f0c978;
-      --gold-deep: #b88732;
-      --rose: #ff4f8b;
-      --ink: #faf6ff;
-      --muted: #b6aac8;
-      --line: rgba(240, 201, 120, 0.25);
+      --bg: #f3f6fc;
+      --card: #ffffff;
+      --ink: #172033;
+      --muted: #68738d;
+      --primary: #1eb4ff;
+      --primary-dark: #0a84d6;
+      --gold: #d99b16;
+      --rose: #ff4d88;
+      --ok: #16a34a;
+      --line: #e4eaf5;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body {
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--ink);
-      overflow-x: hidden;
-    }
+    body { background: var(--bg); color: var(--ink); min-height: 100vh; padding-bottom: 82px; }
 
-    /* Romantic Login Backdrop */
-    .login-screen {
-      position: relative;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      background:
-        linear-gradient(180deg, rgba(6,5,9,0.55), rgba(6,5,9,0.92)),
-        url("https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat;
-    }
-    .login-screen::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 25%, rgba(255,79,139,0.22), transparent 55%),
-                  radial-gradient(circle at 80% 85%, rgba(240,201,120,0.18), transparent 50%);
-      pointer-events: none;
-    }
-    .login-card {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 430px;
-      padding: 32px 26px;
-      border-radius: 28px;
-      background: rgba(14, 11, 22, 0.78);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--line);
-      box-shadow: 0 30px 90px rgba(0,0,0,0.75);
-      text-align: center;
-    }
-    .abr-seal {
-      width: 78px;
-      height: 78px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1.35rem;
-      letter-spacing: 1.5px;
-      color: #161006;
-      background: linear-gradient(135deg, #fff0c2, var(--gold), var(--gold-deep));
-      box-shadow: 0 0 36px rgba(240, 201, 120, 0.35);
-    }
-    .login-card h1 { font-size: 1.7rem; letter-spacing: 0.6px; color: var(--gold); }
-    .login-card p { color: var(--muted); font-size: 0.9rem; margin: 8px 0 22px; line-height: 1.5; }
-    .field { text-align: left; margin-bottom: 14px; }
-    .field label { display: block; font-size: 0.78rem; color: var(--gold); margin-bottom: 6px; }
-    .field input {
-      width: 100%;
-      padding: 13px 15px;
-      border-radius: 15px;
-      border: 1px solid var(--line);
-      background: rgba(9, 7, 14, 0.85);
-      color: var(--ink);
-      font-size: 0.95rem;
-      outline: none;
-    }
-    .field input:focus { border-color: var(--rose); }
-    .btn-enter {
-      width: 100%;
-      margin-top: 6px;
-      padding: 14px;
-      border: none;
-      border-radius: 16px;
-      font-size: 1rem;
-      font-weight: 700;
-      color: #fff;
-      cursor: pointer;
-      background: linear-gradient(135deg, var(--rose), #b92b63 55%, var(--gold-deep));
-      box-shadow: 0 12px 30px rgba(255, 79, 139, 0.3);
-    }
+    /* Auth */
+    .auth-wrap { min-height: 100vh; display: grid; place-items: center; padding: 18px; background: linear-gradient(180deg, #dcf3ff 0%, #f3f6fc 60%); }
+    .auth-card { width: 100%; max-width: 410px; background: var(--card); border-radius: 24px; padding: 24px; border: 1px solid var(--line); box-shadow: 0 18px 45px rgba(23,32,51,0.09); }
+    .logo { width: 66px; height: 66px; border-radius: 22px; margin: 0 auto 12px; display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 1.2rem; background: linear-gradient(135deg, var(--primary), var(--rose)); }
+    .auth-card h1 { text-align: center; font-size: 1.45rem; }
+    .auth-card p { text-align: center; color: var(--muted); font-size: 0.88rem; margin: 6px 0 16px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: #eef3fb; padding: 4px; border-radius: 14px; margin-bottom: 14px; }
+    .tabs button { border: none; padding: 9px; border-radius: 11px; font-weight: 700; cursor: pointer; background: transparent; color: var(--muted); }
+    .tabs button.active { background: #fff; color: var(--ink); }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .field input { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--line); font-size: 0.94rem; outline: none; }
+    .btn { width: 100%; padding: 12px; border: none; border-radius: 14px; background: linear-gradient(90deg, var(--primary), var(--primary-dark)); color: #fff; font-weight: 800; cursor: pointer; }
+    .auth-err { margin-top: 10px; font-size: 0.82rem; color: #d62856; text-align: center; min-height: 18px; }
 
-    /* Main App Shell */
-    .app { display: none; min-height: 100vh; flex-direction: column; background: radial-gradient(circle at 15% 0%, rgba(255,79,139,0.14), transparent 45%), var(--bg); }
-    .app.active { display: flex; }
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--line);
-      background: var(--panel);
-      backdrop-filter: blur(14px);
-    }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-badge {
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-weight: 800;
-      color: #161006;
-      background: linear-gradient(135deg, var(--gold), var(--gold-deep));
-    }
-    .brand-meta h2 { font-size: 1.05rem; color: var(--gold); }
-    .brand-meta span { font-size: 0.78rem; color: var(--muted); }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
-    .btn {
-      padding: 9px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--panel2);
-      color: var(--ink);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn.primary { background: linear-gradient(135deg, var(--rose), #c3356c); border-color: transparent; }
-    .btn.danger { background: rgba(214, 48, 86, 0.25); border-color: #ff6b8b; }
+    /* App */
+    .app { display: none; max-width: 560px; margin: 0 auto; min-height: 100vh; }
+    .app.active { display: block; }
+    .topbar { position: sticky; top: 0; z-index: 15; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .topbar h2 { font-size: 1.12rem; font-weight: 800; }
+    .chips { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .pill { font-size: 0.74rem; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: #e8f7ff; color: var(--primary-dark); }
+    .pill.gold { background: #fff6df; color: #9a6700; }
+    .pill.owner { background: #ffe6ef; color: #b81d56; }
 
-    .workspace {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 260px 1fr 360px;
-      gap: 14px;
-      padding: 14px;
-      max-width: 1440px;
-      width: 100%;
-      margin: 0 auto;
-    }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      min-height: 440px;
-    }
-    .card-head {
-      padding: 13px 15px;
-      border-bottom: 1px solid rgba(255,255,255,0.07);
-      font-weight: 700;
-      color: var(--gold);
-      font-size: 0.92rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .page { display: none; padding: 14px; }
+    .page.active { display: block; }
+    .card { background: var(--card); border-radius: 18px; padding: 14px; border: 1px solid var(--line); margin-bottom: 12px; box-shadow: 0 6px 20px rgba(23,32,51,0.04); }
 
-    /* Rooms Sidebar */
-    .room-list { padding: 10px; display: flex; flex-direction: column; gap: 8px; flex: 1; overflow-y: auto; }
-    .room-item {
-      padding: 11px 13px;
-      border-radius: 14px;
-      border: 1px solid transparent;
-      background: rgba(255,255,255,0.03);
-      cursor: pointer;
-      text-align: left;
-      color: var(--ink);
-    }
-    .room-item.active { border-color: var(--gold); background: rgba(240,201,120,0.12); }
-    .room-create { display: flex; gap: 6px; padding: 10px; border-top: 1px solid rgba(255,255,255,0.07); }
-    .room-create input {
-      flex: 1;
-      padding: 9px 11px;
-      border-radius: 11px;
-      border: 1px solid var(--line);
-      background: #0b0912;
-      color: var(--ink);
-      font-size: 0.85rem;
-    }
+    .banner { padding: 16px; border-radius: 18px; color: #fff; background: linear-gradient(135deg, #1eb4ff, #7c4dff); margin-bottom: 12px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .box { padding: 12px; border-radius: 15px; border: 1px solid var(--line); background: #f9fbff; }
+    .btn-sm { padding: 8px 11px; border-radius: 11px; border: none; background: var(--primary); color: #fff; font-weight: 700; cursor: pointer; font-size: 0.8rem; }
+    .btn-gold { background: linear-gradient(90deg, #f5b82e, #d98200); color: #fff; }
+    .btn-rose { background: linear-gradient(90deg, #ff4d88, #d81b60); color: #fff; }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-mic.on { background: var(--ok); }
+    .btn-mic.off { background: #ef4444; }
 
-    /* Chat Area */
-    .messages { flex: 1; padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-    .msg {
-      max-width: 78%;
-      padding: 10px 14px;
-      border-radius: 16px;
-      background: var(--panel2);
-      border: 1px solid rgba(255,255,255,0.06);
-    }
-    .msg.mine { align-self: flex-end; background: linear-gradient(135deg, rgba(255,79,139,0.28), rgba(240,201,120,0.16)); border-color: rgba(255,79,139,0.45); }
-    .msg .who { font-size: 0.72rem; color: var(--gold); margin-bottom: 3px; }
-    .msg .body { font-size: 0.92rem; line-height: 1.4; word-break: break-word; }
-    .chat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid rgba(255,255,255,0.07); }
-    .chat-form input {
-      flex: 1;
-      padding: 11px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: #0b0912;
-      color: var(--ink);
-      outline: none;
-    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 11px 12px; border-radius: 14px; background: #f8faff; border: 1px solid var(--line); margin-bottom: 8px; }
+    .create-row, .chat-row, .yt-row { display: flex; gap: 8px; margin-top: 8px; }
+    .create-row input, .chat-row input, .yt-row input { flex: 1; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); font-size: 0.9rem; }
+    .stage { display: none; }
+    .stage.active { display: block; }
+    .topic-bar { padding: 9px 12px; border-radius: 12px; background: #eef6ff; color: var(--primary-dark); font-size: 0.83rem; font-weight: 700; margin: 8px 0; }
+    .gift-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+    .yt-wrap { aspect-ratio: 16/9; width: 100%; border-radius: 14px; overflow: hidden; background: #0b0d14; margin: 8px 0; }
+    .yt-wrap iframe { width: 100%; height: 100%; border: 0; }
+    .msgs { max-height: 230px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+    .msg { padding: 9px 12px; border-radius: 13px; background: #f1f5fc; font-size: 0.9rem; }
+    .msg.mine { background: #dff4ff; align-self: flex-end; }
+    .msg.gift { background: #fff4d6; border: 1px solid #f2c96b; }
+    .msg small { display: block; color: var(--muted); font-size: 0.72rem; margin-bottom: 2px; }
 
-    /* Stage: Call + YouTube Watch Party */
-    .stage-body { padding: 14px; display: flex; flex-direction: column; gap: 12px; flex: 1; overflow-y: auto; }
-    .media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    video {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: 14px;
-      background: #040307;
-      border: 1px solid var(--line);
-      object-fit: cover;
-    }
-    .yt-box { display: flex; gap: 6px; }
-    .yt-box input {
-      flex: 1;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: #0b0912;
-      color: var(--ink);
-      font-size: 0.85rem;
-    }
-    .player-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: #050408;
-    }
-    .player-wrap iframe { width: 100%; height: 100%; border: 0; }
-    .status-note { font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+    .me-top { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 900; font-size: 1.2rem; background: linear-gradient(135deg, var(--rose), var(--primary)); }
+    .item { display: flex; justify-content: space-between; align-items: center; padding: 11px 2px; border-bottom: 1px solid var(--line); font-size: 0.9rem; gap: 8px; }
+    .item:last-child { border-bottom: none; }
+    .req-card { padding: 10px 12px; border-radius: 13px; border: 1px solid var(--line); background: #fafcff; margin-bottom: 8px; font-size: 0.84rem; }
 
-    @media (max-width: 1080px) {
-      .workspace { grid-template-columns: 1fr; }
-      .card { min-height: 320px; }
-    }
+    .nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 560px; background: #fff; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 4px; z-index: 20; }
+    .nav button { border: none; background: transparent; color: var(--muted); font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .nav button.active { color: var(--primary-dark); }
   </style>
 </head>
 <body>
-  <!-- LOGIN SCREEN -->
-  <section class="login-screen" id="loginScreen">
-    <form class="login-card" id="loginForm">
-      <div class="abr-seal">ABR</div>
-      <h1>ABR VelvetLounge</h1>
-      <p>Private romantic lounge, rooms, voice &amp; video calls, and shared cinema nights.</p>
-      <div class="field">
-        <label for="userName">Display Name</label>
-        <input id="userName" type="text" placeholder="Enter your name" required maxlength="24" />
+  <!-- AUTH -->
+  <section class="auth-wrap" id="authWrap">
+    <div class="auth-card">
+      <div class="logo">ABR</div>
+      <h1>ABR Lounge</h1>
+      <p>Create your account with your own password or sign in.</p>
+      <div class="tabs">
+        <button type="button" id="tabSignup" class="active">Create Account</button>
+        <button type="button" id="tabLogin">Sign In</button>
       </div>
-      <div class="field">
-        <label for="passCode">Lounge Passcode</label>
-        <input id="passCode" type="password" placeholder="Enter private code" required />
-      </div>
-      <button class="btn-enter" type="submit">Enter Lounge</button>
-    </form>
+      <form id="authForm">
+        <div class="field" id="nameField">
+          <label>Display Name</label>
+          <input id="authName" type="text" placeholder="Your name" maxlength="24" required />
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input id="authEmail" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label>Password (your choice)</label>
+          <input id="authPass" type="password" minlength="6" placeholder="At least 6 characters" required />
+        </div>
+        <button class="btn" type="submit" id="authSubmit">Create Account</button>
+      </form>
+      <div class="auth-err" id="authErr"></div>
+    </div>
   </section>
 
-  <!-- MAIN LOUNGE -->
+  <!-- APP -->
   <div class="app" id="appShell">
-    <header>
-      <div class="brand">
-        <div class="brand-badge">ABR</div>
-        <div class="brand-meta">
-          <h2 id="activeRoomTitle">Velvet Suite</h2>
-          <span id="userBadge">Signed in</span>
-        </div>
-      </div>
-      <div class="toolbar">
-        <button class="btn primary" id="voiceCallBtn" type="button">Voice Call</button>
-        <button class="btn primary" id="videoCallBtn" type="button">Video Call</button>
-        <button class="btn danger" id="hangupBtn" type="button">End Call</button>
-        <button class="btn" id="logoutBtn" type="button">Sign Out</button>
+    <header class="topbar">
+      <h2 id="topTitle">Games</h2>
+      <div class="chips">
+        <span class="pill gold" id="coinBadge">0 Coins</span>
+        <span class="pill" id="usersBadge" style="display:none;">0 Users</span>
+        <span class="pill owner" id="roleBadge" style="display:none;">OWNER</span>
       </div>
     </header>
 
-    <main class="workspace">
-      <!-- ROOMS -->
-      <aside class="card">
-        <div class="card-head">Rooms</div>
-        <div class="room-list" id="roomList"></div>
-        <form class="room-create" id="roomForm">
-          <input id="newRoomInput" type="text" placeholder="New room name..." maxlength="24" required />
-          <button class="btn" type="submit">Add</button>
-        </form>
-      </aside>
+    <!-- 1. GAMES -->
+    <section class="page active" id="page-games">
+      <div class="banner">
+        <h3>ABR Games &amp; Coin Shop</h3>
+        <p style="font-size:0.86rem;opacity:0.95;margin-top:4px;">Claim daily coins, play games, or request a coin pack directly to Owner email.</p>
+      </div>
 
-      <!-- CHAT -->
-      <section class="card">
-        <div class="card-head">
-          <span>Live Room Chat</span>
-          <span style="font-size:0.75rem;color:var(--muted)" id="syncState">Connecting...</span>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <strong>Daily Check-In</strong>
+          <div style="font-size:0.78rem;color:var(--muted);">Get +100 free coins once every 24h</div>
         </div>
-        <div class="messages" id="messages"></div>
-        <form class="chat-form" id="chatForm">
-          <input id="chatInput" type="text" placeholder="Write a message..." autocomplete="off" required />
-          <button class="btn primary" type="submit">Send</button>
+        <button class="btn-sm btn-ok" onclick="claimDaily()">Claim +100</button>
+      </div>
+
+      <div class="grid2">
+        <div class="box">
+          <strong>Coin Flip</strong>
+          <p style="font-size:0.78rem;color:var(--muted);margin:5px 0;">Bet 50 → Win 100</p>
+          <button class="btn-sm btn-gold" onclick="playFlip()">Flip Coin</button>
+        </div>
+        <div class="box">
+          <strong>Lucky Dice</strong>
+          <p style="font-size:0.78rem;color:var(--muted);margin:5px 0;">Roll 5/6 → Win 150</p>
+          <button class="btn-sm" onclick="playDice()">Roll Dice</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px;">
+        <div style="font-weight:800;margin-bottom:8px;">Buy Coins (Sends Email to Owner)</div>
+        <div class="grid3">
+          <button class="btn-sm btn-gold" onclick="requestCoins(500, '$2')">500 Coins<br><small>$2</small></button>
+          <button class="btn-sm btn-gold" onclick="requestCoins(1200, '$4')">1200 Coins<br><small>$4</small></button>
+          <button class="btn-sm btn-rose" onclick="requestCoins(3000, '$9')">3000 Coins<br><small>$9</small></button>
+        </div>
+        <div id="gameResult" style="font-size:0.86rem;color:var(--muted);margin-top:10px;">Ready to play.</div>
+      </div>
+    </section>
+
+    <!-- 2. VOICE ROOM -->
+    <section class="page" id="page-rooms">
+      <div class="card">
+        <form class="create-row" id="createRoomForm">
+          <input id="roomNameInput" type="text" placeholder="Create new voice room..." maxlength="28" required />
+          <button class="btn-sm" type="submit">Create</button>
         </form>
-      </section>
+      </div>
 
-      <!-- CALL + YOUTUBE WATCH PARTY -->
-      <section class="card">
-        <div class="card-head">Call &amp; Cinema</div>
-        <div class="stage-body">
-          <div class="media-grid">
-            <video id="localVideo" autoplay muted playsinline></video>
-            <video id="remoteVideo" autoplay playsinline></video>
+      <div class="card stage" id="roomStage">
+        <div class="row" style="margin-bottom:6px;">
+          <div>
+            <strong id="activeRoomName">Room</strong>
+            <div style="font-size:0.76rem;color:var(--muted)" id="roomStatus">Mic muted</div>
           </div>
-          <div class="status-note" id="callStatus">Ready for voice or video call.</div>
-
-          <form class="yt-box" id="ytForm">
-            <input id="ytInput" type="url" placeholder="Paste YouTube link..." required />
-            <button class="btn" type="submit">Load</button>
-          </form>
-          <div class="player-wrap">
-            <iframe id="ytFrame" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-          </div>
-          <div class="status-note">
-            Synced with Firebase Firestore across rooms, messages, and shared YouTube cinema.
+          <div style="display:flex;gap:6px;">
+            <button class="btn-sm btn-mic off" id="micBtn" type="button">Mic Off</button>
+            <button class="btn-sm" style="background:#64748b" id="leaveRoomBtn" type="button">Leave</button>
           </div>
         </div>
-      </section>
-    </main>
+
+        <div class="topic-bar" id="roomTopic">Topic: Welcome to ABR Lounge</div>
+        <form class="create-row" id="topicForm" style="margin-top:0;">
+          <input id="topicInput" type="text" placeholder="Set room announcement / topic..." maxlength="80" required />
+          <button class="btn-sm" type="submit">Pin</button>
+        </form>
+
+        <div class="gift-bar">
+          <button class="btn-sm btn-rose" type="button" onclick="sendGift('Rose', 20)">Rose (20)</button>
+          <button class="btn-sm btn-gold" type="button" onclick="sendGift('Crown', 50)">Crown (50)</button>
+          <button class="btn-sm" type="button" onclick="sendGift('Diamond', 100)">Diamond (100)</button>
+        </div>
+
+        <form class="yt-row" id="ytForm">
+          <input id="ytInput" type="url" placeholder="Paste YouTube movie link..." required />
+          <button class="btn-sm" type="submit">Load Movie</button>
+        </form>
+        <div class="yt-wrap">
+          <iframe id="ytFrame" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <div class="msgs" id="roomMsgs"></div>
+        <form class="chat-row" id="roomChatForm">
+          <input id="roomMsgInput" type="text" placeholder="Chat in room..." required />
+          <button class="btn-sm" type="submit">Send</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:800;margin-bottom:8px;">Rooms List</div>
+        <div id="roomsList"></div>
+      </div>
+    </section>
+
+    <!-- 3. MESSAGE -->
+    <section class="page" id="page-messages">
+      <div class="card">
+        <div style="font-weight:800;margin-bottom:8px;">Lounge Chat</div>
+        <div class="msgs" id="dmMsgs"></div>
+        <form class="chat-row" id="dmForm">
+          <input id="dmInput" type="text" placeholder="Send message..." required />
+          <button class="btn-sm" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. DISCOVER / OWNER PANEL -->
+    <section class="page" id="page-discover">
+      <div class="card">
+        <div style="font-weight:800;margin-bottom:8px;">Discover ABR</div>
+        <div class="item"><span>Role</span><strong id="ownerStatus">Member</strong></div>
+        <div class="item"><span>Total Registered Users</span><strong id="totalUsersText">-</strong></div>
+        <div class="item"><span>Email Alerts</span><span>EmailJS + Mailto</span></div>
+      </div>
+
+      <div class="card" id="ownerPanel" style="display:none;">
+        <div style="font-weight:800;margin-bottom:8px;color:#b81d56;">Owner Controls</div>
+        <form class="create-row" id="grantCoinsForm" style="margin-top:0;margin-bottom:12px;">
+          <input id="grantUidInput" type="text" placeholder="User UID to gift coins..." required />
+          <input id="grantAmtInput" type="number" value="500" min="1" style="max-width:95px;" required />
+          <button class="btn-sm btn-rose" type="submit">Send</button>
+        </form>
+        <div style="font-weight:800;margin-bottom:6px;font-size:0.88rem;">Coin Purchase Requests</div>
+        <div id="coinRequestsList">Loading...</div>
+      </div>
+    </section>
+
+    <!-- 5. ME / ID -->
+    <section class="page" id="page-me">
+      <div class="card me-top">
+        <div class="avatar" id="meAvatar">A</div>
+        <div>
+          <h3 id="meName">User</h3>
+          <div style="font-size:0.78rem;color:var(--muted)" id="meEmail">email</div>
+          <div style="font-size:0.72rem;color:var(--muted)" id="meUid">UID: -</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="item"><span>Coins</span><strong id="meCoins">0</strong></div>
+        <div class="item"><span>Role</span><strong id="meRole">Member</strong></div>
+        <div class="item">
+          <span>Your ID</span>
+          <button class="btn-sm" onclick="copyUid()">Copy UID</button>
+        </div>
+        <div class="item">
+          <span>Need More Coins?</span>
+          <button class="btn-sm btn-gold" onclick="requestCoins(1000, '$3')">Request 1000</button>
+        </div>
+      </div>
+      <button class="btn" style="background:#ef4444;" id="signOutBtn" type="button">Switch Account / Sign Out</button>
+    </section>
+
+    <!-- NAV -->
+    <nav class="nav">
+      <button class="active" data-page="games" data-title="Games">Games</button>
+      <button data-page="rooms" data-title="Voice Room">Voice Room</button>
+      <button data-page="messages" data-title="Message">Message</button>
+      <button data-page="discover" data-title="Discover">Discover</button>
+      <button data-page="me" data-title="Me">Me</button>
+    </nav>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, collection, doc, setDoc, addDoc, getDocs,
-      query, orderBy, onSnapshot, serverTimestamp
+      getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+      updateProfile, onAuthStateChanged, signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, doc, setDoc, getDoc, updateDoc, addDoc,
+      query, orderBy, onSnapshot, serverTimestamp, increment
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const OWNER_EMAIL = "traderabr67@gmail.com"; // <-- اپنا اونر ای میل یہاں لکھیں
+
+    // Optional EmailJS config (for automatic background email alerts)
+    const EMAILJS_PUBLIC_KEY = "";
+    const EMAILJS_SERVICE_ID = "";
+    const EMAILJS_TEMPLATE_ID = "";
 
     // PASTE_YOUR_FIREBASE_CONFIG_HERE
     const firebaseConfig = {
@@ -357,226 +317,380 @@
     };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const DEFAULT_ROOMS = ["Velvet Suite", "Midnight Rose", "Golden Cinema"];
-    const loginScreen = document.getElementById("loginScreen");
-    const appShell = document.getElementById("appShell");
-    const loginForm = document.getElementById("loginForm");
-    const userNameInput = document.getElementById("userName");
-    const userBadge = document.getElementById("userBadge");
-    const activeRoomTitle = document.getElementById("activeRoomTitle");
-    const roomListEl = document.getElementById("roomList");
-    const roomForm = document.getElementById("roomForm");
-    const newRoomInput = document.getElementById("newRoomInput");
-    const messagesEl = document.getElementById("messages");
-    const chatForm = document.getElementById("chatForm");
-    const chatInput = document.getElementById("chatInput");
-    const syncState = document.getElementById("syncState");
-    const ytForm = document.getElementById("ytForm");
-    const ytInput = document.getElementById("ytInput");
-    const ytFrame = document.getElementById("ytFrame");
-    const localVideo = document.getElementById("localVideo");
-    const remoteVideo = document.getElementById("remoteVideo");
-    const callStatus = document.getElementById("callStatus");
-
-    let currentUser = localStorage.getItem("abr_user") || "";
-    let rooms = [...DEFAULT_ROOMS];
-    let activeRoom = DEFAULT_ROOMS[0];
+    let mode = "signup";
+    let user = null;
+    let coins = 0;
+    let isOwner = false;
+    let activeRoom = null;
     let unsubMsgs = null;
-    let unsubRoom = null;
-    let localStream = null;
-    let pc = null;
+    let unsubRoomDoc = null;
+    let micStream = null;
 
-    const roomId = (name) => encodeURIComponent(name.toLowerCase().trim().replace(/\s+/g, "-"));
-
-    function extractYouTubeId(url) {
-      const m = url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
-      return m ? m[1] : null;
-    }
-
-    async function ensureDefaultRooms() {
-      const snap = await getDocs(collection(db, "rooms"));
-      if (snap.empty) {
-        for (const name of DEFAULT_ROOMS) {
-          await setDoc(doc(db, "rooms", roomId(name)), { name, ytId: "", createdAt: serverTimestamp() });
-        }
+    async function notifyOwnerEmail(subject, message, openMailtoFallback = false) {
+      if (EMAILJS_PUBLIC_KEY && EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID) {
+        try {
+          await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              service_id: EMAILJS_SERVICE_ID,
+              template_id: EMAILJS_TEMPLATE_ID,
+              user_id: EMAILJS_PUBLIC_KEY,
+              template_params: { to_email: OWNER_EMAIL, subject, message }
+            })
+          });
+          return;
+        } catch {}
+      }
+      if (openMailtoFallback) {
+        window.location.href = `mailto:${encodeURIComponent(OWNER_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
       }
     }
 
-    function renderRooms() {
-      roomListEl.innerHTML = "";
-      rooms.forEach((r) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "room-item" + (r === activeRoom ? " active" : "");
-        btn.textContent = r;
-        btn.onclick = () => selectRoom(r);
-        roomListEl.appendChild(btn);
-      });
-    }
+    const authWrap = document.getElementById("authWrap");
+    const appShell = document.getElementById("appShell");
+    const nameField = document.getElementById("nameField");
+    const authSubmit = document.getElementById("authSubmit");
+    const authErr = document.getElementById("authErr");
+    const tabSignup = document.getElementById("tabSignup");
+    const tabLogin = document.getElementById("tabLogin");
 
-    function renderMessages(list) {
-      messagesEl.innerHTML = "";
-      if (!list.length) {
-        const empty = document.createElement("div");
-        empty.className = "msg";
-        empty.innerHTML = `<div class="who">ABR Host</div><div class="body">Welcome to ${activeRoom}. Send a message or load a movie link.</div>`;
-        messagesEl.appendChild(empty);
+    tabSignup.onclick = () => { mode = "signup"; tabSignup.classList.add("active"); tabLogin.classList.remove("active"); nameField.style.display = "block"; document.getElementById("authName").required = true; authSubmit.textContent = "Create Account"; authErr.textContent = ""; };
+    tabLogin.onclick = () => { mode = "login"; tabLogin.classList.add("active"); tabSignup.classList.remove("active"); nameField.style.display = "none"; document.getElementById("authName").required = false; authSubmit.textContent = "Sign In"; authErr.textContent = ""; };
+
+    document.getElementById("authForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      authErr.textContent = "";
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPass").value;
+      const name = document.getElementById("authName").value.trim() || email.split("@")[0];
+      try {
+        if (mode === "signup") {
+          const cred = await createUserWithEmailAndPassword(auth, email, pass);
+          await updateProfile(cred.user, { displayName: name });
+          await setDoc(doc(db, "users", cred.user.uid), { name, email, coins: 250, lastDaily: 0, createdAt: serverTimestamp() });
+          await notifyOwnerEmail(
+            "ABR Lounge: New Account Created",
+            `New user joined ABR Lounge.\nName: ${name}\nEmail: ${email}\nUID: ${cred.user.uid}`,
+            false
+          );
+        } else {
+          await signInWithEmailAndPassword(auth, email, pass);
+        }
+      } catch (err) {
+        authErr.textContent = err.message;
+      }
+    });
+
+    onAuthStateChanged(auth, async (u) => {
+      user = u;
+      if (!u) {
+        stopMic();
+        appShell.classList.remove("active");
+        authWrap.style.display = "grid";
         return;
       }
-      list.forEach((m) => {
-        const el = document.createElement("div");
-        el.className = "msg" + (m.sender === currentUser ? " mine" : "");
-        el.innerHTML = `<div class="who">${m.sender} • ${m.time || ""}</div><div class="body"></div>`;
-        el.querySelector(".body").textContent = m.text;
-        messagesEl.appendChild(el);
+      authWrap.style.display = "none";
+      appShell.classList.add("active");
+      isOwner = (u.email || "").toLowerCase() === OWNER_EMAIL.toLowerCase();
+      document.getElementById("roleBadge").style.display = isOwner ? "inline-block" : "none";
+      document.getElementById("usersBadge").style.display = isOwner ? "inline-block" : "none";
+      document.getElementById("ownerPanel").style.display = isOwner ? "block" : "none";
+      document.getElementById("ownerStatus").textContent = isOwner ? "Owner (Active)" : "Member";
+      document.getElementById("meRole").textContent = isOwner ? "Owner" : "Member";
+
+      const uRef = doc(db, "users", u.uid);
+      const snap = await getDoc(uRef);
+      if (!snap.exists()) {
+        await setDoc(uRef, { name: u.displayName || u.email.split("@")[0], email: u.email, coins: 250, lastDaily: 0, createdAt: serverTimestamp() });
+      }
+      onSnapshot(uRef, (d) => {
+        coins = d.data()?.coins ?? 0;
+        document.getElementById("coinBadge").textContent = coins + " Coins";
+        document.getElementById("meCoins").textContent = coins;
       });
-      messagesEl.scrollTop = messagesEl.scrollHeight;
+
+      const label = u.displayName || u.email.split("@")[0];
+      document.getElementById("meName").textContent = label;
+      document.getElementById("meEmail").textContent = u.email;
+      document.getElementById("meUid").textContent = "UID: " + u.uid;
+      document.getElementById("meAvatar").textContent = label.charAt(0).toUpperCase();
+
+      listenRooms();
+      listenDM();
+      if (isOwner) listenOwnerData();
+    });
+
+    function listenOwnerData() {
+      onSnapshot(collection(db, "users"), (snap) => {
+        const count = snap.size;
+        document.getElementById("usersBadge").textContent = count + " Users";
+        document.getElementById("totalUsersText").textContent = String(count);
+      });
+
+      onSnapshot(query(collection(db, "coin_requests"), orderBy("createdAt", "desc")), (snap) => {
+        const box = document.getElementById("coinRequestsList");
+        if (snap.empty) { box.textContent = "No coin requests yet."; return; }
+        box.innerHTML = "";
+        snap.forEach((d) => {
+          const r = d.data();
+          const div = document.createElement("div");
+          div.className = "req-card";
+          div.innerHTML = `<div><strong>${r.userName}</strong> (${r.userEmail}) — <b>${r.coins} Coins</b> (${r.price})</div>
+            <div style="color:var(--muted);font-size:0.74rem;">UID: ${r.uid} • Status: ${r.status}</div>`;
+          if (r.status === "pending") {
+            const row = document.createElement("div");
+            row.style.marginTop = "6px";
+            row.style.display = "flex";
+            row.style.gap = "6px";
+            const approveBtn = document.createElement("button");
+            approveBtn.className = "btn-sm btn-ok";
+            approveBtn.textContent = "Approve & Add";
+            approveBtn.onclick = async () => {
+              await setDoc(doc(db, "users", r.uid), { coins: increment(Number(r.coins)) }, { merge: true });
+              await updateDoc(doc(db, "coin_requests", d.id), { status: "approved" });
+            };
+            const rejectBtn = document.createElement("button");
+            rejectBtn.className = "btn-sm";
+            rejectBtn.style.background = "#ef4444";
+            rejectBtn.textContent = "Reject";
+            rejectBtn.onclick = () => updateDoc(doc(db, "coin_requests", d.id), { status: "rejected" });
+            row.append(approveBtn, rejectBtn);
+            div.appendChild(row);
+          }
+          box.appendChild(div);
+        });
+      });
     }
+
+    document.getElementById("signOutBtn").onclick = () => signOut(auth);
+
+    document.querySelectorAll(".nav button").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll(".nav button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+        document.getElementById("page-" + btn.dataset.page).classList.add("active");
+        document.getElementById("topTitle").textContent = btn.dataset.title;
+      };
+    });
+
+    window.copyUid = () => {
+      if (!user) return;
+      navigator.clipboard?.writeText(user.uid);
+      alert("UID copied: " + user.uid);
+    };
+
+    window.requestCoins = async (packCoins, price) => {
+      if (!user) return;
+      const name = user.displayName || user.email.split("@")[0];
+      await addDoc(collection(db, "coin_requests"), {
+        uid: user.uid, userName: name, userEmail: user.email, coins: packCoins, price, status: "pending", createdAt: serverTimestamp()
+      });
+      await notifyOwnerEmail(
+        `ABR Lounge Coin Request: ${packCoins} Coins (${price})`,
+        `User wants to buy coins.\nName: ${name}\nEmail: ${user.email}\nUID: ${user.uid}\nPack: ${packCoins} coins (${price})`,
+        true
+      );
+      document.getElementById("gameResult").textContent = `Request sent for ${packCoins} coins (${price}). Owner will approve shortly.`;
+    };
+
+    window.claimDaily = async () => {
+      if (!user) return;
+      const uRef = doc(db, "users", user.uid);
+      const snap = await getDoc(uRef);
+      const last = snap.data()?.lastDaily || 0;
+      const now = Date.now();
+      if (now - last < 86400000) return alert("Already claimed today. Come back later!");
+      await updateDoc(uRef, { coins: increment(100), lastDaily: now });
+      document.getElementById("gameResult").textContent = "Claimed +100 daily coins!";
+    };
+
+    const slug = (s) => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-");
+    const ytId = (url) => (url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/) || [])[1] || null;
 
     function listenRooms() {
-      onSnapshot(collection(db, "rooms"), (snap) => {
-        const loaded = snap.docs.map((d) => d.data().name).filter(Boolean);
-        if (loaded.length) {
-          rooms = loaded;
-          if (!rooms.includes(activeRoom)) activeRoom = rooms[0];
-          renderRooms();
-        }
+      onSnapshot(collection(db, "voice_rooms"), (snap) => {
+        const list = document.getElementById("roomsList");
+        list.innerHTML = "";
+        snap.forEach((d) => {
+          const r = d.data();
+          const row = document.createElement("div");
+          row.className = "row";
+          row.innerHTML = `<div><strong>${r.name}</strong><div style="font-size:0.75rem;color:var(--muted)">Host: ${r.host || "ABR"}</div></div>`;
+          const b = document.createElement("button");
+          b.className = "btn-sm";
+          b.textContent = "Join";
+          b.onclick = () => openRoom(r.name);
+          row.appendChild(b);
+          list.appendChild(row);
+        });
       });
     }
 
-    function selectRoom(name) {
+    document.getElementById("createRoomForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("roomNameInput");
+      const name = input.value.trim();
+      if (!name || !user) return;
+      await setDoc(doc(db, "voice_rooms", slug(name)), { name, host: user.displayName || user.email, topic: "Welcome to " + name, ytId: "", createdAt: serverTimestamp() }, { merge: true });
+      input.value = "";
+      openRoom(name);
+    });
+
+    window.openRoom = async function(name) {
+      document.querySelector('[data-page="rooms"]').click();
       activeRoom = name;
-      activeRoomTitle.textContent = name;
-      renderRooms();
-
+      document.getElementById("roomStage").classList.add("active");
+      document.getElementById("activeRoomName").textContent = name;
       if (unsubMsgs) unsubMsgs();
-      if (unsubRoom) unsubRoom();
+      if (unsubRoomDoc) unsubRoomDoc();
 
-      const rDocRef = doc(db, "rooms", roomId(name));
-      unsubRoom = onSnapshot(rDocRef, (snap) => {
-        const ytId = snap.exists() ? snap.data().ytId : "";
-        const nextSrc = ytId ? `https://www.youtube.com/embed/${ytId}` : "";
-        if (ytFrame.src !== nextSrc) ytFrame.src = nextSrc;
+      unsubRoomDoc = onSnapshot(doc(db, "voice_rooms", slug(name)), (d) => {
+        const data = d.data() || {};
+        document.getElementById("roomTopic").textContent = "Topic: " + (data.topic || "Welcome to ABR Lounge");
+        const id = data.ytId || "";
+        const next = id ? `https://www.youtube.com/embed/${id}` : "";
+        if (document.getElementById("ytFrame").src !== next) document.getElementById("ytFrame").src = next;
       });
 
-      const msgsRef = collection(db, "rooms", roomId(name), "messages");
-      const q = query(msgsRef, orderBy("createdAt", "asc"));
-      unsubMsgs = onSnapshot(
-        q,
-        (snap) => {
-          syncState.textContent = "Firestore Live";
-          const list = snap.docs.map((d) => d.data());
-          renderMessages(list);
-        },
-        (err) => {
-          syncState.textContent = "Sync Error";
-          callStatus.textContent = "Firestore error: " + err.message;
-        }
-      );
-    }
+      unsubMsgs = onSnapshot(query(collection(db, "voice_rooms", slug(name), "messages"), orderBy("createdAt", "asc")), (snap) => {
+        const box = document.getElementById("roomMsgs");
+        box.innerHTML = "";
+        snap.forEach((d) => {
+          const m = d.data();
+          const el = document.createElement("div");
+          el.className = "msg" + (m.type === "gift" ? " gift" : m.uid === user?.uid ? " mine" : "");
+          el.innerHTML = `<small>${m.sender}</small>`;
+          const sp = document.createElement("span");
+          sp.textContent = m.text;
+          el.appendChild(sp);
+          box.appendChild(el);
+        });
+        box.scrollTop = box.scrollHeight;
+      });
+    };
 
-    async function showApp() {
-      loginScreen.style.display = "none";
-      appShell.classList.add("active");
-      userBadge.textContent = "Signed in as " + currentUser;
-      renderRooms();
-      try {
-        await ensureDefaultRooms();
-        listenRooms();
-        selectRoom(activeRoom);
-      } catch (err) {
-        syncState.textContent = "Offline / Check Config";
-        callStatus.textContent = "Firebase init error: " + err.message;
-      }
-    }
-
-    loginForm.addEventListener("submit", (e) => {
+    document.getElementById("topicForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      currentUser = userNameInput.value.trim() || "Guest";
-      localStorage.setItem("abr_user", currentUser);
-      showApp();
+      if (!activeRoom) return;
+      const t = document.getElementById("topicInput").value.trim();
+      if (!t) return;
+      await setDoc(doc(db, "voice_rooms", slug(activeRoom)), { topic: t }, { merge: true });
+      document.getElementById("topicInput").value = "";
     });
 
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      endCall();
+    document.getElementById("leaveRoomBtn").onclick = () => {
+      stopMic();
       if (unsubMsgs) unsubMsgs();
-      if (unsubRoom) unsubRoom();
-      localStorage.removeItem("abr_user");
-      appShell.classList.remove("active");
-      loginScreen.style.display = "grid";
+      if (unsubRoomDoc) unsubRoomDoc();
+      activeRoom = null;
+      document.getElementById("roomStage").classList.remove("active");
+    };
+
+    document.getElementById("ytForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!activeRoom) return;
+      const id = ytId(document.getElementById("ytInput").value.trim());
+      if (!id) return alert("Invalid YouTube link");
+      await setDoc(doc(db, "voice_rooms", slug(activeRoom)), { ytId: id }, { merge: true });
+      document.getElementById("ytInput").value = "";
     });
 
-    roomForm.addEventListener("submit", async (e) => {
+    document.getElementById("roomChatForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = newRoomInput.value.trim();
-      if (!name) return;
-      await setDoc(doc(db, "rooms", roomId(name)), { name, ytId: "", createdAt: serverTimestamp() }, { merge: true });
-      newRoomInput.value = "";
-      selectRoom(name);
-    });
-
-    chatForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const text = chatInput.value.trim();
+      if (!activeRoom || !user) return;
+      const input = document.getElementById("roomMsgInput");
+      const text = input.value.trim();
       if (!text) return;
-      await addDoc(collection(db, "rooms", roomId(activeRoom), "messages"), {
-        sender: currentUser,
-        text,
-        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        createdAt: serverTimestamp()
+      await addDoc(collection(db, "voice_rooms", slug(activeRoom), "messages"), {
+        uid: user.uid, sender: user.displayName || user.email.split("@")[0], text, type: "chat", createdAt: serverTimestamp()
       });
-      chatInput.value = "";
+      input.value = "";
     });
 
-    ytForm.addEventListener("submit", async (e) => {
+    window.sendGift = async function(giftName, cost) {
+      if (!activeRoom || !user) return;
+      if (coins < cost) return alert("Not enough coins");
+      await updateDoc(doc(db, "users", user.uid), { coins: increment(-cost) });
+      await addDoc(collection(db, "voice_rooms", slug(activeRoom), "messages"), {
+        uid: user.uid, sender: user.displayName || user.email.split("@")[0], text: `sent a ${giftName} gift!`, type: "gift", createdAt: serverTimestamp()
+      });
+    };
+
+    function listenDM() {
+      onSnapshot(query(collection(db, "lounge_messages"), orderBy("createdAt", "asc")), (snap) => {
+        const box = document.getElementById("dmMsgs");
+        box.innerHTML = "";
+        snap.forEach((d) => {
+          const m = d.data();
+          const el = document.createElement("div");
+          el.className = "msg" + (m.uid === user?.uid ? " mine" : "");
+          el.innerHTML = `<small>${m.sender}</small>`;
+          const sp = document.createElement("span");
+          sp.textContent = m.text;
+          el.appendChild(sp);
+          box.appendChild(el);
+        });
+        box.scrollTop = box.scrollHeight;
+      });
+    }
+
+    document.getElementById("dmForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const id = extractYouTubeId(ytInput.value.trim());
-      if (!id) {
-        callStatus.textContent = "Invalid YouTube link.";
-        return;
-      }
-      await setDoc(doc(db, "rooms", roomId(activeRoom)), { name: activeRoom, ytId: id }, { merge: true });
-      callStatus.textContent = "Movie synced in " + activeRoom + ".";
-      ytInput.value = "";
+      if (!user) return;
+      const input = document.getElementById("dmInput");
+      const text = input.value.trim();
+      if (!text) return;
+      await addDoc(collection(db, "lounge_messages"), { uid: user.uid, sender: user.displayName || user.email.split("@")[0], text, createdAt: serverTimestamp() });
+      input.value = "";
     });
 
-    async function startCall(withVideo) {
-      endCall();
+    window.playFlip = async function() {
+      if (!user || coins < 50) return alert("Need 50 coins");
+      const win = Math.random() < 0.5;
+      await updateDoc(doc(db, "users", user.uid), { coins: increment(win ? 50 : -50) });
+      document.getElementById("gameResult").textContent = win ? "Coin Flip: You won +50 coins!" : "Coin Flip: Lost -50 coins.";
+    };
+
+    window.playDice = async function() {
+      if (!user) return;
+      const roll = Math.floor(Math.random() * 6) + 1;
+      const win = roll >= 5;
+      if (win) await updateDoc(doc(db, "users", user.uid), { coins: increment(150) });
+      document.getElementById("gameResult").textContent = `Dice rolled ${roll}: ` + (win ? "Won +150 coins!" : "Try again.");
+    };
+
+    document.getElementById("grantCoinsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isOwner) return;
+      const targetUid = document.getElementById("grantUidInput").value.trim();
+      const amt = Number(document.getElementById("grantAmtInput").value) || 0;
+      await setDoc(doc(db, "users", targetUid), { coins: increment(amt) }, { merge: true });
+      alert("Coins sent!");
+    });
+
+    async function stopMic() {
+      if (micStream) { micStream.getTracks().forEach((t) => t.stop()); micStream = null; }
+      const b = document.getElementById("micBtn");
+      b.textContent = "Mic Off"; b.classList.remove("on"); b.classList.add("off");
+      document.getElementById("roomStatus").textContent = "Mic muted";
+    }
+
+    document.getElementById("micBtn").onclick = async () => {
+      if (micStream) return stopMic();
       try {
-        localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: withVideo });
-        localVideo.srcObject = localStream;
-        pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
-        localStream.getTracks().forEach((t) => pc.addTrack(t, localStream));
-        pc.ontrack = (ev) => { remoteVideo.srcObject = ev.streams[0]; };
-        callStatus.textContent = withVideo
-          ? "Video call media ready. Connect signaling server to pair remote peer."
-          : "Voice call media ready. Connect signaling server to pair remote peer.";
+        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const b = document.getElementById("micBtn");
+        b.textContent = "Mic On"; b.classList.remove("off"); b.classList.add("on");
+        document.getElementById("roomStatus").textContent = "Your mic is live";
       } catch {
-        callStatus.textContent = "Camera/microphone permission denied or unavailable.";
+        document.getElementById("roomStatus").textContent = "Mic permission denied";
       }
-    }
-
-    function endCall() {
-      if (localStream) {
-        localStream.getTracks().forEach((t) => t.stop());
-        localStream = null;
-      }
-      if (pc) {
-        pc.close();
-        pc = null;
-      }
-      localVideo.srcObject = null;
-      remoteVideo.srcObject = null;
-      callStatus.textContent = "Call ended.";
-    }
-
-    document.getElementById("voiceCallBtn").addEventListener("click", () => startCall(false));
-    document.getElementById("videoCallBtn").addEventListener("click", () => startCall(true));
-    document.getElementById("hangupBtn").addEventListener("click", endCall);
-
-    if (currentUser) showApp();
+    };
   </script>
 </body>
 </html>
