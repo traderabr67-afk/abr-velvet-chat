@@ -13,7 +13,8 @@
       --muted: #6b7388;
       --blue: #2563eb;
       --pink: #ff4d8d;
-      --gold: #f59e0b;
+      --red: #dc2626;
+      --green: #16a34a;
       --line: #e2e8f0;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
@@ -26,9 +27,9 @@
     }
     .me-mini { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; }
     .av {
-      width: 36px; height: 36px; border-radius: 50%;
+      width: 38px; height: 38px; border-radius: 50%;
       background: linear-gradient(135deg,#ff4d8d,#6366f1); color: #fff;
-      display: grid; place-items: center; font-weight: 800; overflow: hidden;
+      display: grid; place-items: center; font-weight: 800; overflow: hidden; flex-shrink: 0;
     }
     .av img { width: 100%; height: 100%; object-fit: cover; }
     .coins {
@@ -41,7 +42,8 @@
     }
     .btn.blue { background: var(--blue); color: #fff; border-color: var(--blue); }
     .btn.pink { background: var(--pink); color: #fff; border-color: var(--pink); }
-    .btn.gold { background: #fff7ed; color: #9a3412; border-color: #fdba74; }
+    .btn.red { background: var(--red); color: #fff; border-color: var(--red); }
+    .btn.green { background: var(--green); color: #fff; border-color: var(--green); }
     .page { padding: 12px; display: grid; gap: 10px; }
     .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .strip-box {
@@ -62,27 +64,32 @@
       cursor: pointer; min-height: 78px; display: flex; align-items: flex-end; justify-content: space-between;
     }
     .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
-    .room-card {
-      background: #fff; border: 1px solid var(--line); border-radius: 16px;
-      padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    .card, .room-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px;
+      display: grid; gap: 8px;
     }
+    .room-card { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .stage {
       position: fixed; inset: 0; z-index: 40; max-width: 480px; margin: 0 auto;
       background: #14111d; color: #fff; display: none; flex-direction: column;
       padding: 12px; gap: 10px; overflow-y: auto;
     }
     .stage.open { display: flex; }
-    .seats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .seat {
-      background: rgba(255,255,255,.08); border: 1px dashed rgba(255,255,255,.35);
-      border-radius: 14px; padding: 10px 6px; text-align: center; font-size: 12px; cursor: pointer;
+    .seats-circle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .seat-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+    .seat-ring {
+      width: 68px; height: 68px; border-radius: 50%;
+      background: rgba(255,255,255,.08); border: 2px dashed rgba(255,255,255,.35);
+      display: grid; place-items: center; font-size: 12px; font-weight: 800; overflow: hidden;
     }
-    .seat.taken { border-style: solid; border-color: #22c55e; background: rgba(34,197,94,.16); }
-    .seat.locked { border-style: solid; border-color: #ef4444; opacity: .75; }
+    .seat-ring img { width: 100%; height: 100%; object-fit: cover; }
+    .seat-slot.taken .seat-ring { border-style: solid; border-color: #22c55e; }
+    .seat-slot.muted .seat-ring { border-color: #f59e0b; }
+    .seat-slot.locked .seat-ring { border-style: solid; border-color: #ef4444; opacity: .75; }
+    .seat-lbl { font-size: 11px; max-width: 92px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .yt-wrap { background: #000; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.15); }
-    .yt-wrap iframe { width: 100%; height: 215px; border: 0; display: block; }
-    .chat { height: 150px; overflow-y: auto; background: rgba(0,0,0,.35); border-radius: 12px; padding: 8px; display: grid; gap: 5px; font-size: 13px; }
-    .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 14px; display: grid; gap: 10px; }
+    .yt-wrap iframe { width: 100%; height: 205px; border: 0; display: block; }
+    .chat { height: 145px; overflow-y: auto; background: rgba(0,0,0,.35); border-radius: 12px; padding: 8px; display: grid; gap: 5px; font-size: 13px; }
     .bff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .bff-item {
       background: #fff5f8; border: 1px solid #fecdd3; border-radius: 14px;
@@ -108,15 +115,15 @@
 <div class="shell">
   <header class="top">
     <div class="me-mini">
-      <div class="av" id="hdrAv">J</div>
+      <div class="av" id="hdrAv">T</div>
       <div>
-        <div id="hdrName">Janan</div>
-        <small style="color:var(--muted);font-weight:600;">ID: <span id="hdrId">597091367</span></small>
+        <div id="hdrName">traderabr33067</div>
+        <small style="color:var(--muted);font-weight:600;">ID: <span id="hdrNumId">597091</span></small>
       </div>
-      <span class="coins" id="coinBadge" onclick="addCoins(50)">79 +</span>
+      <span class="coins" id="coinBadge" onclick="addCoins(50)">27 +</span>
     </div>
     <div style="display:flex;gap:6px;">
-      <button class="btn" id="authOpen">Sign In</button>
+      <button class="btn" id="authOpen">VIP / Auth</button>
       <button class="btn blue" id="createOpen">+ Room</button>
     </div>
   </header>
@@ -151,7 +158,7 @@
     </div>
   </section>
 
-  <!-- VOICE ROOM -->
+  <!-- VOICE / VIDEO ROOM -->
   <section class="page hidden" id="p-rooms">
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <h3 style="margin:0;">Voice Room</h3>
@@ -167,27 +174,31 @@
     <div id="roomsList" style="display:grid;gap:8px;"></div>
   </section>
 
-  <!-- MESSAGE -->
+  <!-- MESSAGE (REQUESTS + ACCEPTED FRIENDS DM) -->
   <section class="page hidden" id="p-msg">
-    <h3 style="margin:0;">Message</h3>
+    <h3 style="margin:0;">Friend Requests</h3>
+    <div id="reqList" style="display:grid;gap:6px;"></div>
+
+    <h3 style="margin:4px 0 0;">Private Chat (Friends Only)</h3>
     <div id="dmPeers" style="display:grid;gap:6px;"></div>
     <div class="card">
-      <strong id="dmPeerTitle">Chat</strong>
+      <strong id="dmPeerTitle">Select an accepted friend</strong>
       <div class="chat" id="dmBox" style="background:#f1f5f9;color:var(--ink);"></div>
       <div style="display:flex;gap:6px;">
-        <input id="dmText" placeholder="Send message..." />
+        <input id="dmText" placeholder="Write private message..." />
         <button class="btn blue" id="dmSend">Send</button>
       </div>
     </div>
   </section>
 
-  <!-- DISCOVER -->
+  <!-- DISCOVER (SEARCH BY NUMERIC USER ID) -->
   <section class="page hidden" id="p-disc">
-    <h3 style="margin:0;">Friends & Follow</h3>
-    <div style="display:flex;gap:6px;">
-      <input id="friendName" placeholder="Add friend..." />
-      <button class="btn blue" id="friendAdd">Add</button>
+    <h3 style="margin:0;">Search User by Numeric ID</h3>
+    <div class="card">
+      <input id="searchIdInput" inputmode="numeric" placeholder="Type User ID e.g. 20789 or 597091..." />
+      <div id="searchResults" style="display:grid;gap:8px;"></div>
     </div>
+    <h3 style="margin:2px 0 0;">Accepted Friends</h3>
     <div id="friendsList" style="display:grid;gap:8px;"></div>
   </section>
 
@@ -196,13 +207,13 @@
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <div style="display:flex;gap:10px;align-items:center;">
-          <div class="av" id="meAv" style="width:52px;height:52px;font-size:20px;">J</div>
+          <div class="av" id="meAv" style="width:52px;height:52px;font-size:20px;">T</div>
           <div>
-            <strong id="meTitle">Janan</strong><br>
-            <small style="color:var(--muted);">ID: <span id="meId">597091367</span> • Lv.43</small>
+            <strong id="meTitle">traderabr33067</strong><br>
+            <small style="color:var(--muted);">Numeric ID: <span id="meNumId">597091</span> • Lv.43</small>
           </div>
         </div>
-        <button class="btn" id="signOutBtn">Sign Out</button>
+        <button class="btn red" id="signOutBtn">Log Out</button>
       </div>
       <div style="display:grid;grid-template-columns:1fr auto;gap:6px;">
         <input id="nickInput" placeholder="Nickname" />
@@ -216,7 +227,7 @@
         </div>
       </div>
       <div>
-        <strong>BFF Cards & Gifting (Purchase)</strong>
+        <strong>BFF Cards & Gifting</strong>
         <div class="bff-grid" style="margin-top:6px;">
           <div class="bff-item" id="bff-bike" onclick="buyBff('bike','BFF Bike',20)">BFF Bike<br><small>20 Coins</small></div>
           <div class="bff-item" id="bff-plane" onclick="buyBff('plane','BFF Plane',30)">BFF Plane<br><small>30 Coins</small></div>
@@ -256,7 +267,7 @@
       </div>
     </div>
 
-    <div class="seats" id="seats"></div>
+    <div class="seats-circle" id="seats"></div>
 
     <div class="yt-wrap" id="ytWrap">
       <div style="display:flex;gap:6px;padding:8px;background:#1d192b;">
@@ -279,11 +290,24 @@
 
     <div class="chat" id="rChat"></div>
     <div style="display:flex;gap:6px;">
-      <button class="btn gold" onclick="sendGift('🌹 Rose',5)">🌹</button>
-      <button class="btn gold" onclick="sendGift('💎 Diamond',15)">💎</button>
-      <button class="btn" onclick="sendRChat('👑')">👑</button>
+      <button class="btn pink" onclick="sendGift('🌹 Rose',5)">🌹</button>
+      <button class="btn pink" onclick="sendGift('💎 Diamond',15)">💎</button>
       <input id="rChatInput" placeholder="Say something..." style="background:#2d2742;color:#fff;border-color:#443c63;" />
       <button class="btn blue" id="rChatSend">Send</button>
+    </div>
+  </div>
+
+  <!-- SEAT CONTROL MODAL (PROFILE / MUTE / KICK / LOCK) -->
+  <div class="modal" id="seatModal">
+    <div class="modal-box">
+      <h3 id="seatModalTitle" style="margin:0;">Seat Controls</h3>
+      <div id="seatUserCard" style="font-size:13px;color:var(--muted);"></div>
+      <button class="btn blue" id="seatTakeBtn">Sit / Leave Seat</button>
+      <button class="btn" id="seatMuteBtn">Mute / Unmute Seat</button>
+      <button class="btn red" id="seatKickBtn">Kick User from Seat</button>
+      <button class="btn" id="seatLockBtn">Lock / Unlock Seat</button>
+      <button class="btn" id="seatReqBtn">Send Friend Request</button>
+      <button class="btn" onclick="closeModals()">Close</button>
     </div>
   </div>
 
@@ -291,7 +315,7 @@
   <div class="modal" id="gameModal">
     <div class="modal-box">
       <h3 id="gameTitle" style="margin:0;">Mimic King</h3>
-      <p id="gameStatus" style="margin:0;color:var(--muted);">Roll to start a quick round and win coins.</p>
+      <p id="gameStatus" style="margin:0;color:var(--muted);">Roll to start a quick round.</p>
       <div style="display:flex;gap:8px;">
         <button class="btn blue" id="gameRollBtn">Roll / Play</button>
         <button class="btn" onclick="closeModals()">Close</button>
@@ -321,12 +345,13 @@
   <!-- AUTH MODAL -->
   <div class="modal" id="authModal">
     <div class="modal-box">
-      <h3 style="margin:0;">Sign In / Sign Up</h3>
+      <h3 style="margin:0;">Sign In / Create Account</h3>
+      <input id="aName" placeholder="Nickname (for Sign Up)" />
       <input id="aEmail" type="email" value="traderabr33067@gmail.com" />
       <input id="aPass" type="password" placeholder="Password (6+ chars)" />
       <div style="display:flex;gap:8px;">
         <button class="btn blue" id="aLogin">Sign In</button>
-        <button class="btn" id="aSignup">Sign Up</button>
+        <button class="btn green" id="aSignup">Sign Up</button>
         <button class="btn" onclick="closeModals()">Close</button>
       </div>
       <small id="aMsg" style="color:var(--muted);"></small>
@@ -344,8 +369,8 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-  import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, doc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, collection, addDoc, setDoc, onSnapshot, query, orderBy, doc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyBvUNQgIs1oE6df-MgI8o1NcA6nDBNUAIE",
@@ -361,32 +386,34 @@
   const auth = getAuth(app);
   const db = getFirestore(app);
 
-  let coins = Number(localStorage.getItem("abr_c") || 79);
-  let filter = "all", curRoomId = null, curRoom = null, unR = null, unC = null;
+  let coins = Number(localStorage.getItem("abr_c") || 27);
+  let filter = "all", curRoomId = null, curRoom = null, curSeatIdx = null, unR = null, unC = null, unDm = null;
   let micStream = null, micOn = false, songs = [], activeGame = "Mimic King";
-  let friends = JSON.parse(localStorage.getItem("abr_fr") || '["Dawood Trader","Anabia","Tariq"]');
-  let peer = friends[0] || "Dawood Trader";
-  let dms = JSON.parse(localStorage.getItem("abr_dm") || "{}");
-  let moments = JSON.parse(localStorage.getItem("abr_mo") || "[]");
-  let ownedBff = JSON.parse(localStorage.getItem("abr_bff") || "[]");
+  let currentUser = null;
+  let myNumId = localStorage.getItem("abr_num_id") || "597091";
   let avatarData = localStorage.getItem("abr_av") || "";
+  let ownedBff = JSON.parse(localStorage.getItem("abr_bff") || "[]");
+  let moments = JSON.parse(localStorage.getItem("abr_mo") || "[]");
+  let allUsers = [], myRequests = [], myFriends = [], activeFriend = null;
 
   const paintCoins = () => { coinBadge.textContent = `${coins} +`; localStorage.setItem("abr_c", String(coins)); };
   paintCoins();
   window.addCoins = (n) => { coins += n; paintCoins(); };
 
+  function getMyName() {
+    return (currentUser?.displayName || currentUser?.email?.split("@")[0] || hdrName.textContent || "traderabr33067").trim();
+  }
+  function getMyKey() {
+    return currentUser?.uid || `guest_${myNumId}`;
+  }
   function paintAvatar() {
-    const html = avatarData ? `<img src="${avatarData}" alt="av" />` : (hdrName.textContent || "J").slice(0, 1).toUpperCase();
-    hdrAv.innerHTML = html;
-    meAv.innerHTML = html;
+    const html = avatarData ? `<img src="${avatarData}" alt="av" />` : getMyName().slice(0,1).toUpperCase();
+    hdrAv.innerHTML = html; meAv.innerHTML = html;
   }
   paintAvatar();
 
   function paintBff() {
-    ["bike", "plane", "gift"].forEach(k => {
-      const el = document.getElementById("bff-" + k);
-      if (el) el.classList.toggle("owned", ownedBff.includes(k));
-    });
+    ["bike","plane","gift"].forEach(k => document.getElementById("bff-"+k)?.classList.toggle("owned", ownedBff.includes(k)));
   }
   paintBff();
 
@@ -399,42 +426,187 @@
   authOpen.onclick = () => authModal.classList.add("open");
   createOpen.onclick = createTempBtn.onclick = () => createModal.classList.add("open");
 
-  window.openGameModal = (name) => {
-    activeGame = name;
-    gameTitle.textContent = name;
-    gameStatus.textContent = "Ready for round.";
-    gameModal.classList.add("open");
-  };
-  gameRollBtn.onclick = () => {
-    const r = Math.floor(Math.random() * 6) + 1;
-    coins += r; paintCoins();
-    gameStatus.textContent = `${activeGame}: rolled ${r} (+${r} coins)`;
-  };
+  async function syncMyUserDoc() {
+    const key = getMyKey();
+    await setDoc(doc(db, "users", key), {
+      key,
+      numId: String(myNumId),
+      name: getMyName(),
+      email: currentUser?.email || "",
+      avatar: avatarData.length < 180000 ? avatarData : "",
+      updatedAt: serverTimestamp()
+    }, { merge: true }).catch(() => {});
+  }
 
-  window.buyBff = (key, label, cost) => {
-    if (ownedBff.includes(key)) return alert(`${label} already attached.`);
-    if (coins < cost) return alert("Not enough coins");
-    coins -= cost; paintCoins();
-    ownedBff.push(key);
-    localStorage.setItem("abr_bff", JSON.stringify(ownedBff));
-    paintBff();
-    alert(`${label} attached to profile`);
+  // Auth
+  aLogin.onclick = async () => {
+    try { await signInWithEmailAndPassword(auth, aEmail.value.trim(), aPass.value); closeModals(); }
+    catch (e) { aMsg.textContent = e.message; }
   };
-
-  aLogin.onclick = async () => { try { await signInWithEmailAndPassword(auth, aEmail.value.trim(), aPass.value); closeModals(); } catch (e) { aMsg.textContent = e.message; } };
-  aSignup.onclick = async () => { try { await createUserWithEmailAndPassword(auth, aEmail.value.trim(), aPass.value); closeModals(); } catch (e) { aMsg.textContent = e.message; } };
-  signOutBtn.onclick = () => signOut(auth).catch(()=>{});
-  onAuthStateChanged(auth, (u) => {
+  aSignup.onclick = async () => {
+    try {
+      const cred = await createUserWithEmailAndPassword(auth, aEmail.value.trim(), aPass.value);
+      const nick = aName.value.trim() || aEmail.value.trim().split("@")[0];
+      await updateProfile(cred.user, { displayName: nick });
+      closeModals();
+    } catch (e) { aMsg.textContent = e.message; }
+  };
+  signOutBtn.onclick = async () => {
+    await signOut(auth).catch(() => {});
+    currentUser = null;
+    authOpen.textContent = "VIP / Auth";
+    alert("Logged out.");
+  };
+  onAuthStateChanged(auth, async (u) => {
+    currentUser = u;
     if (u) {
-      hdrName.textContent = meTitle.textContent = u.email.split("@")[0];
-      hdrId.textContent = meId.textContent = u.uid.slice(0, 9);
+      const derived = String(parseInt(u.uid.replace(/\D/g, "").slice(0, 6) || String(Math.floor(100000 + Math.random()*899999)), 10));
+      myNumId = localStorage.getItem("abr_num_id_" + u.uid) || derived;
+      localStorage.setItem("abr_num_id", myNumId);
+      hdrName.textContent = meTitle.textContent = u.displayName || u.email.split("@")[0];
+      hdrNumId.textContent = meNumId.textContent = myNumId;
       authOpen.textContent = "VIP";
+      paintAvatar();
+      await syncMyUserDoc();
     } else {
-      authOpen.textContent = "Sign In";
+      authOpen.textContent = "VIP / Auth";
     }
-    paintAvatar();
   });
 
+  // Users directory for numeric ID search
+  onSnapshot(collection(db, "users"), (s) => {
+    allUsers = s.docs.map(d => d.data());
+    renderSearch();
+  }, () => {});
+
+  searchIdInput.oninput = renderSearch;
+  function renderSearch() {
+    const q = searchIdInput.value.trim();
+    const box = document.getElementById("searchResults");
+    if (!q) { box.innerHTML = `<small style="color:var(--muted);">Enter numeric ID to search user immediately.</small>`; return; }
+    const hits = allUsers.filter(u => String(u.numId || "").includes(q) && u.key !== getMyKey());
+    if (!hits.length) { box.innerHTML = `<small style="color:var(--muted);">No user found with ID "${esc(q)}".</small>`; return; }
+    box.innerHTML = "";
+    hits.forEach(u => {
+      const isFriend = myFriends.some(f => f.key === u.key);
+      const row = document.createElement("div"); row.className = "room-card";
+      row.innerHTML = `
+        <div style="display:flex;gap:8px;align-items:center;">
+          <div class="av">${u.avatar ? `<img src="${u.avatar}" />` : esc((u.name||"U")[0])}</div>
+          <div><strong>${esc(u.name)}</strong><br><small style="color:var(--muted);">ID: ${esc(u.numId)}</small></div>
+        </div>
+        ${isFriend
+          ? `<button class="btn blue" onclick="openDm('${esc(u.key)}','${esc(u.name)}')">Chat</button>`
+          : `<button class="btn green" onclick="sendFriendRequest('${esc(u.key)}','${esc(u.name)}','${esc(u.numId)}')">Add Friend</button>`}
+      `;
+      box.appendChild(row);
+    });
+  }
+
+  // Friend Requests & Friends
+  onSnapshot(collection(db, "friendRequests"), (s) => {
+    const myKey = getMyKey();
+    myRequests = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r.toKey === myKey && r.status === "pending");
+    renderRequests();
+  }, () => {});
+
+  onSnapshot(collection(db, "friendships"), (s) => {
+    const myKey = getMyKey();
+    myFriends = s.docs.map(d => d.data()).filter(f => f.aKey === myKey || f.bKey === myKey).map(f =>
+      f.aKey === myKey ? { key: f.bKey, name: f.bName, numId: f.bNumId } : { key: f.aKey, name: f.aName, numId: f.aNumId }
+    );
+    renderFriends();
+    renderSearch();
+  }, () => {});
+
+  window.sendFriendRequest = async (toKey, toName, toNumId) => {
+    const fromKey = getMyKey();
+    if (fromKey === toKey) return;
+    await setDoc(doc(db, "friendRequests", `${fromKey}__${toKey}`), {
+      fromKey, fromName: getMyName(), fromNumId: myNumId,
+      toKey, toName, toNumId, status: "pending", createdAt: serverTimestamp()
+    });
+    alert(`Friend request sent to ${toName} (ID: ${toNumId}).`);
+  };
+
+  window.respondRequest = async (reqId, accept) => {
+    const r = myRequests.find(x => x.id === reqId);
+    if (!r) return;
+    await updateDoc(doc(db, "friendRequests", reqId), { status: accept ? "accepted" : "rejected" });
+    if (accept) {
+      const pair = [r.fromKey, r.toKey].sort().join("__");
+      await setDoc(doc(db, "friendships", pair), {
+        aKey: r.fromKey, aName: r.fromName, aNumId: r.fromNumId,
+        bKey: r.toKey, bName: r.toName, bNumId: r.toNumId,
+        createdAt: serverTimestamp()
+      });
+    }
+  };
+
+  function renderRequests() {
+    reqList.innerHTML = myRequests.length ? "" : `<small style="color:var(--muted);">No pending requests.</small>`;
+    myRequests.forEach(r => {
+      const el = document.createElement("div"); el.className = "room-card";
+      el.innerHTML = `
+        <div><strong>${esc(r.fromName)}</strong><br><small style="color:var(--muted);">ID: ${esc(r.fromNumId)}</small></div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn green" onclick="respondRequest('${r.id}',true)">Accept</button>
+          <button class="btn red" onclick="respondRequest('${r.id}',false)">Decline</button>
+        </div>
+      `;
+      reqList.appendChild(el);
+    });
+  }
+
+  function renderFriends() {
+    friendsList.innerHTML = myFriends.length ? "" : `<small style="color:var(--muted);">Search numeric ID above to add friends.</small>`;
+    dmPeers.innerHTML = "";
+    myFriends.forEach(f => {
+      const row = document.createElement("div"); row.className = "room-card";
+      row.innerHTML = `<div><strong>${esc(f.name)}</strong><br><small style="color:var(--muted);">ID: ${esc(f.numId || "-")}</small></div><button class="btn blue">Chat</button>`;
+      row.querySelector("button").onclick = () => openDm(f.key, f.name);
+      friendsList.appendChild(row);
+
+      const p = document.createElement("div"); p.className = "room-card";
+      p.innerHTML = `<span>${esc(f.name)} (ID: ${esc(f.numId || "-")})</span><small>DM</small>`;
+      p.onclick = () => openDm(f.key, f.name);
+      dmPeers.appendChild(p);
+    });
+  }
+
+  window.openDm = (peerKey, peerName) => {
+    if (!myFriends.some(f => f.key === peerKey)) return alert("Accept friend request first to chat.");
+    activeFriend = { key: peerKey, name: peerName };
+    dmPeerTitle.textContent = `Private Chat: ${peerName}`;
+    go("msg");
+    if (unDm) unDm();
+    const chatId = [getMyKey(), peerKey].sort().join("__");
+    unDm = onSnapshot(query(collection(db, "dmChats", chatId, "messages"), orderBy("createdAt", "asc")), (s) => {
+      dmBox.innerHTML = "";
+      s.forEach(m => { const x = m.data(); dmBox.innerHTML += `<div><b>${esc(x.sender)}:</b> ${esc(x.text)}</div>`; });
+      dmBox.scrollTop = dmBox.scrollHeight;
+    }, () => {});
+  };
+
+  dmSend.onclick = async () => {
+    if (!activeFriend || !dmText.value.trim()) return;
+    const chatId = [getMyKey(), activeFriend.key].sort().join("__");
+    await addDoc(collection(db, "dmChats", chatId, "messages"), {
+      sender: getMyName(), text: dmText.value.trim(), createdAt: serverTimestamp()
+    });
+    dmText.value = "";
+  };
+
+  // Games & BFF
+  window.openGameModal = (name) => { activeGame = name; gameTitle.textContent = name; gameStatus.textContent = "Ready."; gameModal.classList.add("open"); };
+  gameRollBtn.onclick = () => { const r = Math.floor(Math.random()*6)+1; coins += r; paintCoins(); gameStatus.textContent = `${activeGame}: +${r} coins`; };
+  window.buyBff = (k, lbl, cost) => {
+    if (ownedBff.includes(k)) return alert(`${lbl} already owned.`);
+    if (coins < cost) return alert("Not enough coins");
+    coins -= cost; paintCoins(); ownedBff.push(k); localStorage.setItem("abr_bff", JSON.stringify(ownedBff)); paintBff();
+  };
+
+  // Rooms & Circular Seats with Profile / Mute / Kick / Lock
   document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
     filter = b.dataset.f;
     document.querySelectorAll("[data-f]").forEach(x => x.classList.toggle("blue", x === b));
@@ -451,7 +623,7 @@
     roomsList.innerHTML = "";
     rooms.filter(r => filter === "all" || r.mode === filter).forEach(r => {
       const el = document.createElement("div"); el.className = "room-card";
-      el.innerHTML = `<div><strong>${esc(r.title)}</strong><br><small style="color:var(--muted)">${esc(r.mode)} • ID: ${r.id.slice(0,6)}</small></div><button class="btn blue">Join</button>`;
+      el.innerHTML = `<div><strong>${esc(r.title)}</strong><br><small style="color:var(--muted)">${esc(r.mode)} • Host: ${esc(r.host || "VIP")}</small></div><button class="btn blue">Join</button>`;
       el.querySelector("button").onclick = () => openRoom(r.id);
       roomsList.appendChild(el);
     });
@@ -460,9 +632,10 @@
   rConfirm.onclick = async () => {
     if (coins < 10) return alert("10 coins required");
     coins -= 10; paintCoins();
-    const seats = Array.from({ length: 9 }, () => ({ user: null, locked: false }));
+    const seats = Array.from({ length: 9 }, () => ({ user: null, key: null, numId: null, avatar: "", muted: false, locked: false }));
     const ref = await addDoc(collection(db, "rooms"), {
-      title: rName.value.trim() || "EVERYONE", mode: rMode.value, locked: rLock.checked, ytUrl: "", seats, createdAt: serverTimestamp()
+      title: rName.value.trim() || "EVERYONE", host: getMyName(), hostKey: getMyKey(),
+      mode: rMode.value, locked: rLock.checked, ytUrl: "", seats, createdAt: serverTimestamp()
     });
     closeModals(); openRoom(ref.id);
   };
@@ -475,12 +648,7 @@
       stTitle.textContent = d.title; stMeta.textContent = `${d.mode.toUpperCase()} • ID: ${id.slice(0,7)}`;
       ytWrap.classList.toggle("hidden", d.mode !== "video");
       const vid = ytId(d.ytUrl || "");
-      if (vid) {
-        ytFrame.src = `https://www.youtube.com/embed/${vid}`;
-        ytSearchLink.href = `https://www.youtube.com/watch?v=${vid}`;
-      } else if (d.ytUrl) {
-        ytSearchLink.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(d.ytUrl)}`;
-      }
+      if (vid) { ytFrame.src = `https://www.youtube.com/embed/${vid}`; ytSearchLink.href = `https://www.youtube.com/watch?v=${vid}`; }
       drawSeats(d.seats || []);
     }, () => {});
     unC = onSnapshot(query(collection(db, "rooms", id, "messages"), orderBy("createdAt", "asc")), (s) => {
@@ -492,35 +660,61 @@
 
   function drawSeats(seats) {
     const box = document.getElementById("seats"); box.innerHTML = "";
-    (seats || []).forEach((seat, i) => {
-      const el = document.createElement("div");
-      el.className = "seat" + (seat.locked ? " locked" : seat.user ? " taken" : "");
-      el.textContent = seat.locked ? `🔒 ${i+1}` : (seat.user || `+ ${i+1}`);
-      el.onclick = async () => {
-        const next = [...seats], me = hdrName.textContent;
-        if (seat.locked) next[i] = { user: null, locked: false };
-        else if (seat.user === me) next[i] = { user: null, locked: true };
-        else next[i] = { user: me, locked: false };
-        await updateDoc(doc(db, "rooms", curRoomId), { seats: next });
-      };
-      box.appendChild(el);
+    seats.forEach((seat, i) => {
+      const slot = document.createElement("div");
+      slot.className = "seat-slot" + (seat.locked ? " locked" : seat.muted ? " muted" : seat.user ? " taken" : "");
+      const inner = seat.locked ? "🔒" : seat.avatar ? `<img src="${seat.avatar}" />` : (seat.user ? esc(seat.user[0].toUpperCase()) : `+${i+1}`);
+      slot.innerHTML = `<div class="seat-ring">${inner}</div><div class="seat-lbl">${seat.locked ? `Locked ${i+1}` : seat.user ? `${seat.muted?"🔇":""}${esc(seat.user)}` : `Seat ${i+1}`}</div>`;
+      slot.onclick = () => openSeatModal(i);
+      box.appendChild(slot);
     });
   }
 
+  function openSeatModal(i) {
+    curSeatIdx = i;
+    const seat = (curRoom?.seats || [])[i] || {};
+    seatModalTitle.textContent = `Seat ${i+1}`;
+    seatUserCard.textContent = seat.user ? `User: ${seat.user} (ID: ${seat.numId || "-"}) ${seat.muted ? "• Muted" : ""}` : seat.locked ? "Seat is locked" : "Empty circular seat";
+    seatReqBtn.classList.toggle("hidden", !seat.key || seat.key === getMyKey());
+    seatModal.classList.add("open");
+  }
+
+  seatTakeBtn.onclick = async () => {
+    const seats = [...curRoom.seats], s = seats[curSeatIdx], me = getMyName(), mk = getMyKey();
+    if (s.locked) return alert("Seat is locked");
+    seats[curSeatIdx] = s.key === mk ? { user:null, key:null, numId:null, avatar:"", muted:false, locked:false }
+      : { user:me, key:mk, numId:myNumId, avatar:avatarData.length<180000?avatarData:"", muted:false, locked:false };
+    await updateDoc(doc(db, "rooms", curRoomId), { seats }); closeModals();
+  };
+  seatMuteBtn.onclick = async () => {
+    const seats = [...curRoom.seats];
+    seats[curSeatIdx] = { ...seats[curSeatIdx], muted: !seats[curSeatIdx].muted };
+    await updateDoc(doc(db, "rooms", curRoomId), { seats }); closeModals();
+  };
+  seatKickBtn.onclick = async () => {
+    const seats = [...curRoom.seats];
+    seats[curSeatIdx] = { user:null, key:null, numId:null, avatar:"", muted:false, locked:false };
+    await updateDoc(doc(db, "rooms", curRoomId), { seats }); closeModals();
+  };
+  seatLockBtn.onclick = async () => {
+    const seats = [...curRoom.seats], nextLock = !seats[curSeatIdx].locked;
+    seats[curSeatIdx] = { user:null, key:null, numId:null, avatar:"", muted:false, locked:nextLock };
+    await updateDoc(doc(db, "rooms", curRoomId), { seats }); closeModals();
+  };
+  seatReqBtn.onclick = async () => {
+    const s = curRoom.seats[curSeatIdx];
+    if (s?.key) await sendFriendRequest(s.key, s.user, s.numId || "-");
+    closeModals();
+  };
+
   stMode.onclick = async () => {
     if (!curRoom) return;
-    const modes = ["normal","auction","video","games"];
-    await updateDoc(doc(db, "rooms", curRoomId), { mode: modes[(modes.indexOf(curRoom.mode)+1)%modes.length] });
+    const m = ["normal","auction","video","games"];
+    await updateDoc(doc(db, "rooms", curRoomId), { mode: m[(m.indexOf(curRoom.mode)+1)%m.length] });
   };
   stMusic.onclick = () => musicBox.classList.toggle("hidden");
-  songAdd.onclick = () => {
-    if (!songInput.value.trim()) return;
-    songs.push(songInput.value.trim());
-    songInput.value = "";
-    songList.innerHTML = songs.map((s,i)=>`<div>${i+1}. ${esc(s)}</div>`).join("");
-  };
+  songAdd.onclick = () => { if (!songInput.value.trim()) return; songs.push(songInput.value.trim()); songInput.value = ""; songList.innerHTML = songs.map((s,i)=>`<div>${i+1}. ${esc(s)}</div>`).join(""); };
   ytPlay.onclick = async () => {
-    if (!curRoomId) return;
     const q = ytInput.value.trim();
     ytSearchLink.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(q || "drama")}`;
     await updateDoc(doc(db, "rooms", curRoomId), { ytUrl: q, mode: "video" });
@@ -530,41 +724,16 @@
     micOn = !micOn; micStream.getAudioTracks().forEach(t => t.enabled = micOn);
     stMic.textContent = micOn ? "Mic ON" : "Mic OFF";
   };
-  window.sendRChat = async (t) => {
-    if (curRoomId && t) await addDoc(collection(db, "rooms", curRoomId, "messages"), { sender: hdrName.textContent, text: t, createdAt: serverTimestamp() });
-  };
-  window.sendGift = async (label, cost) => {
-    if (coins < cost) return alert("Not enough coins");
-    coins -= cost; paintCoins();
-    await sendRChat(`sent ${label} (-${cost})`);
-  };
+  window.sendRChat = async (t) => { if (curRoomId && t) await addDoc(collection(db, "rooms", curRoomId, "messages"), { sender: getMyName(), text: t, createdAt: serverTimestamp() }); };
+  window.sendGift = async (lbl, cost) => { if (coins < cost) return alert("Not enough coins"); coins -= cost; paintCoins(); await sendRChat(`sent ${lbl} (-${cost})`); };
   rChatSend.onclick = () => { sendRChat(rChatInput.value.trim()); rChatInput.value = ""; };
   stExit.onclick = () => { stage.classList.remove("open"); curRoomId = null; };
 
-  function drawFriends() {
-    friendsList.innerHTML = ""; dmPeers.innerHTML = "";
-    friends.forEach(f => {
-      const r = document.createElement("div"); r.className = "room-card";
-      r.innerHTML = `<strong>${esc(f)}</strong><button class="btn blue">Chat</button>`;
-      r.querySelector("button").onclick = () => { peer = f; go("msg"); drawDm(); };
-      friendsList.appendChild(r);
-      const p = document.createElement("div"); p.className = "room-card"; p.textContent = f;
-      p.onclick = () => { peer = f; drawDm(); }; dmPeers.appendChild(p);
-    });
-  }
-  function drawDm() {
-    dmPeerTitle.textContent = `Chat: ${peer}`;
-    dmBox.innerHTML = (dms[peer] || []).map(m => `<div><b>${esc(m.s)}:</b> ${esc(m.t)}</div>`).join("");
-  }
-  friendAdd.onclick = () => { if (!friendName.value.trim()) return; friends.push(friendName.value.trim()); localStorage.setItem("abr_fr", JSON.stringify(friends)); friendName.value = ""; drawFriends(); };
-  dmSend.onclick = () => { if (!dmText.value.trim()) return; dms[peer] = dms[peer] || []; dms[peer].push({ s: hdrName.textContent, t: dmText.value.trim() }); localStorage.setItem("abr_dm", JSON.stringify(dms)); dmText.value = ""; drawDm(); };
-  drawFriends(); drawDm();
-
-  saveNick.onclick = () => { hdrName.textContent = meTitle.textContent = nickInput.value.trim() || "Janan"; paintAvatar(); };
+  saveNick.onclick = async () => { hdrName.textContent = meTitle.textContent = nickInput.value.trim() || getMyName(); paintAvatar(); await syncMyUserDoc(); };
   avatarSave.onclick = () => {
     const f = avatarFile.files[0]; if (!f) return;
     const rd = new FileReader();
-    rd.onload = () => { avatarData = rd.result; localStorage.setItem("abr_av", avatarData); paintAvatar(); };
+    rd.onload = async () => { avatarData = rd.result; localStorage.setItem("abr_av", avatarData); paintAvatar(); await syncMyUserDoc(); };
     rd.readAsDataURL(f);
   };
   mUpload.onclick = () => {
