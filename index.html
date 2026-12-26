@@ -1,946 +1,592 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="REPLACE_WITH_YOUR_GOOGLE_VERIFICATION_CODE" />
-  <title>ABR Lounge VIP 2027 — Romantic Voice, Video & Chat Rooms</title>
+  <title>ABR Lounge VIP 2027</title>
   <style>
     :root {
-      --bg: #09030e;
-      --surface: rgba(27, 9, 39, 0.9);
-      --card: rgba(45, 16, 62, 0.82);
-      --rose: #ff2e88;
-      --violet: #9b3dff;
-      --gold: #ffd166;
-      --cyan: #25d0ab;
-      --red: #ff595e;
-      --text: #fff5fb;
-      --muted: #d7b8cf;
+      --bg: #eef3f9;
+      --card: #ffffff;
+      --ink: #121622;
+      --muted: #6b7388;
+      --blue: #2563eb;
+      --pink: #ff4d8d;
+      --gold: #f59e0b;
+      --line: #e2e8f0;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
-      margin: 0; min-height: 100vh; color: var(--text);
-      background:
-        radial-gradient(circle at 12% 10%, rgba(255, 46, 136, 0.35), transparent 40%),
-        radial-gradient(circle at 88% 16%, rgba(155, 61, 255, 0.33), transparent 42%),
-        radial-gradient(circle at 50% 90%, rgba(255, 209, 102, 0.16), transparent 45%),
-        linear-gradient(165deg, #16041f, var(--bg) 68%);
-      padding-bottom: 96px;
+    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 78px; }
+    .shell { max-width: 480px; margin: 0 auto; min-height: 100vh; background: #f7f9fc; }
+    .top {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; background: #fff; border-bottom: 1px solid var(--line);
     }
-    header {
-      position: sticky; top: 0; z-index: 30;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-      padding: 12px 20px; background: rgba(16, 5, 25, 0.94); backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255, 209, 102, 0.3);
+    .me-mini { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; }
+    .av {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg,#ff4d8d,#6366f1); color: #fff;
+      display: grid; place-items: center; font-weight: 800; overflow: hidden;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand strong { font-size: 20px; letter-spacing: 0.5px; color: var(--gold); }
-    .pill {
-      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      background: rgba(255, 209, 102, 0.18); color: var(--gold); border: 1px solid rgba(255,209,102,0.5);
+    .av img { width: 100%; height: 100%; object-fit: cover; }
+    .coins {
+      background: #fff4d6; border: 1px solid #f3c65f; color: #7c4a00;
+      padding: 4px 10px; border-radius: 999px; font-weight: 800; font-size: 12px; cursor: pointer;
     }
-    .pill.live { background: rgba(37, 208, 171, 0.22); color: var(--cyan); border-color: rgba(37,208,171,0.6); }
-    .pill.vip { background: rgba(255, 46, 136, 0.25); color: #ff85b3; border-color: var(--rose); }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
-    .panel {
-      background: var(--surface); backdrop-filter: blur(14px);
-      border-radius: 24px; padding: 18px; border: 1px solid rgba(255, 46, 136, 0.32);
-      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+    .btn {
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      padding: 7px 11px; border-radius: 12px; font-weight: 700; font-size: 12px; cursor: pointer;
     }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    input, select, button {
-      padding: 11px 15px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18);
-      background: #12041a; color: var(--text); font-size: 14px;
+    .btn.blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn.pink { background: var(--pink); color: #fff; border-color: var(--pink); }
+    .btn.gold { background: #fff7ed; color: #9a3412; border-color: #fdba74; }
+    .page { padding: 12px; display: grid; gap: 10px; }
+    .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .strip-box {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px;
+      padding: 10px; text-align: center; font-weight: 800; font-size: 12px; cursor: pointer;
     }
-    button.primary {
-      background: linear-gradient(135deg, var(--rose), var(--violet)); border: none; font-weight: 700; cursor: pointer;
-      box-shadow: 0 6px 20px rgba(255, 46, 136, 0.38);
+    .hero-game {
+      border-radius: 22px; padding: 22px 18px; color: #fff; cursor: pointer;
+      background: linear-gradient(135deg,#ff5f6d,#ffc371);
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 12px 24px rgba(255,95,109,0.25);
     }
-    button.gold {
-      background: linear-gradient(135deg, rgba(255,209,102,0.22), rgba(255,46,136,0.2));
-      border: 1px solid rgba(255,209,102,0.7); color: var(--gold); font-weight: 700; cursor: pointer;
+    .hero-game h2 { margin: 0; font-size: 26px; letter-spacing: .3px; }
+    .hero-game span { background: rgba(255,255,255,.25); padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 12px; }
+    .g-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .g-card {
+      border-radius: 18px; padding: 16px 14px; color: #fff; font-weight: 800; font-size: 16px;
+      cursor: pointer; min-height: 78px; display: flex; align-items: flex-end; justify-content: space-between;
     }
-    button.ghost { background: #14061d; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; }
-    .auth-card {
-      max-width: 480px; margin: 28px auto; display: grid; gap: 14px;
-      background: var(--surface); border: 1px solid rgba(255,209,102,0.5); border-radius: 26px; padding: 24px;
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .room-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .top-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
-    .mini-stat {
-      background: var(--card); border: 1px solid rgba(255,209,102,0.32);
-      border-radius: 18px; padding: 12px; text-align: center; font-weight: 700; cursor: pointer;
+    .stage {
+      position: fixed; inset: 0; z-index: 40; max-width: 480px; margin: 0 auto;
+      background: #14111d; color: #fff; display: none; flex-direction: column;
+      padding: 12px; gap: 10px; overflow-y: auto;
     }
-    .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
-    .game-card {
-      border-radius: 20px; padding: 16px; font-weight: 800; cursor: pointer;
-      display: grid; gap: 6px; border: 1px solid rgba(255,255,255,0.2);
-      background: linear-gradient(135deg, #ff2e88, #ff85b3); color: #1a0414;
-    }
-    .game-card:nth-child(2n) { background: linear-gradient(135deg, #7b2cbf, #c77dff); color: #fff; }
-    .game-card:nth-child(3n) { background: linear-gradient(135deg, #e0aa3e, #ffd166); color: #1c1004; }
-    .rooms-list, .friends-list { display: grid; gap: 12px; }
-    .room-row, .friend-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      background: var(--card); border: 1px solid rgba(255,46,136,0.28); padding: 15px 18px; border-radius: 18px;
-    }
-    .seats { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px; margin: 14px 0; }
+    .stage.open { display: flex; }
+    .seats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .seat {
-      background: #12041a; border: 1px dashed rgba(255,209,102,0.55); border-radius: 18px;
-      padding: 12px 10px; text-align: center; font-size: 12px; cursor: pointer; display: grid; gap: 5px;
+      background: rgba(255,255,255,.08); border: 1px dashed rgba(255,255,255,.35);
+      border-radius: 14px; padding: 10px 6px; text-align: center; font-size: 12px; cursor: pointer;
     }
-    .seat.locked { border-style: solid; border-color: var(--red); opacity: 0.75; }
-    .seat.taken { border-style: solid; border-color: var(--cyan); background: rgba(37,208,171,0.18); }
-    .seat.speaking { box-shadow: 0 0 0 2px var(--rose), 0 0 22px rgba(255,46,136,0.7); }
-    .meter-wrap { height: 6px; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; }
-    .meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--rose)); transition: width 90ms linear; }
-    .yt-box { display: none; margin: 12px 0; background: #09020f; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,209,102,0.35); }
-    .yt-box.active { display: block; }
-    iframe { width: 100%; height: 320px; border: 0; }
-    .chat { height: 230px; overflow-y: auto; background: #0d0315; border-radius: 16px; padding: 12px; display: grid; gap: 8px; margin-bottom: 10px; }
-    .msg { background: #260c36; border: 1px solid rgba(255,46,136,0.22); padding: 10px 14px; border-radius: 14px; font-size: 13px; }
-    .tools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0; }
-    .tool-btn { background: #160622; border: 1px solid rgba(255,209,102,0.35); border-radius: 14px; padding: 11px 8px; text-align: center; font-size: 12px; cursor: pointer; }
-    .bff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
-    .bff-card { background: var(--card); border-radius: 16px; padding: 14px; text-align: center; font-size: 13px; border: 1px solid rgba(255,209,102,0.55); }
-    .status-box { background: #12041a; border: 1px solid rgba(255,209,102,0.42); border-radius: 18px; padding: 16px; margin-top: 12px; font-size: 13px; }
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none;
-      align-items: center; justify-content: center; z-index: 70; padding: 20px;
+    .seat.taken { border-style: solid; border-color: #22c55e; background: rgba(34,197,94,.16); }
+    .seat.locked { border-style: solid; border-color: #ef4444; opacity: .75; }
+    .yt-wrap { background: #000; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.15); }
+    .yt-wrap iframe { width: 100%; height: 215px; border: 0; display: block; }
+    .chat { height: 150px; overflow-y: auto; background: rgba(0,0,0,.35); border-radius: 12px; padding: 8px; display: grid; gap: 5px; font-size: 13px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 14px; display: grid; gap: 10px; }
+    .bff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .bff-item {
+      background: #fff5f8; border: 1px solid #fecdd3; border-radius: 14px;
+      padding: 10px; text-align: center; font-size: 12px; font-weight: 800; cursor: pointer;
     }
-    .modal-bg.open { display: flex; }
-    .modal { width: 100%; max-width: 480px; background: #1d092b; border: 1px solid rgba(255,209,102,0.45); border-radius: 24px; padding: 22px; display: grid; gap: 12px; }
-    nav.bottom {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      background: rgba(14, 4, 22, 0.98); backdrop-filter: blur(14px); border-top: 1px solid rgba(255,209,102,0.28);
+    .bff-item.owned { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .moments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .moments img, .moments video { width: 100%; height: 92px; object-fit: cover; border-radius: 10px; background: #111; }
+    .modal { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal.open { display: flex; }
+    .modal-box { width: 100%; max-width: 390px; background: #fff; color: var(--ink); border-radius: 20px; padding: 16px; display: grid; gap: 10px; }
+    input, select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); font-size: 14px; }
+    .nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; max-width: 480px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(5, 1fr); background: #fff; border-top: 1px solid var(--line);
     }
-    nav.bottom button { background: none; border: none; border-radius: 0; padding: 14px 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
-    nav.bottom button.active { color: var(--gold); }
+    .nav button { border: 0; background: none; padding: 10px 2px; font-size: 11px; font-weight: 800; color: var(--muted); cursor: pointer; }
+    .nav button.active { color: var(--blue); }
     .hidden { display: none !important; }
-    .emoji-box { display: flex; gap: 6px; overflow-x: auto; padding: 6px 0; }
-    .emoji-btn { background: #260c36; border: 1px solid rgba(255,46,136,0.3); border-radius: 10px; padding: 6px 10px; cursor: pointer; font-size: 16px; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <strong>ABR LOUNGE VIP 2027</strong>
-      <span class="pill vip" id="ownerBadge">GUEST</span>
-      <span class="pill" id="userUidTag">ID: -</span>
-      <span class="pill" id="voiceState">Mic: OFF</span>
+<div class="shell">
+  <header class="top">
+    <div class="me-mini">
+      <div class="av" id="hdrAv">J</div>
+      <div>
+        <div id="hdrName">Janan</div>
+        <small style="color:var(--muted);font-weight:600;">ID: <span id="hdrId">597091367</span></small>
+      </div>
+      <span class="coins" id="coinBadge" onclick="addCoins(50)">79 +</span>
     </div>
-    <div class="row">
-      <button class="gold" id="openAuthBtn">Sign In / Create Account</button>
-      <button class="primary" id="openCreateBtn">+ Create VIP Room (10 Coins)</button>
+    <div style="display:flex;gap:6px;">
+      <button class="btn" id="authOpen">Sign In</button>
+      <button class="btn blue" id="createOpen">+ Room</button>
     </div>
   </header>
 
-  <main class="wrap">
-    <!-- TAB 1: GAMES HUB -->
-    <section class="panel" id="view-games">
-      <div class="top-strip">
-        <div class="mini-stat" onclick="switchView('rooms')">👑 VIP Ranking</div>
-        <div class="mini-stat" onclick="switchView('friends')">🌹 Friends</div>
-        <div class="mini-stat" onclick="switchView('me')">✨ Verify / VIP</div>
-        <div class="mini-stat" onclick="alert('User Balance: 100 Free Coins for testing')">💰 Coins: 100</div>
+  <!-- HOME / GAMES -->
+  <section class="page" id="p-games">
+    <div class="strip">
+      <div class="strip-box" onclick="go('rooms')">🏆 Ranking</div>
+      <div class="strip-box" onclick="go('msg')">🎁 Tasks</div>
+      <div class="strip-box" onclick="go('disc')">👥 Friends</div>
+    </div>
+    <div class="hero-game" onclick="openGameModal('Mimic King')">
+      <div>
+        <h2>Mimic King</h2>
+        <small style="opacity:.92;">Party Voice Game • Tap to Play</small>
       </div>
-      <div class="games-grid" id="gamesGrid"></div>
-      <div class="panel" style="margin-top:14px;background:#12041a;">
-        <div class="row" style="justify-content:space-between;">
-          <strong id="activeGame">Ludo</strong>
-          <span class="pill" id="gameScore">Score: 0</span>
-        </div>
-        <p id="gameOutput" style="font-size:20px;margin:12px 0;">🎲 Ready</p>
-        <div class="row">
-          <button class="primary" id="playGameBtn">Play / Roll</button>
-          <button class="gold" id="sendScoreBtn">Send Score to Room</button>
-        </div>
+      <span>PLAY</span>
+    </div>
+    <div class="g-row">
+      <div class="g-card" style="background:linear-gradient(135deg,#38bdf8,#2563eb);" onclick="openGameModal('Crazy Airlines')">
+        <span>Crazy Airlines</span><small>✈️</small>
       </div>
-    </section>
+      <div class="g-card" style="background:linear-gradient(135deg,#f59e0b,#ef4444);" onclick="openGameModal('Paint Hide')">
+        <span>Paint Hide</span><small>🎨</small>
+      </div>
+      <div class="g-card" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);" onclick="openGameModal('Jackaroo')">
+        <span>Jackaroo</span><small>🃏</small>
+      </div>
+      <div class="g-card" style="background:linear-gradient(135deg,#10b981,#0d9488);" onclick="openGameModal('Ludo')">
+        <span>Ludo</span><small>🎲</small>
+      </div>
+    </div>
+  </section>
 
-    <!-- TAB 2: AUDIO / VIDEO / CHAT ROOMS -->
-    <section class="panel hidden" id="view-rooms">
-      <div class="row" style="margin-bottom:12px;">
-        <button class="ghost filter-btn" data-mode="all">All VIP</button>
-        <button class="ghost filter-btn" data-mode="audio">Audio Room</button>
-        <button class="ghost filter-btn" data-mode="video">Video Room</button>
-        <button class="ghost filter-btn" data-mode="games">Games</button>
-        <button class="ghost filter-btn" data-mode="auction">Auction</button>
-      </div>
-      <div class="rooms-list" id="roomsList"></div>
+  <!-- VOICE ROOM -->
+  <section class="page hidden" id="p-rooms">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="margin:0;">Voice Room</h3>
+      <button class="btn blue" id="createTempBtn">+ Create temporary room</button>
+    </div>
+    <div class="chips">
+      <button class="btn blue" data-f="all">All</button>
+      <button class="btn" data-f="normal">Normal</button>
+      <button class="btn" data-f="auction">Auction</button>
+      <button class="btn" data-f="video">Video</button>
+      <button class="btn" data-f="games">Games</button>
+    </div>
+    <div id="roomsList" style="display:grid;gap:8px;"></div>
+  </section>
 
-      <div class="panel hidden" id="roomStage" style="margin-top:16px;background:#110319;">
-        <div class="row" style="justify-content:space-between;">
+  <!-- MESSAGE -->
+  <section class="page hidden" id="p-msg">
+    <h3 style="margin:0;">Message</h3>
+    <div id="dmPeers" style="display:grid;gap:6px;"></div>
+    <div class="card">
+      <strong id="dmPeerTitle">Chat</strong>
+      <div class="chat" id="dmBox" style="background:#f1f5f9;color:var(--ink);"></div>
+      <div style="display:flex;gap:6px;">
+        <input id="dmText" placeholder="Send message..." />
+        <button class="btn blue" id="dmSend">Send</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCOVER -->
+  <section class="page hidden" id="p-disc">
+    <h3 style="margin:0;">Friends & Follow</h3>
+    <div style="display:flex;gap:6px;">
+      <input id="friendName" placeholder="Add friend..." />
+      <button class="btn blue" id="friendAdd">Add</button>
+    </div>
+    <div id="friendsList" style="display:grid;gap:8px;"></div>
+  </section>
+
+  <!-- ME -->
+  <section class="page hidden" id="p-me">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;gap:10px;align-items:center;">
+          <div class="av" id="meAv" style="width:52px;height:52px;font-size:20px;">J</div>
           <div>
-            <h3 id="stageTitle" style="margin:0;">VELVET VIP LOUNGE</h3>
-            <small id="stageMeta" style="color:var(--muted);"></small>
-          </div>
-          <div class="row">
-            <button class="primary" id="toggleMicBtn">🎙️ Seat Mic ON/OFF</button>
-            <button class="gold" id="openModeBtn">Audio/Video Mode</button>
-            <button class="ghost" id="exitRoomBtn">Exit</button>
+            <strong id="meTitle">Janan</strong><br>
+            <small style="color:var(--muted);">ID: <span id="meId">597091367</span> • Lv.43</small>
           </div>
         </div>
-
-        <div class="status-box" style="margin:12px 0;">
-          <strong>Multi-User Seat Voice (WebRTC Mesh)</strong>
-          <div class="row" style="margin-top:8px;">
-            <small id="rtcStatus" style="color:var(--muted);">سیٹ پر بیٹھیں اور Mic ON کریں — روم کے دوسرے سیٹ والے یوزرز سے آڈیو کنیکٹ ہوگی۔</small>
-            <button class="gold" id="connectVoiceBtn">Connect Room Voice</button>
-          </div>
-          <div id="remoteAudioSink" class="hidden"></div>
-        </div>
-
-        <div class="seats" id="seatsGrid"></div>
-
-        <div class="panel" style="background:#190727;margin:12px 0;">
-          <div class="row">
-            <input id="ytInput" placeholder="YouTube لنک یا ڈرامے کا نام لکھیں..." style="flex:1;min-width:220px;" />
-            <button class="primary" id="playYtBtn">Room میں چلائیں</button>
-            <a id="openYtDirect" href="https://www.youtube.com" target="_blank" rel="noopener">
-              <button type="button" class="gold">▶️ Direct YouTube Open</button>
-            </a>
-          </div>
-          <div class="yt-box" id="ytBox">
-            <iframe id="ytFrame" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-          </div>
-        </div>
-
-        <div class="tools-grid">
-          <button class="tool-btn" onclick="roomAction('🧧 Red Packet')">Red Packet</button>
-          <button class="tool-btn" onclick="roomAction('🎰 Lottery')">Lottery</button>
-          <button class="tool-btn" id="openMusicBtn">🎵 Music</button>
-          <button class="tool-btn" onclick="roomAction('📊 Scoreboard')">Scoreboard</button>
-        </div>
-
-        <div class="row" style="margin-bottom:10px;">
-          <button class="gold" onclick="roomAction('🌹 Velvet Rose')">🌹 Rose</button>
-          <button class="gold" onclick="roomAction('👑 VIP Crown')">👑 Crown</button>
-          <button class="gold" onclick="roomAction('💎 Diamond BFF')">💎 Diamond</button>
-        </div>
-
-        <div class="emoji-box">
-          <button class="emoji-btn" onclick="sendEmoji('😍')">😍</button>
-          <button class="emoji-btn" onclick="sendEmoji('😂')">😂</button>
-          <button class="emoji-btn" onclick="sendEmoji('🔥')">🔥</button>
-          <button class="emoji-btn" onclick="sendEmoji('❤️')">❤️</button>
-          <button class="emoji-btn" onclick="sendEmoji('🌹')">🌹</button>
-          <button class="emoji-btn" onclick="sendEmoji('👑')">👑</button>
-          <button class="emoji-btn" onclick="sendEmoji('🎉')">🎉</button>
-          <button class="emoji-btn" onclick="sendEmoji('😎')">😎</button>
-        </div>
-
-        <div class="chat" id="roomChat"></div>
-        <div class="row">
-          <input id="chatInput" placeholder="VIP چیٹنگ روم میں میسج لکھیں..." style="flex:1;" />
-          <button class="primary" id="sendChatBtn">Send</button>
+        <button class="btn" id="signOutBtn">Sign Out</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:6px;">
+        <input id="nickInput" placeholder="Nickname" />
+        <button class="btn blue" id="saveNick">Save</button>
+      </div>
+      <div>
+        <strong>Avatar Upload</strong>
+        <div style="display:flex;gap:6px;margin-top:6px;">
+          <input type="file" id="avatarFile" accept="image/*" />
+          <button class="btn" id="avatarSave">Set Avatar</button>
         </div>
       </div>
-    </section>
-
-    <!-- TAB 3: FRIENDS ROOM -->
-    <section class="panel hidden" id="view-friends">
-      <h2 style="margin:0 0 12px;">Friends Room & Private Chat</h2>
-      <div class="row" style="margin-bottom:14px;">
-        <input id="newFriendName" placeholder="دوست کا نام شامل کریں..." style="flex:1;" />
-        <button class="primary" id="addFriendBtn">+ Add Friend</button>
-      </div>
-      <div class="friends-list" id="friendsList"></div>
-
-      <div class="panel hidden" id="friendChatPanel" style="margin-top:14px;background:#12041a;">
-        <div class="row" style="justify-content:space-between;margin-bottom:10px;">
-          <strong id="friendChatTitle">Friend Chat</strong>
-          <button class="gold" id="inviteFriendBtn">🎙️ Invite to Current Room</button>
-        </div>
-        <div class="chat" id="friendChatBox"></div>
-        <div class="row">
-          <input id="friendMsgInput" placeholder="پرائیویٹ میسج لکھیں..." style="flex:1;" />
-          <button class="primary" id="sendFriendMsgBtn">Send</button>
+      <div>
+        <strong>BFF Cards & Gifting (Purchase)</strong>
+        <div class="bff-grid" style="margin-top:6px;">
+          <div class="bff-item" id="bff-bike" onclick="buyBff('bike','BFF Bike',20)">BFF Bike<br><small>20 Coins</small></div>
+          <div class="bff-item" id="bff-plane" onclick="buyBff('plane','BFF Plane',30)">BFF Plane<br><small>30 Coins</small></div>
+          <div class="bff-item" id="bff-gift" onclick="buyBff('gift','Gift Wall',15)">Gift Wall<br><small>15 Coins</small></div>
         </div>
       </div>
-    </section>
-
-    <!-- TAB 4: ME / PROFILE & DOMAIN VERIFICATION -->
-    <section class="panel hidden" id="view-me">
-      <div class="row" style="justify-content:space-between;margin-bottom:14px;">
-        <h2 style="margin:0;">VIP Profile, BFF & Asset Upload</h2>
-        <button class="ghost" id="signOutBtn">Sign Out</button>
-      </div>
-      <div class="row" style="margin-bottom:14px;">
-        <input id="nickInput" value="Janan" placeholder="Nickname" />
-        <input id="emailInput" value="traderabr33067@gmail.com" placeholder="Account Email" disabled />
-        <button class="primary" id="saveMeBtn">Save</button>
-      </div>
-      
-      <div class="status-box">
-        <strong>Profile Video & Picture Upload (2027 VIP Locker)</strong>
-        <p style="margin:6px 0 10px;color:var(--muted);">اپنی پروفائل کے لیے تصویر یا مختصر ویڈیو اپ لوڈ کریں۔</p>
-        <div class="row">
-          <input type="file" id="assetUpload" accept="image/*,video/mp4" />
-          <button class="gold" id="uploadAssetBtn">Upload to Profile</button>
+      <div>
+        <strong>Moments (Photo / Video)</strong>
+        <div style="display:flex;gap:6px;margin:6px 0;">
+          <input type="file" id="mFile" accept="image/*,video/*" />
+          <button class="btn blue" id="mUpload">Upload</button>
         </div>
-        <div id="mediaPreview" class="row" style="margin-top:10px;"></div>
+        <div class="moments" id="mGrid"></div>
       </div>
-
-      <div class="bff-grid">
-        <div class="bff-card">👑 VIP LV.10<br><small>Romantic Aura</small></div>
-        <div class="bff-card">💎 BFF LV.5<br><small>Soulmate Card</small></div>
-        <div class="bff-card">🌹 Gift Wall<br><small>192 Gifts</small></div>
-      </div>
-
-      <div class="status-box">
-        <strong>Domain & Search Console Verification</strong>
-        <p style="margin:6px 0 10px;color:var(--muted);">
-          Active Domain: <code id="currentDomainText">-</code>
-        </p>
-        <div class="row">
-          <input id="verifyCodeInput" placeholder="Google verification code ya HTML tag" style="flex:1;min-width:220px;" />
-          <button class="primary" id="saveVerifyBtn">Apply & Save Meta</button>
-          <button class="gold" id="downloadVerifyFileBtn">Download google*.html</button>
+      <div style="border-top:1px solid var(--line);padding-top:8px;">
+        <strong>Search Console Verification</strong>
+        <div style="display:flex;gap:6px;margin-top:6px;">
+          <input id="vCode" placeholder="Google verification code" />
+          <button class="btn blue" id="vSave">Save</button>
         </div>
-        <p id="verifyStatusText" style="margin:8px 0 0;color:var(--gold);"></p>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <!-- AUTH / CREATE ACCOUNT MODAL -->
-  <div class="modal-bg" id="authModal">
-    <div class="auth-card">
-      <div class="auth-tabs">
-        <button class="primary" id="tabLoginBtn">Sign In</button>
-        <button class="ghost" id="tabSignupBtn">Create Account</button>
+  <!-- ROOM STAGE -->
+  <div class="stage" id="stage">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <strong id="stTitle">EVERYONE</strong><br>
+        <small id="stMeta" style="opacity:.75;"></small>
       </div>
-      <h3 id="authTitle" style="margin:0;color:var(--gold);">Sign In to ABR Lounge VIP</h3>
-      <input id="authName" placeholder="Full Name / Nickname (for Sign Up)" class="hidden" />
-      <input id="authEmail" type="email" placeholder="Gmail / Email" value="traderabr33067@gmail.com" />
-      <input id="authPass" type="password" placeholder="Password (min 6 chars)" />
-      <button class="primary" id="submitAuthBtn">Continue</button>
-      <small id="authStatus" style="color:var(--muted);"></small>
-      <button class="ghost" onclick="closeAllModals()">Close</button>
+      <div style="display:flex;gap:5px;">
+        <button class="btn" id="stMode">Mode</button>
+        <button class="btn" id="stMusic">Music</button>
+        <button class="btn" id="stMic">Mic OFF</button>
+        <button class="btn" id="stExit">Exit</button>
+      </div>
+    </div>
+
+    <div class="seats" id="seats"></div>
+
+    <div class="yt-wrap" id="ytWrap">
+      <div style="display:flex;gap:6px;padding:8px;background:#1d192b;">
+        <input id="ytInput" placeholder="YouTube URL or search..." style="background:#2d2742;color:#fff;border-color:#443c63;" />
+        <button class="btn blue" id="ytPlay">Play</button>
+        <a id="ytSearchLink" href="https://www.youtube.com/results?search_query=drama" target="_blank" rel="noopener">
+          <button type="button" class="btn pink">YouTube</button>
+        </a>
+      </div>
+      <iframe id="ytFrame" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    </div>
+
+    <div id="musicBox" class="hidden" style="background:rgba(255,255,255,.08);border-radius:12px;padding:8px;">
+      <div style="display:flex;gap:6px;margin-bottom:6px;">
+        <input id="songInput" placeholder="Add song..." style="background:#2d2742;color:#fff;border-color:#443c63;" />
+        <button class="btn blue" id="songAdd">Add</button>
+      </div>
+      <div id="songList" style="font-size:12px;display:grid;gap:4px;"></div>
+    </div>
+
+    <div class="chat" id="rChat"></div>
+    <div style="display:flex;gap:6px;">
+      <button class="btn gold" onclick="sendGift('🌹 Rose',5)">🌹</button>
+      <button class="btn gold" onclick="sendGift('💎 Diamond',15)">💎</button>
+      <button class="btn" onclick="sendRChat('👑')">👑</button>
+      <input id="rChatInput" placeholder="Say something..." style="background:#2d2742;color:#fff;border-color:#443c63;" />
+      <button class="btn blue" id="rChatSend">Send</button>
+    </div>
+  </div>
+
+  <!-- GAME MODAL -->
+  <div class="modal" id="gameModal">
+    <div class="modal-box">
+      <h3 id="gameTitle" style="margin:0;">Mimic King</h3>
+      <p id="gameStatus" style="margin:0;color:var(--muted);">Roll to start a quick round and win coins.</p>
+      <div style="display:flex;gap:8px;">
+        <button class="btn blue" id="gameRollBtn">Roll / Play</button>
+        <button class="btn" onclick="closeModals()">Close</button>
+      </div>
     </div>
   </div>
 
   <!-- CREATE ROOM MODAL -->
-  <div class="modal-bg" id="createModal">
-    <div class="modal">
-      <h3 style="margin:0;color:var(--gold);">Create VIP Room (Fee: 10 Coins)</h3>
-      <input id="roomTitleInput" placeholder="Room Name (e.g. Velvet Night)" />
-      <label class="row"><input type="checkbox" id="roomPassToggle" /> Password</label>
-      <input id="roomPassInput" placeholder="Enter Password" class="hidden" />
-      <select id="roomModeInput">
-        <option value="audio">Audio Room</option>
-        <option value="video">Video Room</option>
-        <option value="games">Games</option>
+  <div class="modal" id="createModal">
+    <div class="modal-box">
+      <h3 style="margin:0;">Create temporary room (10 Coins)</h3>
+      <input id="rName" value="EVERYONE" placeholder="Room name" />
+      <select id="rMode">
+        <option value="normal">Normal</option>
         <option value="auction">Auction</option>
+        <option value="video">Video</option>
+        <option value="games">Games</option>
       </select>
-      <div class="row" style="justify-content:flex-end;">
-        <button class="ghost" onclick="closeAllModals()">Cancel</button>
-        <button class="primary" id="confirmCreateBtn">Confirm & Pay 10 Coins</button>
+      <label style="font-size:13px;"><input type="checkbox" id="rLock" style="width:auto;" /> Lock Room</label>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button class="btn" onclick="closeModals()">Cancel</button>
+        <button class="btn blue" id="rConfirm">Create</button>
       </div>
     </div>
   </div>
 
-  <!-- SEAT MODAL -->
-  <div class="modal-bg" id="seatModal">
-    <div class="modal">
-      <h3 id="seatModalTitle" style="margin:0;">Seat Controls</h3>
-      <button class="primary" id="takeSeatBtn">Take / Leave Seat</button>
-      <button class="gold" id="toggleSeatMicBtn">🎙️ Mute / Unmute Seat Mic</button>
-      <button class="ghost" id="lockSeatBtn">🔒 Lock / Open Seat</button>
-      <button class="ghost" onclick="closeAllModals()">Cancel</button>
+  <!-- AUTH MODAL -->
+  <div class="modal" id="authModal">
+    <div class="modal-box">
+      <h3 style="margin:0;">Sign In / Sign Up</h3>
+      <input id="aEmail" type="email" value="traderabr33067@gmail.com" />
+      <input id="aPass" type="password" placeholder="Password (6+ chars)" />
+      <div style="display:flex;gap:8px;">
+        <button class="btn blue" id="aLogin">Sign In</button>
+        <button class="btn" id="aSignup">Sign Up</button>
+        <button class="btn" onclick="closeModals()">Close</button>
+      </div>
+      <small id="aMsg" style="color:var(--muted);"></small>
     </div>
   </div>
 
-  <!-- MODE MODAL -->
-  <div class="modal-bg" id="modeModal">
-    <div class="modal">
-      <h3 style="margin:0;">Switch Room Mode</h3>
-      <select id="modeSelect">
-        <option value="audio">Audio Room</option>
-        <option value="video">Video Room</option>
-        <option value="games">Games</option>
-        <option value="auction">Auction</option>
-      </select>
-      <button class="primary" id="confirmModeBtn">Confirm</button>
-      <button class="ghost" onclick="closeAllModals()">Cancel</button>
-    </div>
-  </div>
-
-  <!-- MUSIC MODAL -->
-  <div class="modal-bg" id="musicModal">
-    <div class="modal">
-      <h3 style="margin:0;">Order Song</h3>
-      <input id="songInput" placeholder="Song Name..." />
-      <button class="primary" id="confirmSongBtn">Order</button>
-      <button class="ghost" onclick="closeAllModals()">Cancel</button>
-    </div>
-  </div>
-
-  <nav class="bottom">
-    <button class="active" data-view="games">Games</button>
-    <button data-view="rooms">Rooms</button>
-    <button data-view="friends">Friends</button>
-    <button data-view="me">Me</button>
+  <nav class="nav">
+    <button class="active" data-p="games">Games</button>
+    <button data-p="rooms">Voice Room</button>
+    <button data-p="msg">Message</button>
+    <button data-p="disc">Discover</button>
+    <button data-p="me">Me</button>
   </nav>
+</div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import {
-      getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-      signOut, onAuthStateChanged, updateProfile
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore, collection, addDoc, setDoc, onSnapshot, query, orderBy,
-      doc, updateDoc, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, doc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const OWNER_EMAIL = "traderabr33067@gmail.com";
-    const ALLOWED_DOMAINS = ["traderabr67-afk.github.io", "localhost", "127.0.0.1"];
-    const firebaseConfig = {
-      apiKey: "AIzaSyBvUNQgIs1oE6df-MgI8o1NcA6nDBNUAIE",
-      authDomain: "abr-velvet-lounge.firebaseapp.com",
-      projectId: "abr-velvet-lounge",
-      storageBucket: "abr-velvet-lounge.firebasestorage.app",
-      messagingSenderId: "935205644449",
-      appId: "1:935205644449:web:241c17c05e7df88f3528e0",
-      measurementId: "G-8G18R408FF"
-    };
+  const firebaseConfig = {
+    apiKey: "AIzaSyBvUNQgIs1oE6df-MgI8o1NcA6nDBNUAIE",
+    authDomain: "abr-velvet-lounge.firebaseapp.com",
+    projectId: "abr-velvet-lounge",
+    storageBucket: "abr-velvet-lounge.firebasestorage.app",
+    messagingSenderId: "935205644449",
+    appId: "1:935205644449:web:241c17c05e7df88f3528e0",
+    measurementId: "G-8G18R408FF"
+  };
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const peerId = "peer_" + Math.random().toString(36).slice(2, 9);
-    let userCoins = 100;
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
 
-    // Auth / Create Account UI
-    let authMode = "login";
-    const authModal = document.getElementById("authModal");
-    document.getElementById("openAuthBtn").onclick = () => authModal.classList.add("open");
-    document.getElementById("tabLoginBtn").onclick = () => {
-      authMode = "login";
-      document.getElementById("authTitle").textContent = "Sign In to ABR Lounge VIP";
-      document.getElementById("authName").classList.add("hidden");
-      document.getElementById("tabLoginBtn").className = "primary";
-      document.getElementById("tabSignupBtn").className = "ghost";
-    };
-    document.getElementById("tabSignupBtn").onclick = () => {
-      authMode = "signup";
-      document.getElementById("authTitle").textContent = "Create New VIP Account";
-      document.getElementById("authName").classList.remove("hidden");
-      document.getElementById("tabSignupBtn").className = "primary";
-      document.getElementById("tabLoginBtn").className = "ghost";
-    };
+  let coins = Number(localStorage.getItem("abr_c") || 79);
+  let filter = "all", curRoomId = null, curRoom = null, unR = null, unC = null;
+  let micStream = null, micOn = false, songs = [], activeGame = "Mimic King";
+  let friends = JSON.parse(localStorage.getItem("abr_fr") || '["Dawood Trader","Anabia","Tariq"]');
+  let peer = friends[0] || "Dawood Trader";
+  let dms = JSON.parse(localStorage.getItem("abr_dm") || "{}");
+  let moments = JSON.parse(localStorage.getItem("abr_mo") || "[]");
+  let ownedBff = JSON.parse(localStorage.getItem("abr_bff") || "[]");
+  let avatarData = localStorage.getItem("abr_av") || "";
 
-    document.getElementById("submitAuthBtn").onclick = async () => {
-      const email = document.getElementById("authEmail").value.trim();
-      const pass = document.getElementById("authPass").value;
-      const name = document.getElementById("authName").value.trim() || email.split("@")[0];
-      const status = document.getElementById("authStatus");
-      try {
-        if (authMode === "signup") {
-          const cred = await createUserWithEmailAndPassword(auth, email, pass);
-          await updateProfile(cred.user, { displayName: name });
-          status.textContent = "Account created & signed in!";
-          document.getElementById("userUidTag").textContent = `ID: ${cred.user.uid.slice(0, 8)}`;
-        } else {
-          const cred = await signInWithEmailAndPassword(auth, email, pass);
-          status.textContent = "Signed in successfully!";
-          document.getElementById("userUidTag").textContent = `ID: ${cred.user.uid.slice(0, 8)}`;
-        }
-        setTimeout(() => closeAllModals(), 500);
-      } catch (e) {
-        status.textContent = e.message;
-      }
-    };
+  const paintCoins = () => { coinBadge.textContent = `${coins} +`; localStorage.setItem("abr_c", String(coins)); };
+  paintCoins();
+  window.addCoins = (n) => { coins += n; paintCoins(); };
 
-    document.getElementById("signOutBtn").onclick = () => signOut(auth).catch(() => {});
+  function paintAvatar() {
+    const html = avatarData ? `<img src="${avatarData}" alt="av" />` : (hdrName.textContent || "J").slice(0, 1).toUpperCase();
+    hdrAv.innerHTML = html;
+    meAv.innerHTML = html;
+  }
+  paintAvatar();
 
-    onAuthStateChanged(auth, (user) => {
-      const badge = document.getElementById("ownerBadge");
-      const authBtn = document.getElementById("openAuthBtn");
-      if (user) {
-        const isOwner = (user.email || "").toLowerCase() === OWNER_EMAIL;
-        badge.textContent = isOwner ? "OWNER VIP" : "VIP MEMBER";
-        authBtn.textContent = user.displayName || user.email;
-        document.getElementById("emailInput").value = user.email || "";
-        document.getElementById("userUidTag").textContent = `ID: ${user.uid.slice(0, 8)}`;
-        if (user.displayName) document.getElementById("nickInput").value = user.displayName;
-      } else {
-        syncOwner();
-        authBtn.textContent = "Sign In / Create Account";
-        document.getElementById("userUidTag").textContent = "ID: -";
-      }
+  function paintBff() {
+    ["bike", "plane", "gift"].forEach(k => {
+      const el = document.getElementById("bff-" + k);
+      if (el) el.classList.toggle("owned", ownedBff.includes(k));
     });
+  }
+  paintBff();
 
-    // Asset upload simulation
-    document.getElementById("uploadAssetBtn").onclick = () => {
-      const fileInput = document.getElementById("assetUpload");
-      if (!fileInput.files.length) return alert("Select an image or video first!");
-      const file = fileInput.files[0];
-      const preview = document.getElementById("mediaPreview");
-      preview.innerHTML = `<span>Uploaded: <b>${file.name}</b> (Saved to Profile)</span>`;
-    };
+  window.go = (p) => {
+    ["games","rooms","msg","disc","me"].forEach(k => document.getElementById("p-"+k).classList.toggle("hidden", k !== p));
+    document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.p === p));
+  };
+  document.querySelectorAll(".nav button").forEach(b => b.onclick = () => go(b.dataset.p));
+  window.closeModals = () => document.querySelectorAll(".modal").forEach(m => m.classList.remove("open"));
+  authOpen.onclick = () => authModal.classList.add("open");
+  createOpen.onclick = createTempBtn.onclick = () => createModal.classList.add("open");
 
-    // Domain Verification
-    const currentHost = window.location.hostname || "local-file";
-    document.getElementById("currentDomainText").textContent =
-      `${window.location.origin || currentHost} (${ALLOWED_DOMAINS.includes(currentHost) ? "Verified Host" : "Custom Host"})`;
+  window.openGameModal = (name) => {
+    activeGame = name;
+    gameTitle.textContent = name;
+    gameStatus.textContent = "Ready for round.";
+    gameModal.classList.add("open");
+  };
+  gameRollBtn.onclick = () => {
+    const r = Math.floor(Math.random() * 6) + 1;
+    coins += r; paintCoins();
+    gameStatus.textContent = `${activeGame}: rolled ${r} (+${r} coins)`;
+  };
 
-    function applyVerificationCode(rawValue) {
-      const cleaned = String(rawValue || "").replace(/.*content=["']([^"']+)["'].*/i, "$1").trim();
-      let meta = document.querySelector('meta[name="google-site-verification"]');
-      if (!meta) { meta = document.createElement("meta"); meta.name = "google-site-verification"; document.head.appendChild(meta); }
-      if (cleaned) {
-        meta.content = cleaned;
-        localStorage.setItem("abr_google_verify_code", cleaned);
-        document.getElementById("verifyStatusText").textContent = `Meta tag updated: ${cleaned}`;
-      }
+  window.buyBff = (key, label, cost) => {
+    if (ownedBff.includes(key)) return alert(`${label} already attached.`);
+    if (coins < cost) return alert("Not enough coins");
+    coins -= cost; paintCoins();
+    ownedBff.push(key);
+    localStorage.setItem("abr_bff", JSON.stringify(ownedBff));
+    paintBff();
+    alert(`${label} attached to profile`);
+  };
+
+  aLogin.onclick = async () => { try { await signInWithEmailAndPassword(auth, aEmail.value.trim(), aPass.value); closeModals(); } catch (e) { aMsg.textContent = e.message; } };
+  aSignup.onclick = async () => { try { await createUserWithEmailAndPassword(auth, aEmail.value.trim(), aPass.value); closeModals(); } catch (e) { aMsg.textContent = e.message; } };
+  signOutBtn.onclick = () => signOut(auth).catch(()=>{});
+  onAuthStateChanged(auth, (u) => {
+    if (u) {
+      hdrName.textContent = meTitle.textContent = u.email.split("@")[0];
+      hdrId.textContent = meId.textContent = u.uid.slice(0, 9);
+      authOpen.textContent = "VIP";
+    } else {
+      authOpen.textContent = "Sign In";
     }
-    const savedVerify = localStorage.getItem("abr_google_verify_code") || "";
-    if (savedVerify) { document.getElementById("verifyCodeInput").value = savedVerify; applyVerificationCode(savedVerify); }
-    document.getElementById("saveVerifyBtn").onclick = () => applyVerificationCode(document.getElementById("verifyCodeInput").value);
-    document.getElementById("downloadVerifyFileBtn").onclick = () => {
-      const code = (document.getElementById("verifyCodeInput").value || "REPLACE_WITH_CODE")
-        .replace(/.*content=["']([^"']+)["'].*/i, "$1").trim();
-      const blob = new Blob([`google-site-verification: ${code}.html\n`], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = url; a.download = `google${code}.html`; a.click(); URL.revokeObjectURL(url);
-    };
+    paintAvatar();
+  });
 
-    // Navigation
-    window.switchView = (v) => {
-      document.querySelectorAll("nav.bottom button").forEach((b) => b.classList.toggle("active", b.dataset.view === v));
-      ["games", "rooms", "friends", "me"].forEach((id) =>
-        document.getElementById("view-" + id).classList.toggle("hidden", id !== v)
-      );
-    };
-    document.querySelectorAll("nav.bottom button").forEach((b) => (b.onclick = () => switchView(b.dataset.view)));
+  document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
+    filter = b.dataset.f;
+    document.querySelectorAll("[data-f]").forEach(x => x.classList.toggle("blue", x === b));
+    drawRooms();
+  });
 
-    // Games
-    const games = [
-      "Mimic King", "Crazy Airlines", "Paint Hide", "Food Rush",
-      "Oh My Card", "Jackaroo", "Ludo", "Bingo", "Guess My Draw"
-    ];
-    let activeGame = "Ludo", score = 0, filter = "all";
-    let currentRoomId = null, currentRoom = null, selectedSeat = null;
-    let unsubRoom = null, unsubChat = null, unsubSignals = null, roomsCache = [];
+  let rooms = [];
+  onSnapshot(query(collection(db, "rooms"), orderBy("createdAt", "desc")), (s) => {
+    rooms = s.docs.map(d => ({ id: d.id, ...d.data() }));
+    drawRooms();
+  }, () => {});
 
-    const gamesGrid = document.getElementById("gamesGrid");
-    games.forEach((g) => {
+  function drawRooms() {
+    roomsList.innerHTML = "";
+    rooms.filter(r => filter === "all" || r.mode === filter).forEach(r => {
+      const el = document.createElement("div"); el.className = "room-card";
+      el.innerHTML = `<div><strong>${esc(r.title)}</strong><br><small style="color:var(--muted)">${esc(r.mode)} • ID: ${r.id.slice(0,6)}</small></div><button class="btn blue">Join</button>`;
+      el.querySelector("button").onclick = () => openRoom(r.id);
+      roomsList.appendChild(el);
+    });
+  }
+
+  rConfirm.onclick = async () => {
+    if (coins < 10) return alert("10 coins required");
+    coins -= 10; paintCoins();
+    const seats = Array.from({ length: 9 }, () => ({ user: null, locked: false }));
+    const ref = await addDoc(collection(db, "rooms"), {
+      title: rName.value.trim() || "EVERYONE", mode: rMode.value, locked: rLock.checked, ytUrl: "", seats, createdAt: serverTimestamp()
+    });
+    closeModals(); openRoom(ref.id);
+  };
+
+  function openRoom(id) {
+    curRoomId = id; stage.classList.add("open");
+    if (unR) unR(); if (unC) unC();
+    unR = onSnapshot(doc(db, "rooms", id), (s) => {
+      const d = s.data(); if (!d) return; curRoom = d;
+      stTitle.textContent = d.title; stMeta.textContent = `${d.mode.toUpperCase()} • ID: ${id.slice(0,7)}`;
+      ytWrap.classList.toggle("hidden", d.mode !== "video");
+      const vid = ytId(d.ytUrl || "");
+      if (vid) {
+        ytFrame.src = `https://www.youtube.com/embed/${vid}`;
+        ytSearchLink.href = `https://www.youtube.com/watch?v=${vid}`;
+      } else if (d.ytUrl) {
+        ytSearchLink.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(d.ytUrl)}`;
+      }
+      drawSeats(d.seats || []);
+    }, () => {});
+    unC = onSnapshot(query(collection(db, "rooms", id, "messages"), orderBy("createdAt", "asc")), (s) => {
+      rChat.innerHTML = "";
+      s.forEach(m => { const x = m.data(); rChat.innerHTML += `<div><b>${esc(x.sender)}:</b> ${esc(x.text)}</div>`; });
+      rChat.scrollTop = rChat.scrollHeight;
+    }, () => {});
+  }
+
+  function drawSeats(seats) {
+    const box = document.getElementById("seats"); box.innerHTML = "";
+    (seats || []).forEach((seat, i) => {
       const el = document.createElement("div");
-      el.className = "game-card";
-      el.innerHTML = `<span>${g}</span><small>Tap to select</small>`;
-      el.onclick = () => { activeGame = g; document.getElementById("activeGame").textContent = g; };
-      gamesGrid.appendChild(el);
-    });
-    document.getElementById("playGameBtn").onclick = () => {
-      const roll = Math.floor(Math.random() * 6) + 1;
-      score += roll * 10;
-      document.getElementById("gameScore").textContent = `Score: ${score}`;
-      document.getElementById("gameOutput").textContent = `${activeGame}: 🎲 ${roll} (+${roll * 10})`;
-    };
-    document.getElementById("sendScoreBtn").onclick = async () => {
-      if (!currentRoomId) return alert("پہلے کسی روم میں داخل ہوں۔");
-      await roomAction(`🎮 ${activeGame} Score: ${score}`);
-    };
-
-    function syncOwner() {
-      const email = document.getElementById("emailInput").value.trim().toLowerCase();
-      document.getElementById("ownerBadge").textContent = email === OWNER_EMAIL ? "OWNER VIP" : "GUEST";
-    }
-    document.getElementById("saveMeBtn").onclick = syncOwner;
-    syncOwner();
-
-    // WebRTC Mesh Voice + Mic Meter
-    let micStream = null, micEnabled = false, audioCtx = null, analyser = null, meterTimer = null;
-    const peers = new Map();
-    const rtcConfig = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
-
-    async function ensureMic(enable = true) {
-      if (!micStream) {
-        micStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const src = audioCtx.createMediaStreamSource(micStream);
-        analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 256;
-        src.connect(analyser);
-        startMeterLoop();
-      }
-      micStream.getAudioTracks().forEach((t) => (t.enabled = enable));
-      micEnabled = enable;
-      const badge = document.getElementById("voiceState");
-      badge.textContent = enable ? "Mic: ON" : "Mic: OFF";
-      badge.classList.toggle("live", enable);
-      syncMySeatMicState(enable);
-    }
-
-    function startMeterLoop() {
-      if (meterTimer) clearInterval(meterTimer);
-      const data = new Uint8Array(analyser.frequencyBinCount);
-      meterTimer = setInterval(() => {
-        if (!micEnabled || !currentRoom) return;
-        analyser.getByteFrequencyData(data);
-        const avg = data.reduce((a, b) => a + b, 0) / data.length;
-        const pct = Math.min(100, Math.round((avg / 90) * 100));
-        const me = document.getElementById("nickInput").value.trim() || "Janan";
-        const idx = (currentRoom.seats || []).findIndex((s) => s.user === me);
-        if (idx >= 0) {
-          const fill = document.getElementById(`meter-${idx}`);
-          const seatEl = document.getElementById(`seat-${idx}`);
-          if (fill) fill.style.width = `${pct}%`;
-          if (seatEl) seatEl.classList.toggle("speaking", pct > 22);
-        }
-      }, 100);
-    }
-
-    async function syncMySeatMicState(isOn) {
-      if (!currentRoomId || !currentRoom) return;
-      const me = document.getElementById("nickInput").value.trim() || "Janan";
-      const seats = (currentRoom.seats || []).map((s) => (s.user === me ? { ...s, micOn: isOn } : s));
-      await updateDoc(doc(db, "rooms", currentRoomId), { seats }).catch(() => {});
-    }
-
-    document.getElementById("toggleMicBtn").onclick = async () => {
-      try { await ensureMic(!micEnabled); } catch { alert("Mic permission denied یا HTTPS درکار ہے۔"); }
-    };
-
-    async function createPeerConnection(remoteId, initiator) {
-      if (peers.has(remoteId)) return peers.get(remoteId);
-      const pc = new RTCPeerConnection(rtcConfig);
-      peers.set(remoteId, pc);
-      if (micStream) micStream.getTracks().forEach((t) => pc.addTrack(t, micStream));
-      pc.ontrack = (ev) => {
-        const audio = document.createElement("audio");
-        audio.autoplay = true;
-        audio.srcObject = ev.streams[0];
-        document.getElementById("remoteAudioSink").appendChild(audio);
+      el.className = "seat" + (seat.locked ? " locked" : seat.user ? " taken" : "");
+      el.textContent = seat.locked ? `🔒 ${i+1}` : (seat.user || `+ ${i+1}`);
+      el.onclick = async () => {
+        const next = [...seats], me = hdrName.textContent;
+        if (seat.locked) next[i] = { user: null, locked: false };
+        else if (seat.user === me) next[i] = { user: null, locked: true };
+        else next[i] = { user: me, locked: false };
+        await updateDoc(doc(db, "rooms", curRoomId), { seats: next });
       };
-      pc.onicecandidate = async (ev) => {
-        if (ev.candidate && currentRoomId) {
-          await addDoc(collection(db, "rooms", currentRoomId, "signals"), {
-            from: peerId, to: remoteId, type: "ice", candidate: ev.candidate.toJSON(), ts: Date.now()
-          });
-        }
-      };
-      if (initiator) {
-        const offer = await pc.createOffer();
-        await pc.setLocalDescription(offer);
-        await setDoc(doc(db, "rooms", currentRoomId, "signals", `${peerId}_to_${remoteId}`), {
-          from: peerId, to: remoteId, type: "offer", sdp: offer.sdp, ts: Date.now()
-        });
-      }
-      return pc;
-    }
-
-    document.getElementById("connectVoiceBtn").onclick = async () => {
-      if (!currentRoomId) return alert("پہلے کسی روم میں داخل ہوں۔");
-      try {
-        await ensureMic(true);
-        document.getElementById("rtcStatus").textContent = "Room Voice Connected (WebRTC Mesh active).";
-        await addDoc(collection(db, "rooms", currentRoomId, "presence"), { peerId, ts: Date.now() });
-      } catch {
-        alert("Voice connect کے لیے Mic permission اور HTTPS ضروری ہے۔");
-      }
-    };
-
-    // Modals
-    window.closeAllModals = () => document.querySelectorAll(".modal-bg").forEach((m) => m.classList.remove("open"));
-    document.getElementById("openCreateBtn").onclick = () => document.getElementById("createModal").classList.add("open");
-    document.getElementById("roomPassToggle").onchange = (e) =>
-      document.getElementById("roomPassInput").classList.toggle("hidden", !e.target.checked);
-    document.getElementById("openModeBtn").onclick = () => {
-      if (currentRoom) document.getElementById("modeSelect").value = currentRoom.mode || "audio";
-      document.getElementById("modeModal").classList.add("open");
-    };
-    document.getElementById("openMusicBtn").onclick = () => document.getElementById("musicModal").classList.add("open");
-
-    // Rooms CRUD with 10 Coins Verification
-    document.getElementById("confirmCreateBtn").onclick = async () => {
-      if (userCoins < 10) return alert("Not enough coins! Please recharge to create a VIP room (10 coins required).");
-      const title = document.getElementById("roomTitleInput").value.trim() || "Velvet Night";
-      const password = document.getElementById("roomPassToggle").checked ? document.getElementById("roomPassInput").value.trim() : "";
-      const mode = document.getElementById("roomModeInput").value;
-      const host = document.getElementById("nickInput").value.trim() || "Janan";
-      const seats = Array.from({ length: 9 }, () => ({ user: null, locked: false, micOn: false }));
-      const ref = await addDoc(collection(db, "rooms"), {
-        title, password, mode, host, ytUrl: "", seats, createdAt: serverTimestamp()
-      });
-      userCoins -= 10;
-      closeAllModals();
-      switchView("rooms");
-      enterRoom(ref.id);
-    };
-
-    document.querySelectorAll(".filter-btn").forEach((b) => (b.onclick = () => { filter = b.dataset.mode; renderRooms(); }));
-
-    onSnapshot(query(collection(db, "rooms"), orderBy("createdAt", "desc")), (snap) => {
-      roomsCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      renderRooms();
+      box.appendChild(el);
     });
+  }
 
-    function renderRooms() {
-      const list = document.getElementById("roomsList");
-      list.innerHTML = "";
-      roomsCache
-        .filter((r) => filter === "all" || r.mode === filter)
-        .forEach((r) => {
-          const row = document.createElement("div");
-          row.className = "room-row";
-          row.innerHTML = `
-            <div>
-              <strong>${esc(r.title)}</strong><br>
-              <small style="color:var(--muted)">Mode: ${esc(r.mode)} • Host: ${esc(r.host)} ${r.password ? "🔒" : ""}</small>
-            </div>
-            <button class="primary">Join</button>
-          `;
-          row.querySelector("button").onclick = () => {
-            if (r.password && prompt("Room Password:") !== r.password) return alert("Wrong password");
-            enterRoom(r.id);
-          };
-          list.appendChild(row);
-        });
-    }
+  stMode.onclick = async () => {
+    if (!curRoom) return;
+    const modes = ["normal","auction","video","games"];
+    await updateDoc(doc(db, "rooms", curRoomId), { mode: modes[(modes.indexOf(curRoom.mode)+1)%modes.length] });
+  };
+  stMusic.onclick = () => musicBox.classList.toggle("hidden");
+  songAdd.onclick = () => {
+    if (!songInput.value.trim()) return;
+    songs.push(songInput.value.trim());
+    songInput.value = "";
+    songList.innerHTML = songs.map((s,i)=>`<div>${i+1}. ${esc(s)}</div>`).join("");
+  };
+  ytPlay.onclick = async () => {
+    if (!curRoomId) return;
+    const q = ytInput.value.trim();
+    ytSearchLink.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(q || "drama")}`;
+    await updateDoc(doc(db, "rooms", curRoomId), { ytUrl: q, mode: "video" });
+  };
+  stMic.onclick = async () => {
+    if (!micStream) micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    micOn = !micOn; micStream.getAudioTracks().forEach(t => t.enabled = micOn);
+    stMic.textContent = micOn ? "Mic ON" : "Mic OFF";
+  };
+  window.sendRChat = async (t) => {
+    if (curRoomId && t) await addDoc(collection(db, "rooms", curRoomId, "messages"), { sender: hdrName.textContent, text: t, createdAt: serverTimestamp() });
+  };
+  window.sendGift = async (label, cost) => {
+    if (coins < cost) return alert("Not enough coins");
+    coins -= cost; paintCoins();
+    await sendRChat(`sent ${label} (-${cost})`);
+  };
+  rChatSend.onclick = () => { sendRChat(rChatInput.value.trim()); rChatInput.value = ""; };
+  stExit.onclick = () => { stage.classList.remove("open"); curRoomId = null; };
 
-    function enterRoom(roomId) {
-      currentRoomId = roomId;
-      document.getElementById("roomStage").classList.remove("hidden");
-      if (unsubRoom) unsubRoom();
-      if (unsubChat) unsubChat();
-      if (unsubSignals) unsubSignals();
+  function drawFriends() {
+    friendsList.innerHTML = ""; dmPeers.innerHTML = "";
+    friends.forEach(f => {
+      const r = document.createElement("div"); r.className = "room-card";
+      r.innerHTML = `<strong>${esc(f)}</strong><button class="btn blue">Chat</button>`;
+      r.querySelector("button").onclick = () => { peer = f; go("msg"); drawDm(); };
+      friendsList.appendChild(r);
+      const p = document.createElement("div"); p.className = "room-card"; p.textContent = f;
+      p.onclick = () => { peer = f; drawDm(); }; dmPeers.appendChild(p);
+    });
+  }
+  function drawDm() {
+    dmPeerTitle.textContent = `Chat: ${peer}`;
+    dmBox.innerHTML = (dms[peer] || []).map(m => `<div><b>${esc(m.s)}:</b> ${esc(m.t)}</div>`).join("");
+  }
+  friendAdd.onclick = () => { if (!friendName.value.trim()) return; friends.push(friendName.value.trim()); localStorage.setItem("abr_fr", JSON.stringify(friends)); friendName.value = ""; drawFriends(); };
+  dmSend.onclick = () => { if (!dmText.value.trim()) return; dms[peer] = dms[peer] || []; dms[peer].push({ s: hdrName.textContent, t: dmText.value.trim() }); localStorage.setItem("abr_dm", JSON.stringify(dms)); dmText.value = ""; drawDm(); };
+  drawFriends(); drawDm();
 
-      unsubRoom = onSnapshot(doc(db, "rooms", roomId), (snap) => {
-        const d = snap.data();
-        if (!d) return;
-        currentRoom = d;
-        document.getElementById("stageTitle").textContent = d.title;
-        document.getElementById("stageMeta").textContent = `Mode: ${d.mode.toUpperCase()} • Host: ${d.host}`;
-        const isVideo = d.mode === "video";
-        document.getElementById("ytBox").classList.toggle("active", isVideo);
+  saveNick.onclick = () => { hdrName.textContent = meTitle.textContent = nickInput.value.trim() || "Janan"; paintAvatar(); };
+  avatarSave.onclick = () => {
+    const f = avatarFile.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { avatarData = rd.result; localStorage.setItem("abr_av", avatarData); paintAvatar(); };
+    rd.readAsDataURL(f);
+  };
+  mUpload.onclick = () => {
+    const f = mFile.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { moments.unshift({ type: f.type, url: rd.result }); localStorage.setItem("abr_mo", JSON.stringify(moments.slice(0,9))); drawMoments(); };
+    rd.readAsDataURL(f);
+  };
+  function drawMoments() {
+    mGrid.innerHTML = moments.map(m => m.type.startsWith("video") ? `<video src="${m.url}" controls></video>` : `<img src="${m.url}" alt="m" />`).join("");
+  }
+  drawMoments();
 
-        const vid = extractYtId(d.ytUrl || "");
-        if (vid) {
-          document.getElementById("ytFrame").src = `https://www.youtube.com/embed/${vid}?autoplay=0`;
-          document.getElementById("openYtDirect").href = `https://www.youtube.com/watch?v=${vid}`;
-        } else if (d.ytUrl) {
-          document.getElementById("openYtDirect").href = d.ytUrl;
-        }
-        renderSeats(d.seats || []);
-      });
+  vSave.onclick = () => {
+    const c = vCode.value.replace(/.*content=["']([^"']+)["'].*/i, "$1").trim();
+    let meta = document.querySelector('meta[name="google-site-verification"]');
+    if (!meta) { meta = document.createElement("meta"); meta.name = "google-site-verification"; document.head.appendChild(meta); }
+    meta.content = c; alert("Verification tag saved");
+  };
 
-      unsubChat = onSnapshot(query(collection(db, "rooms", roomId, "messages"), orderBy("createdAt", "asc")), (snap) => {
-        const box = document.getElementById("roomChat");
-        box.innerHTML = "";
-        snap.forEach((m) => {
-          const d = m.data();
-          const el = document.createElement("div");
-          el.className = "msg";
-          el.innerHTML = `<b>${esc(d.sender)}:</b> ${esc(d.text)}`;
-          box.appendChild(el);
-        });
-        box.scrollTop = box.scrollHeight;
-      });
-
-      unsubSignals = onSnapshot(collection(db, "rooms", roomId, "signals"), async (snap) => {
-        for (const ch of snap.docChanges()) {
-          if (ch.type !== "added") continue;
-          const sig = ch.doc.data();
-          if (sig.to !== peerId || sig.from === peerId) continue;
-          const pc = await createPeerConnection(sig.from, false);
-          if (sig.type === "offer") {
-            await pc.setRemoteDescription({ type: "offer", sdp: sig.sdp });
-            const ans = await pc.createAnswer();
-            await pc.setLocalDescription(ans);
-            await setDoc(doc(db, "rooms", roomId, "signals", `${peerId}_to_${sig.from}`), {
-              from: peerId, to: sig.from, type: "answer", sdp: ans.sdp, ts: Date.now()
-            });
-          } else if (sig.type === "answer") {
-            await pc.setRemoteDescription({ type: "answer", sdp: sig.sdp });
-          } else if (sig.type === "ice" && sig.candidate) {
-            await pc.addIceCandidate(sig.candidate).catch(() => {});
-          }
-        }
-      });
-    }
-
-    function renderSeats(seats) {
-      const grid = document.getElementById("seatsGrid");
-      grid.innerHTML = "";
-      seats.forEach((s, i) => {
-        const el = document.createElement("div");
-        el.id = `seat-${i}`;
-        el.className = "seat" + (s.locked ? " locked" : s.user ? " taken" : "");
-        const micIcon = s.user ? (s.micOn ? "🎙️ ON" : "🔇 OFF") : "Seat";
-        el.innerHTML = `
-          <div>${s.locked ? `🔒 Seat ${i + 1}` : s.user ? `<b>${esc(s.user)}</b>` : `+ Seat ${i + 1}`}</div>
-          <small style="color:var(--muted)">${micIcon}</small>
-          <div class="meter-wrap"><div class="meter-fill" id="meter-${i}"></div></div>
-        `;
-        el.onclick = () => {
-          selectedSeat = i;
-          document.getElementById("seatModalTitle").textContent = `Seat ${i + 1}`;
-          document.getElementById("seatModal").classList.add("open");
-        };
-        grid.appendChild(el);
-      });
-    }
-
-    document.getElementById("takeSeatBtn").onclick = async () => {
-      if (!currentRoomId || selectedSeat === null || !currentRoom) return;
-      const seats = [...currentRoom.seats];
-      if (seats[selectedSeat].locked) return alert("Seat is locked");
-      const me = document.getElementById("nickInput").value.trim() || "Janan";
-      const taking = seats[selectedSeat].user !== me;
-      seats[selectedSeat] = taking ? { user: me, locked: false, micOn: micEnabled } : { user: null, locked: false, micOn: false };
-      await updateDoc(doc(db, "rooms", currentRoomId), { seats });
-      if (taking) { try { await ensureMic(true); } catch {} }
-      closeAllModals();
-    };
-
-    document.getElementById("toggleSeatMicBtn").onclick = async () => {
-      if (!currentRoomId || selectedSeat === null || !currentRoom) return;
-      const seats = [...currentRoom.seats];
-      if (!seats[selectedSeat].user) return alert("پہلے اس سیٹ پر بیٹھیں۔");
-      const nextMic = !seats[selectedSeat].micOn;
-      seats[selectedSeat].micOn = nextMic;
-      await updateDoc(doc(db, "rooms", currentRoomId), { seats });
-      const me = document.getElementById("nickInput").value.trim() || "Janan";
-      if (seats[selectedSeat].user === me) { try { await ensureMic(nextMic); } catch {} }
-      closeAllModals();
-    };
-
-    document.getElementById("lockSeatBtn").onclick = async () => {
-      if (!currentRoomId || selectedSeat === null || !currentRoom) return;
-      const seats = [...currentRoom.seats];
-      seats[selectedSeat].locked = !seats[selectedSeat].locked;
-      if (seats[selectedSeat].locked) { seats[selectedSeat].user = null; seats[selectedSeat].micOn = false; }
-      await updateDoc(doc(db, "rooms", currentRoomId), { seats });
-      closeAllModals();
-    };
-
-    document.getElementById("confirmModeBtn").onclick = async () => {
-      if (!currentRoomId) return;
-      const mode = document.getElementById("modeSelect").value;
-      if (!confirm(`Switch room mode to ${mode.toUpperCase()}?`)) return;
-      await updateDoc(doc(db, "rooms", currentRoomId), { mode });
-      await roomAction(`Mode changed to ${mode.toUpperCase()}`, "System");
-      closeAllModals();
-    };
-
-    document.getElementById("playYtBtn").onclick = async () => {
-      if (!currentRoomId) return;
-      const q = document.getElementById("ytInput").value.trim();
-      const vid = extractYtId(q);
-      const url = vid
-        ? `https://www.youtube.com/watch?v=${vid}`
-        : `https://www.youtube.com/results?search_query=${encodeURIComponent(q || "drama")}`;
-      await updateDoc(doc(db, "rooms", currentRoomId), { ytUrl: url, mode: "video" });
-    };
-
-    document.getElementById("confirmSongBtn").onclick = async () => {
-      const song = document.getElementById("songInput").value.trim();
-      if (!song || !currentRoomId) return;
-      await roomAction(`🎵 Ordered song: ${song}`);
-      closeAllModals();
-    };
-
-    window.roomAction = async (text, customSender) => {
-      if (!currentRoomId) return;
-      const sender = customSender || document.getElementById("nickInput").value.trim() || "Janan";
-      await addDoc(collection(db, "rooms", currentRoomId, "messages"), { sender, text, createdAt: serverTimestamp() });
-    };
-
-    window.sendEmoji = async (emoji) => {
-      if (!currentRoomId) return;
-      await roomAction(emoji);
-    };
-
-    document.getElementById("sendChatBtn").onclick = async () => {
-      const inp = document.getElementById("chatInput");
-      const text = inp.value.trim();
-      if (!text || !currentRoomId) return;
-      inp.value = "";
-      await roomAction(text);
-    };
-
-    document.getElementById("exitRoomBtn").onclick = () => {
-      if (!confirm("Exit from the room?")) return;
-      peers.forEach((pc) => pc.close());
-      peers.clear();
-      currentRoomId = null;
-      document.getElementById("roomStage").classList.add("hidden");
-    };
-
-    // Friends Room with Follow & Request support
-    let friends = JSON.parse(localStorage.getItem("abr_friends") || '["Dawood Trader","Tariq Afridi","Anabia"]');
-    let activeFriend = null;
-    let friendChats = JSON.parse(localStorage.getItem("abr_friend_chats") || "{}");
-
-    function renderFriends() {
-      const list = document.getElementById("friendsList");
-      list.innerHTML = "";
-      friends.forEach((f) => {
-        const row = document.createElement("div");
-        row.className = "friend-row";
-        row.innerHTML = `
-          <div>
-            <strong>${esc(f)}</strong><br>
-            <small style="color:var(--cyan)">Following • VIP 2027</small>
-          </div>
-          <div>
-            <button class="ghost" onclick="alert('Friend Request sent to ${esc(f)}')">+ Follow / Request</button>
-            <button class="primary" onclick="openFriendChat('${esc(f)}')">Chat</button>
-          </div>
-        `;
-        list.appendChild(row);
-      });
-    }
-    function openFriendChat(name) {
-      activeFriend = name;
-      document.getElementById("friendChatPanel").classList.remove("hidden");
-      document.getElementById("friendChatTitle").textContent = `Chat with ${name}`;
-      renderFriendMessages();
-    }
-    function renderFriendMessages() {
-      const box = document.getElementById("friendChatBox");
-      const msgs = friendChats[activeFriend] || [];
-      box.innerHTML = msgs.map((m) => `<div class="msg"><b>${esc(m.sender)}:</b> ${esc(m.text)}</div>`).join("");
-      box.scrollTop = box.scrollHeight;
-    }
-    document.getElementById("addFriendBtn").onclick = () => {
-      const inp = document.getElementById("newFriendName");
-      const name = inp.value.trim();
-      if (!name || friends.includes(name)) return;
-      friends.push(name);
-      localStorage.setItem("abr_friends", JSON.stringify(friends));
-      inp.value = "";
-      renderFriends();
-    };
-    document.getElementById("sendFriendMsgBtn").onclick = () => {
-      const inp = document.getElementById("friendMsgInput");
-      const text = inp.value.trim();
-      if (!text || !activeFriend) return;
-      friendChats[activeFriend] = friendChats[activeFriend] || [];
-      friendChats[activeFriend].push({ sender: document.getElementById("nickInput").value.trim() || "Janan", text });
-      localStorage.setItem("abr_friend_chats", JSON.stringify(friendChats));
-      inp.value = "";
-      renderFriendMessages();
-    };
-    document.getElementById("inviteFriendBtn").onclick = async () => {
-      if (!currentRoomId || !activeFriend) return alert("پہلے کسی روم میں داخل ہوں۔");
-      await roomAction(`📩 Invited ${activeFriend} to the room!`, "System");
-      switchView("rooms");
-    };
-    renderFriends();
-
-    function extractYtId(u) {
-      const m = u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/);
-      return m ? m[1] : null;
-    }
-    function esc(s) {
-      return String(s).replace(/[&<>"']/g, (c) => ({ "&":"&","<":"&lt;",">":"&gt;",'"':""","'":"'" }[c]));
-    }
-  </script>
+  function ytId(u) { const m = u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : null; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
+</script>
 </body>
 </html>
