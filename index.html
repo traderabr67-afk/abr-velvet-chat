@@ -305,7 +305,7 @@
       <section class="card">
         <div class="card-head">
           <span>Live Room Chat</span>
-          <span style="font-size:0.75rem;color:var(--muted)" id="syncState">Local Mode</span>
+          <span style="font-size:0.75rem;color:var(--muted)" id="syncState">Connecting...</span>
         </div>
         <div class="messages" id="messages"></div>
         <form class="chat-form" id="chatForm">
@@ -332,14 +332,33 @@
             <iframe id="ytFrame" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>
           <div class="status-note">
-            Tip: For multi-device chat, call signaling, and synced movie playback across different phones, connect Firebase Firestore / WebRTC signaling.
+            Synced with Firebase Firestore across rooms, messages, and shared YouTube cinema.
           </div>
         </div>
       </section>
     </main>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, doc, setDoc, addDoc, getDocs,
+      query, orderBy, onSnapshot, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // PASTE_YOUR_FIREBASE_CONFIG_HERE
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "abr-velvet-lounge.firebaseapp.com",
+      projectId: "abr-velvet-lounge",
+      storageBucket: "abr-velvet-lounge.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
     const DEFAULT_ROOMS = ["Velvet Suite", "Midnight Rose", "Golden Cinema"];
     const loginScreen = document.getElementById("loginScreen");
     const appShell = document.getElementById("appShell");
@@ -353,6 +372,7 @@
     const messagesEl = document.getElementById("messages");
     const chatForm = document.getElementById("chatForm");
     const chatInput = document.getElementById("chatInput");
+    const syncState = document.getElementById("syncState");
     const ytForm = document.getElementById("ytForm");
     const ytInput = document.getElementById("ytInput");
     const ytFrame = document.getElementById("ytFrame");
@@ -361,18 +381,27 @@
     const callStatus = document.getElementById("callStatus");
 
     let currentUser = localStorage.getItem("abr_user") || "";
-    let rooms = JSON.parse(localStorage.getItem("abr_rooms") || "null") || DEFAULT_ROOMS;
-    let activeRoom = rooms[0];
+    let rooms = [...DEFAULT_ROOMS];
+    let activeRoom = DEFAULT_ROOMS[0];
+    let unsubMsgs = null;
+    let unsubRoom = null;
     let localStream = null;
     let pc = null;
 
-    function roomKey(r) { return "abr_msgs_" + encodeURIComponent(r); }
-    function getMsgs(r) { return JSON.parse(localStorage.getItem(roomKey(r)) || "[]"); }
-    function setMsgs(r, list) { localStorage.setItem(roomKey(r), JSON.stringify(list.slice(-150))); }
+    const roomId = (name) => encodeURIComponent(name.toLowerCase().trim().replace(/\s+/g, "-"));
 
     function extractYouTubeId(url) {
       const m = url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
       return m ? m[1] : null;
+    }
+
+    async function ensureDefaultRooms() {
+      const snap = await getDocs(collection(db, "rooms"));
+      if (snap.empty) {
+        for (const name of DEFAULT_ROOMS) {
+          await setDoc(doc(db, "rooms", roomId(name)), { name, ytId: "", createdAt: serverTimestamp() });
+        }
+      }
     }
 
     function renderRooms() {
@@ -382,20 +411,12 @@
         btn.type = "button";
         btn.className = "room-item" + (r === activeRoom ? " active" : "");
         btn.textContent = r;
-        btn.onclick = () => {
-          activeRoom = r;
-          activeRoomTitle.textContent = r;
-          renderRooms();
-          renderMessages();
-          const savedYt = localStorage.getItem("abr_yt_" + encodeURIComponent(r));
-          ytFrame.src = savedYt ? `https://www.youtube.com/embed/${savedYt}` : "";
-        };
+        btn.onclick = () => selectRoom(r);
         roomListEl.appendChild(btn);
       });
     }
 
-    function renderMessages() {
-      const list = getMsgs(activeRoom);
+    function renderMessages(list) {
       messagesEl.innerHTML = "";
       if (!list.length) {
         const empty = document.createElement("div");
@@ -407,22 +428,68 @@
       list.forEach((m) => {
         const el = document.createElement("div");
         el.className = "msg" + (m.sender === currentUser ? " mine" : "");
-        el.innerHTML = `<div class="who">${m.sender} • ${m.time}</div><div class="body"></div>`;
+        el.innerHTML = `<div class="who">${m.sender} • ${m.time || ""}</div><div class="body"></div>`;
         el.querySelector(".body").textContent = m.text;
         messagesEl.appendChild(el);
       });
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
 
-    function showApp() {
+    function listenRooms() {
+      onSnapshot(collection(db, "rooms"), (snap) => {
+        const loaded = snap.docs.map((d) => d.data().name).filter(Boolean);
+        if (loaded.length) {
+          rooms = loaded;
+          if (!rooms.includes(activeRoom)) activeRoom = rooms[0];
+          renderRooms();
+        }
+      });
+    }
+
+    function selectRoom(name) {
+      activeRoom = name;
+      activeRoomTitle.textContent = name;
+      renderRooms();
+
+      if (unsubMsgs) unsubMsgs();
+      if (unsubRoom) unsubRoom();
+
+      const rDocRef = doc(db, "rooms", roomId(name));
+      unsubRoom = onSnapshot(rDocRef, (snap) => {
+        const ytId = snap.exists() ? snap.data().ytId : "";
+        const nextSrc = ytId ? `https://www.youtube.com/embed/${ytId}` : "";
+        if (ytFrame.src !== nextSrc) ytFrame.src = nextSrc;
+      });
+
+      const msgsRef = collection(db, "rooms", roomId(name), "messages");
+      const q = query(msgsRef, orderBy("createdAt", "asc"));
+      unsubMsgs = onSnapshot(
+        q,
+        (snap) => {
+          syncState.textContent = "Firestore Live";
+          const list = snap.docs.map((d) => d.data());
+          renderMessages(list);
+        },
+        (err) => {
+          syncState.textContent = "Sync Error";
+          callStatus.textContent = "Firestore error: " + err.message;
+        }
+      );
+    }
+
+    async function showApp() {
       loginScreen.style.display = "none";
       appShell.classList.add("active");
       userBadge.textContent = "Signed in as " + currentUser;
-      activeRoomTitle.textContent = activeRoom;
       renderRooms();
-      renderMessages();
-      const savedYt = localStorage.getItem("abr_yt_" + encodeURIComponent(activeRoom));
-      if (savedYt) ytFrame.src = `https://www.youtube.com/embed/${savedYt}`;
+      try {
+        await ensureDefaultRooms();
+        listenRooms();
+        selectRoom(activeRoom);
+      } catch (err) {
+        syncState.textContent = "Offline / Check Config";
+        callStatus.textContent = "Firebase init error: " + err.message;
+      }
     }
 
     loginForm.addEventListener("submit", (e) => {
@@ -434,49 +501,44 @@
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
       endCall();
+      if (unsubMsgs) unsubMsgs();
+      if (unsubRoom) unsubRoom();
       localStorage.removeItem("abr_user");
       appShell.classList.remove("active");
       loginScreen.style.display = "grid";
     });
 
-    roomForm.addEventListener("submit", (e) => {
+    roomForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = newRoomInput.value.trim();
-      if (!name || rooms.includes(name)) return;
-      rooms.push(name);
-      localStorage.setItem("abr_rooms", JSON.stringify(rooms));
-      activeRoom = name;
+      if (!name) return;
+      await setDoc(doc(db, "rooms", roomId(name)), { name, ytId: "", createdAt: serverTimestamp() }, { merge: true });
       newRoomInput.value = "";
-      renderRooms();
-      renderMessages();
-      activeRoomTitle.textContent = name;
+      selectRoom(name);
     });
 
-    chatForm.addEventListener("submit", (e) => {
+    chatForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const text = chatInput.value.trim();
       if (!text) return;
-      const list = getMsgs(activeRoom);
-      list.push({
+      await addDoc(collection(db, "rooms", roomId(activeRoom), "messages"), {
         sender: currentUser,
         text,
-        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        createdAt: serverTimestamp()
       });
-      setMsgs(activeRoom, list);
       chatInput.value = "";
-      renderMessages();
     });
 
-    ytForm.addEventListener("submit", (e) => {
+    ytForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const id = extractYouTubeId(ytInput.value.trim());
       if (!id) {
         callStatus.textContent = "Invalid YouTube link.";
         return;
       }
-      localStorage.setItem("abr_yt_" + encodeURIComponent(activeRoom), id);
-      ytFrame.src = `https://www.youtube.com/embed/${id}`;
-      callStatus.textContent = "Movie loaded in " + activeRoom + ".";
+      await setDoc(doc(db, "rooms", roomId(activeRoom)), { name: activeRoom, ytId: id }, { merge: true });
+      callStatus.textContent = "Movie synced in " + activeRoom + ".";
       ytInput.value = "";
     });
 
