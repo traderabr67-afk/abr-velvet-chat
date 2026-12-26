@@ -7,111 +7,65 @@
   <title>ABR Lounge VIP 2027</title>
   <style>
     :root {
-      --bg: #eef3f9;
-      --card: #ffffff;
-      --ink: #121622;
-      --muted: #6b7388;
-      --blue: #2563eb;
-      --pink: #ff4d8d;
-      --red: #dc2626;
-      --green: #16a34a;
-      --amber: #d97706;
-      --line: #e2e8f0;
+      --bg: #0f0d16; --surface: #181424; --card: #ffffff; --ink: #121622;
+      --muted: #6b7388; --blue: #2563eb; --pink: #ff4d8d; --red: #dc2626;
+      --green: #16a34a; --line: #e2e8f0;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--ink); padding-bottom: 80px; }
+    body { margin: 0; background: #eef3f9; color: var(--ink); padding-bottom: 80px; }
     .shell { max-width: 480px; margin: 0 auto; min-height: 100vh; background: #f7f9fc; }
-    .top {
-      position: sticky; top: 0; z-index: 20;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 10px 12px; background: #fff; border-bottom: 1px solid var(--line);
-    }
+    .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: #fff; border-bottom: 1px solid var(--line); }
     .me-mini { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; }
-    .av {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: linear-gradient(135deg,#ff4d8d,#6366f1); color: #fff;
-      display: grid; place-items: center; font-weight: 800; overflow: hidden; flex-shrink: 0;
-    }
+    .av { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg,#ff4d8d,#6366f1); color: #fff; display: grid; place-items: center; font-weight: 800; overflow: hidden; flex-shrink: 0; }
     .av img { width: 100%; height: 100%; object-fit: cover; }
-    .coins {
-      background: #fff4d6; border: 1px solid #f3c65f; color: #7c4a00;
-      padding: 4px 10px; border-radius: 999px; font-weight: 800; font-size: 12px; cursor: pointer;
-    }
-    .btn {
-      border: 1px solid var(--line); background: #fff; color: var(--ink);
-      padding: 7px 11px; border-radius: 12px; font-weight: 700; font-size: 12px; cursor: pointer;
-    }
+    .coins { background: #fff4d6; border: 1px solid #f3c65f; color: #7c4a00; padding: 4px 10px; border-radius: 999px; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .btn { border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 7px 11px; border-radius: 12px; font-weight: 700; font-size: 12px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
     .btn.blue { background: var(--blue); color: #fff; border-color: var(--blue); }
     .btn.pink { background: var(--pink); color: #fff; border-color: var(--pink); }
     .btn.red { background: var(--red); color: #fff; border-color: var(--red); }
     .btn.green { background: var(--green); color: #fff; border-color: var(--green); }
     .page { padding: 12px; display: grid; gap: 10px; }
     .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .strip-box {
-      background: #fff; border: 1px solid var(--line); border-radius: 14px;
-      padding: 10px; text-align: center; font-weight: 800; font-size: 12px; cursor: pointer;
-    }
-    .hero-game {
-      border-radius: 22px; padding: 22px 18px; color: #fff; cursor: pointer;
-      background: linear-gradient(135deg,#ff5f6d,#ffc371);
-      display: flex; align-items: center; justify-content: space-between;
-      box-shadow: 0 12px 24px rgba(255,95,109,0.25);
-    }
-    .hero-game h2 { margin: 0; font-size: 26px; letter-spacing: .3px; }
+    .strip-box { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 10px; text-align: center; font-weight: 800; font-size: 12px; cursor: pointer; }
+    .hero-game { border-radius: 22px; padding: 22px 18px; color: #fff; cursor: pointer; background: linear-gradient(135deg,#ff5f6d,#ffc371); display: flex; align-items: center; justify-content: space-between; }
+    .hero-game h2 { margin: 0; font-size: 26px; }
     .hero-game span { background: rgba(255,255,255,.25); padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 12px; }
     .g-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .g-card {
-      border-radius: 18px; padding: 16px 14px; color: #fff; font-weight: 800; font-size: 16px;
-      cursor: pointer; min-height: 78px; display: flex; align-items: flex-end; justify-content: space-between;
-    }
+    .g-card { border-radius: 18px; padding: 16px 14px; color: #fff; font-weight: 800; font-size: 16px; cursor: pointer; min-height: 78px; display: flex; align-items: flex-end; justify-content: space-between; }
     .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
-    .card, .room-card {
-      background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px;
-      display: grid; gap: 8px;
-    }
+    .card, .room-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: grid; gap: 8px; }
     .room-card { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .stage {
-      position: fixed; inset: 0; z-index: 40; max-width: 480px; margin: 0 auto;
-      background: #14111d; color: #fff; display: none; flex-direction: column;
-      padding: 12px; gap: 10px; overflow-y: auto;
-    }
+
+    /* ROOM STAGE */
+    .stage { position: fixed; inset: 0; z-index: 40; max-width: 480px; margin: 0 auto; background: var(--bg); color: #fff; display: none; flex-direction: column; padding: 12px; gap: 10px; overflow-y: auto; }
     .stage.open { display: flex; }
-    .yt-wrap { background: #000; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.15); }
-    .yt-wrap iframe { width: 100%; height: 210px; border: 0; display: block; }
-    .partner-box {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: rgba(255,77,141,.16); border: 1px solid rgba(255,77,141,.45);
-      border-radius: 14px; padding: 8px 12px; font-size: 12px; font-weight: 700;
-    }
-    .seats-circle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .seat-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
-    .seat-ring {
-      width: 68px; height: 68px; border-radius: 50%;
-      background: rgba(255,255,255,.08); border: 2px dashed rgba(255,255,255,.35);
-      display: grid; place-items: center; font-size: 12px; font-weight: 800; overflow: hidden;
-    }
+    .st-hdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .st-actions { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+    .yt-wrap { background: #000; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); }
+    .yt-bar { display: flex; gap: 6px; padding: 8px; background: var(--surface); }
+    .yt-wrap iframe { width: 100%; height: 195px; border: 0; display: block; }
+    .chat { height: 125px; overflow-y: auto; background: rgba(0,0,0,.38); border-radius: 14px; padding: 8px; display: grid; gap: 5px; font-size: 13px; }
+    .seats-circle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-top: 2px; }
+    .seat-slot { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; position: relative; }
+    .seat-ring { width: 74px; height: 74px; border-radius: 50%; background: rgba(255,255,255,.06); border: 2px dashed rgba(255,255,255,.32); display: grid; place-items: center; font-size: 18px; font-weight: 800; overflow: hidden; position: relative; }
     .seat-ring img { width: 100%; height: 100%; object-fit: cover; }
     .seat-slot.taken .seat-ring { border-style: solid; border-color: #22c55e; }
     .seat-slot.muted .seat-ring { border-color: #f59e0b; }
-    .seat-slot.locked .seat-ring { border-style: solid; border-color: #ef4444; opacity: .75; }
-    .seat-lbl { font-size: 11px; max-width: 92px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .chat { height: 145px; overflow-y: auto; background: rgba(0,0,0,.35); border-radius: 12px; padding: 8px; display: grid; gap: 5px; font-size: 13px; }
+    .seat-slot.locked .seat-ring { border-style: solid; border-color: #ef4444; background: rgba(239,68,68,.12); }
+    .seat-badge { position: absolute; bottom: 0; right: 0; background: var(--pink); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 5px; border-radius: 999px; }
+    .seat-lbl { font-size: 12px; max-width: 98px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #e5e7eb; }
+
     .bff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .bff-item {
-      background: #fff5f8; border: 1px solid #fecdd3; border-radius: 14px;
-      padding: 10px; text-align: center; font-size: 12px; font-weight: 800; cursor: pointer;
-    }
+    .bff-item { background: #fff5f8; border: 1px solid #fecdd3; border-radius: 14px; padding: 10px; text-align: center; font-size: 12px; font-weight: 800; cursor: pointer; }
     .bff-item.owned { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
     .moments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .moments img, .moments video { width: 100%; height: 92px; object-fit: cover; border-radius: 10px; background: #111; }
-    .modal { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.62); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal.open { display: flex; }
     .modal-box { width: 100%; max-width: 390px; background: #fff; color: var(--ink); border-radius: 20px; padding: 16px; display: grid; gap: 10px; }
+    .profile-hero { display: flex; gap: 12px; align-items: center; background: #f8fafc; padding: 12px; border-radius: 16px; border: 1px solid var(--line); }
     input, select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); font-size: 14px; }
-    .nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; max-width: 480px; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(5, 1fr); background: #fff; border-top: 1px solid var(--line);
-    }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); background: #fff; border-top: 1px solid var(--line); }
     .nav button { border: 0; background: none; padding: 10px 2px; font-size: 11px; font-weight: 800; color: var(--muted); cursor: pointer; }
     .nav button.active { color: var(--blue); }
     .hidden { display: none !important; }
@@ -142,25 +96,14 @@
       <div class="strip-box" onclick="go('disc')">👥 Friends</div>
     </div>
     <div class="hero-game" onclick="openGameModal('Mimic King')">
-      <div>
-        <h2>Mimic King</h2>
-        <small style="opacity:.92;">Party Voice Game • Tap to Play</small>
-      </div>
+      <div><h2>Mimic King</h2><small style="opacity:.92;">Party Voice Game • Tap to Play</small></div>
       <span>PLAY</span>
     </div>
     <div class="g-row">
-      <div class="g-card" style="background:linear-gradient(135deg,#38bdf8,#2563eb);" onclick="openGameModal('Crazy Airlines')">
-        <span>Crazy Airlines</span><small>✈️</small>
-      </div>
-      <div class="g-card" style="background:linear-gradient(135deg,#f59e0b,#ef4444);" onclick="openGameModal('Paint Hide')">
-        <span>Paint Hide</span><small>🎨</small>
-      </div>
-      <div class="g-card" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);" onclick="openGameModal('Jackaroo')">
-        <span>Jackaroo</span><small>🃏</small>
-      </div>
-      <div class="g-card" style="background:linear-gradient(135deg,#10b981,#0d9488);" onclick="openGameModal('Ludo')">
-        <span>Ludo</span><small>🎲</small>
-      </div>
+      <div class="g-card" style="background:linear-gradient(135deg,#38bdf8,#2563eb);" onclick="openGameModal('Crazy Airlines')"><span>Crazy Airlines</span><small>✈️</small></div>
+      <div class="g-card" style="background:linear-gradient(135deg,#f59e0b,#ef4444);" onclick="openGameModal('Paint Hide')"><span>Paint Hide</span><small>🎨</small></div>
+      <div class="g-card" style="background:linear-gradient(135deg,#ec4899,#8b5cf6);" onclick="openGameModal('Jackaroo')"><span>Jackaroo</span><small>🃏</small></div>
+      <div class="g-card" style="background:linear-gradient(135deg,#10b981,#0d9488);" onclick="openGameModal('Ludo')"><span>Ludo</span><small>🎲</small></div>
     </div>
   </section>
 
@@ -170,9 +113,7 @@
       <h3 style="margin:0;">Voice Room</h3>
       <button class="btn blue" id="createTempBtn">+ Create temporary room</button>
     </div>
-    <div class="card">
-      <input id="roomSearchInput" placeholder="Search Room ID or Room Name..." />
-    </div>
+    <div class="card"><input id="roomSearchInput" placeholder="Search Room ID or Room Name..." /></div>
     <div class="chips">
       <button class="btn blue" data-f="all">All</button>
       <button class="btn" data-f="joined">Joined</button>
@@ -184,11 +125,10 @@
     <div id="roomsList" style="display:grid;gap:8px;"></div>
   </section>
 
-  <!-- MESSAGE (REQUESTS + ACCEPTED FRIENDS DM) -->
+  <!-- MESSAGE -->
   <section class="page hidden" id="p-msg">
     <h3 style="margin:0;">Friend Requests</h3>
     <div id="reqList" style="display:grid;gap:6px;"></div>
-
     <h3 style="margin:4px 0 0;">Private Chat (Friends Only)</h3>
     <div id="dmPeers" style="display:grid;gap:6px;"></div>
     <div class="card">
@@ -201,11 +141,11 @@
     </div>
   </section>
 
-  <!-- DISCOVER (SEARCH BY NUMERIC USER ID + MOMENTS) -->
+  <!-- DISCOVER -->
   <section class="page hidden" id="p-disc">
     <h3 style="margin:0;">Search User by Numeric ID</h3>
     <div class="card">
-      <input id="searchIdInput" inputmode="numeric" placeholder="Type User ID e.g. 2803 or 597091..." />
+      <input id="searchIdInput" inputmode="numeric" placeholder="Type User ID e.g. 2803..." />
       <div id="searchResults" style="display:grid;gap:8px;"></div>
     </div>
     <h3 style="margin:2px 0 0;">Accepted Friends</h3>
@@ -218,10 +158,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <div style="display:flex;gap:10px;align-items:center;">
           <div class="av" id="meAv" style="width:52px;height:52px;font-size:20px;">A</div>
-          <div>
-            <strong id="meTitle">ABR</strong><br>
-            <small style="color:var(--muted);">Numeric ID: <span id="meNumId">2803</span> • Lv.43</small>
-          </div>
+          <div><strong id="meTitle">ABR</strong><br><small style="color:var(--muted);">Numeric ID: <span id="meNumId">2803</span> • Lv.43</small></div>
         </div>
         <button class="btn red" id="signOutBtn">Log Out</button>
       </div>
@@ -262,15 +199,15 @@
     </div>
   </section>
 
-  <!-- ROOM STAGE (VIDEO TOP, PARTNER SEAT, 9 CIRCULAR SEATS, CHAT/GIFTS) -->
+  <!-- ROOM STAGE -->
   <div class="stage" id="stage">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
+    <div class="st-hdr">
       <div>
         <strong id="stTitle">EVERYONE</strong><br>
         <small id="stMeta" style="opacity:.75;"></small>
       </div>
-      <div style="display:flex;gap:5px;">
-        <button class="btn" id="stMode">Mode</button>
+      <div class="st-actions">
+        <button class="btn" id="stSettingsBtn">Settings</button>
         <button class="btn" id="stMusic">Music</button>
         <button class="btn" id="stMic">Mic OFF</button>
         <button class="btn" id="stExit">Exit</button>
@@ -278,19 +215,12 @@
     </div>
 
     <div class="yt-wrap" id="ytWrap">
-      <div style="display:flex;gap:6px;padding:8px;background:#1d192b;">
+      <div class="yt-bar">
         <input id="ytInput" placeholder="YouTube URL or search..." style="background:#2d2742;color:#fff;border-color:#443c63;" />
         <button class="btn blue" id="ytPlay">Play</button>
-        <a id="ytSearchLink" href="https://www.youtube.com/results?search_query=drama" target="_blank" rel="noopener">
-          <button type="button" class="btn pink">YouTube</button>
-        </a>
+        <a id="ytSearchLink" href="https://www.youtube.com/results?search_query=drama" target="_blank" rel="noopener" class="btn pink">YouTube</a>
       </div>
       <iframe id="ytFrame" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-    </div>
-
-    <div class="partner-box">
-      <span id="partnerStatus">Partner Seat: OFF</span>
-      <button class="btn pink" id="togglePartnerBtn">Toggle Partner</button>
     </div>
 
     <div id="musicBox" class="hidden" style="background:rgba(255,255,255,.08);border-radius:12px;padding:8px;">
@@ -312,33 +242,58 @@
     <div class="seats-circle" id="seats"></div>
   </div>
 
-  <!-- SEAT CONTROL MODAL -->
-  <div class="modal" id="seatModal">
+  <!-- ROOM SETTINGS MODAL (VIDEO ROOM, PARTNER SEAT, LOCK, TITLE) -->
+  <div class="modal" id="roomSettingsModal">
     <div class="modal-box">
-      <h3 id="seatModalTitle" style="margin:0;">Seat Controls</h3>
-      <div id="seatUserCard" style="font-size:13px;color:var(--muted);"></div>
-      <button class="btn blue" id="seatTakeBtn">Sit / Leave Seat</button>
-      <button class="btn" id="seatMuteBtn">Mute / Unmute Seat</button>
-      <button class="btn red" id="seatKickBtn">Kick User from Seat</button>
-      <button class="btn" id="seatLockBtn">Lock / Unlock Seat</button>
-      <button class="btn" id="seatReqBtn">Send Friend Request</button>
-      <button class="btn" onclick="closeModals()">Close</button>
-    </div>
-  </div>
-
-  <!-- GAME MODAL -->
-  <div class="modal" id="gameModal">
-    <div class="modal-box">
-      <h3 id="gameTitle" style="margin:0;">Mimic King</h3>
-      <p id="gameStatus" style="margin:0;color:var(--muted);">Roll to play (1 coin entry, win up to 6).</p>
-      <div style="display:flex;gap:8px;">
-        <button class="btn blue" id="gameRollBtn">Play Round</button>
-        <button class="btn" onclick="closeModals()">Close</button>
+      <h3 style="margin:0;">Room Settings</h3>
+      <input id="setRoomTitle" placeholder="Room Title" />
+      <label style="display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;">
+        <span>Video Room Stage</span>
+        <input type="checkbox" id="setVideoToggle" style="width:auto;" />
+      </label>
+      <label style="display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;">
+        <span>Partner Seat</span>
+        <input type="checkbox" id="setPartnerToggle" style="width:auto;" />
+      </label>
+      <label style="display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;">
+        <span>Lock Room</span>
+        <input type="checkbox" id="setLockToggle" style="width:auto;" />
+      </label>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button class="btn" onclick="closeModals()">Cancel</button>
+        <button class="btn blue" id="saveRoomSettingsBtn">Save Settings</button>
       </div>
     </div>
   </div>
 
-  <!-- INFO MODAL -->
+  <!-- SEAT & PROFILE MODAL -->
+  <div class="modal" id="seatModal">
+    <div class="modal-box">
+      <h3 id="seatModalTitle" style="margin:0;">Seat Controls</h3>
+      <div class="profile-hero">
+        <div class="av" id="seatProfileAv" style="width:54px;height:54px;font-size:20px;">A</div>
+        <div>
+          <strong id="seatProfileName">Empty Seat</strong><br>
+          <small id="seatProfileMeta" style="color:var(--muted);">Tap Sit to take this seat</small>
+        </div>
+      </div>
+      <button class="btn blue" id="seatTakeBtn">Sit / Leave Seat</button>
+      <button class="btn" id="seatMuteBtn">Mute / Unmute Seat</button>
+      <button class="btn red" id="seatKickBtn">Kick User from Seat</button>
+      <button class="btn" id="seatLockBtn">Lock / Unlock Seat</button>
+      <button class="btn green" id="seatReqBtn">Send Friend Request</button>
+      <button class="btn" onclick="closeModals()">Close</button>
+    </div>
+  </div>
+
+  <!-- GAME / INFO / CREATE / AUTH MODALS -->
+  <div class="modal" id="gameModal">
+    <div class="modal-box">
+      <h3 id="gameTitle" style="margin:0;">Mimic King</h3>
+      <p id="gameStatus" style="margin:0;color:var(--muted);">1 coin entry • Roll to win.</p>
+      <div style="display:flex;gap:8px;"><button class="btn blue" id="gameRollBtn">Play Round</button><button class="btn" onclick="closeModals()">Close</button></div>
+    </div>
+  </div>
   <div class="modal" id="infoModal">
     <div class="modal-box">
       <h3 id="infoTitle" style="margin:0;">Info</h3>
@@ -346,38 +301,22 @@
       <button class="btn blue" onclick="closeModals()">OK</button>
     </div>
   </div>
-
-  <!-- CREATE ROOM MODAL -->
   <div class="modal" id="createModal">
     <div class="modal-box">
       <h3 style="margin:0;">Create temporary room (10 Coins)</h3>
       <input id="rName" value="EVERYONE" placeholder="Room name" />
-      <select id="rMode">
-        <option value="normal">Normal</option>
-        <option value="auction">Auction</option>
-        <option value="video">Video</option>
-        <option value="games">Games</option>
-      </select>
+      <select id="rMode"><option value="normal">Normal</option><option value="auction">Auction</option><option value="video">Video</option><option value="games">Games</option></select>
       <label style="font-size:13px;"><input type="checkbox" id="rLock" style="width:auto;" /> Lock Room</label>
-      <div style="display:flex;gap:8px;justify-content:flex-end;">
-        <button class="btn" onclick="closeModals()">Cancel</button>
-        <button class="btn blue" id="rConfirm">Create</button>
-      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;"><button class="btn" onclick="closeModals()">Cancel</button><button class="btn blue" id="rConfirm">Create</button></div>
     </div>
   </div>
-
-  <!-- AUTH MODAL -->
   <div class="modal" id="authModal">
     <div class="modal-box">
       <h3 style="margin:0;">Sign In / Create Account</h3>
       <input id="aName" placeholder="Nickname (for Sign Up)" />
       <input id="aEmail" type="email" value="traderabr33067@gmail.com" />
       <input id="aPass" type="password" placeholder="Password (6+ chars)" />
-      <div style="display:flex;gap:8px;">
-        <button class="btn blue" id="aLogin">Sign In</button>
-        <button class="btn green" id="aSignup">Sign Up</button>
-        <button class="btn" onclick="closeModals()">Close</button>
-      </div>
+      <div style="display:flex;gap:8px;"><button class="btn blue" id="aLogin">Sign In</button><button class="btn green" id="aSignup">Sign Up</button><button class="btn" onclick="closeModals()">Close</button></div>
       <small id="aMsg" style="color:var(--muted);"></small>
     </div>
   </div>
@@ -413,8 +352,7 @@
   let coins = Number(localStorage.getItem("abr_c") || 27);
   let lastClaimDay = localStorage.getItem("abr_claim_day") || "";
   let filter = "all", curRoomId = null, curRoom = null, curSeatIdx = null, unR = null, unC = null, unDm = null;
-  let micStream = null, micOn = false, songs = [], activeGame = "Mimic King";
-  let currentUser = null;
+  let micStream = null, micOn = false, songs = [], activeGame = "Mimic King", currentUser = null;
   let myNumId = localStorage.getItem("abr_num_id") || "2803";
   let avatarData = localStorage.getItem("abr_av") || "";
   let ownedBff = JSON.parse(localStorage.getItem("abr_bff") || "[]");
@@ -424,14 +362,11 @@
 
   const paintCoins = () => { coinBadge.textContent = `${coins} +`; localStorage.setItem("abr_c", String(coins)); };
   paintCoins();
-
-  window.openDailyClaim = () => openInfoModal("Coins & Tasks", `Balance: ${coins} Coins. Use Tasks (+15 once/day) or play games instead of free tap.`);
+  window.openDailyClaim = () => openInfoModal("Coins & Tasks", `Balance: ${coins} Coins. Use Tasks (+15 once/day) or play games.`);
   window.claimDailyTask = () => {
     const today = new Date().toISOString().slice(0, 10);
     if (lastClaimDay === today) return openInfoModal("Tasks", "Today's daily reward is already claimed.");
-    lastClaimDay = today;
-    localStorage.setItem("abr_claim_day", today);
-    coins += 15; paintCoins();
+    lastClaimDay = today; localStorage.setItem("abr_claim_day", today); coins += 15; paintCoins();
     openInfoModal("Tasks", "Claimed +15 daily coins!");
   };
   window.openInfoModal = (t, b) => { infoTitle.textContent = t; infoBody.textContent = b; infoModal.classList.add("open"); };
@@ -443,177 +378,104 @@
     hdrAv.innerHTML = html; meAv.innerHTML = html;
   }
   paintAvatar();
-
   function paintBff() { ["bike","plane","ring"].forEach(k => document.getElementById("bff-"+k)?.classList.toggle("owned", ownedBff.includes(k))); }
   paintBff();
 
-  window.go = (p) => {
-    ["games","rooms","msg","disc","me"].forEach(k => document.getElementById("p-"+k).classList.toggle("hidden", k !== p));
-    document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.p === p));
-  };
+  window.go = (p) => { ["games","rooms","msg","disc","me"].forEach(k => document.getElementById("p-"+k).classList.toggle("hidden", k !== p)); document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.p === p)); };
   document.querySelectorAll(".nav button").forEach(b => b.onclick = () => go(b.dataset.p));
   window.closeModals = () => document.querySelectorAll(".modal").forEach(m => m.classList.remove("open"));
   authOpen.onclick = () => authModal.classList.add("open");
   createOpen.onclick = createTempBtn.onclick = () => createModal.classList.add("open");
 
   async function syncMyUserDoc() {
-    await setDoc(doc(db, "users", getMyKey()), {
-      key: getMyKey(), numId: String(myNumId), name: getMyName(),
-      email: currentUser?.email || "", avatar: avatarData.length < 180000 ? avatarData : "",
-      updatedAt: serverTimestamp()
-    }, { merge: true }).catch(() => {});
+    await setDoc(doc(db, "users", getMyKey()), { key: getMyKey(), numId: String(myNumId), name: getMyName(), email: currentUser?.email || "", avatar: avatarData.length < 180000 ? avatarData : "", updatedAt: serverTimestamp() }, { merge: true }).catch(() => {});
   }
 
   aLogin.onclick = async () => { try { await signInWithEmailAndPassword(auth, aEmail.value.trim(), aPass.value); closeModals(); } catch (e) { aMsg.textContent = e.message; } };
-  aSignup.onclick = async () => {
-    try {
-      const cred = await createUserWithEmailAndPassword(auth, aEmail.value.trim(), aPass.value);
-      await updateProfile(cred.user, { displayName: aName.value.trim() || aEmail.value.trim().split("@")[0] });
-      closeModals();
-    } catch (e) { aMsg.textContent = e.message; }
-  };
+  aSignup.onclick = async () => { try { const cred = await createUserWithEmailAndPassword(auth, aEmail.value.trim(), aPass.value); await updateProfile(cred.user, { displayName: aName.value.trim() || aEmail.value.trim().split("@")[0] }); closeModals(); } catch (e) { aMsg.textContent = e.message; } };
   signOutBtn.onclick = async () => { await signOut(auth).catch(() => {}); currentUser = null; authOpen.textContent = "VIP / Auth"; openInfoModal("Auth", "Logged out."); };
   onAuthStateChanged(auth, async (u) => {
     currentUser = u;
     if (u) {
-      const derived = String(parseInt(u.uid.replace(/\D/g, "").slice(0, 6) || "2803", 10));
-      myNumId = localStorage.getItem("abr_num_id_" + u.uid) || derived;
+      myNumId = localStorage.getItem("abr_num_id_" + u.uid) || String(parseInt(u.uid.replace(/\D/g, "").slice(0, 6) || "2803", 10));
       localStorage.setItem("abr_num_id", myNumId);
       hdrName.textContent = meTitle.textContent = u.displayName || u.email.split("@")[0];
       hdrNumId.textContent = meNumId.textContent = myNumId;
-      authOpen.textContent = "VIP";
-      paintAvatar();
-      await syncMyUserDoc();
-    } else { authOpen.textContent = "VIP / Auth"; }
+      authOpen.textContent = "VIP"; paintAvatar(); await syncMyUserDoc();
+    } else authOpen.textContent = "VIP / Auth";
   });
 
   onSnapshot(collection(db, "users"), (s) => { allUsers = s.docs.map(d => d.data()); renderSearch(); }, () => {});
   searchIdInput.oninput = renderSearch;
   function renderSearch() {
-    const q = searchIdInput.value.trim();
-    const box = document.getElementById("searchResults");
+    const q = searchIdInput.value.trim(), box = document.getElementById("searchResults");
     if (!q) { box.innerHTML = `<small style="color:var(--muted);">Type numeric ID to search user.</small>`; return; }
     const hits = allUsers.filter(u => String(u.numId || "").includes(q) && u.key !== getMyKey());
     box.innerHTML = hits.length ? "" : `<small style="color:var(--muted);">No user found.</small>`;
     hits.forEach(u => {
-      const isFriend = myFriends.some(f => f.key === u.key);
-      const row = document.createElement("div"); row.className = "room-card";
-      row.innerHTML = `<div><strong>${esc(u.name)}</strong><br><small style="color:var(--muted);">ID: ${esc(u.numId)}</small></div>
-        ${isFriend ? `<button class="btn blue" onclick="openDm('${esc(u.key)}','${esc(u.name)}')">Chat</button>`
-        : `<button class="btn green" onclick="sendFriendRequest('${esc(u.key)}','${esc(u.name)}','${esc(u.numId)}')">Add</button>`}`;
+      const isFriend = myFriends.some(f => f.key === u.key), row = document.createElement("div"); row.className = "room-card";
+      row.innerHTML = `<div><strong>${esc(u.name)}</strong><br><small style="color:var(--muted);">ID: ${esc(u.numId)}</small></div>${isFriend ? `<button class="btn blue" onclick="openDm('${esc(u.key)}','${esc(u.name)}')">Chat</button>` : `<button class="btn green" onclick="sendFriendRequest('${esc(u.key)}','${esc(u.name)}','${esc(u.numId)}')">Add</button>`}`;
       box.appendChild(row);
     });
   }
 
-  onSnapshot(collection(db, "friendRequests"), (s) => {
-    myRequests = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r.toKey === getMyKey() && r.status === "pending");
-    renderRequests();
-  }, () => {});
+  onSnapshot(collection(db, "friendRequests"), (s) => { myRequests = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r.toKey === getMyKey() && r.status === "pending"); renderRequests(); }, () => {});
   onSnapshot(collection(db, "friendships"), (s) => {
     const mk = getMyKey();
-    myFriends = s.docs.map(d => d.data()).filter(f => f.aKey === mk || f.bKey === mk).map(f =>
-      f.aKey === mk ? { key: f.bKey, name: f.bName, numId: f.bNumId } : { key: f.aKey, name: f.aName, numId: f.aNumId }
-    );
+    myFriends = s.docs.map(d => d.data()).filter(f => f.aKey === mk || f.bKey === mk).map(f => f.aKey === mk ? { key: f.bKey, name: f.bName, numId: f.bNumId } : { key: f.aKey, name: f.aName, numId: f.aNumId });
     renderFriends(); renderSearch();
   }, () => {});
 
   window.sendFriendRequest = async (toKey, toName, toNumId) => {
     const fromKey = getMyKey(); if (fromKey === toKey) return;
-    await setDoc(doc(db, "friendRequests", `${fromKey}__${toKey}`), {
-      fromKey, fromName: getMyName(), fromNumId: myNumId, toKey, toName, toNumId, status: "pending", createdAt: serverTimestamp()
-    });
+    await setDoc(doc(db, "friendRequests", `${fromKey}__${toKey}`), { fromKey, fromName: getMyName(), fromNumId: myNumId, toKey, toName, toNumId, status: "pending", createdAt: serverTimestamp() });
     openInfoModal("Friend Request", `Sent to ${toName} (ID: ${toNumId}).`);
   };
   window.respondRequest = async (reqId, accept) => {
     const r = myRequests.find(x => x.id === reqId); if (!r) return;
     await updateDoc(doc(db, "friendRequests", reqId), { status: accept ? "accepted" : "rejected" });
-    if (accept) await setDoc(doc(db, "friendships", [r.fromKey, r.toKey].sort().join("__")), {
-      aKey: r.fromKey, aName: r.fromName, aNumId: r.fromNumId, bKey: r.toKey, bName: r.toName, bNumId: r.toNumId, createdAt: serverTimestamp()
-    });
+    if (accept) await setDoc(doc(db, "friendships", [r.fromKey, r.toKey].sort().join("__")), { aKey: r.fromKey, aName: r.fromName, aNumId: r.fromNumId, bKey: r.toKey, bName: r.toName, bNumId: r.toNumId, createdAt: serverTimestamp() });
   };
   function renderRequests() {
     reqList.innerHTML = myRequests.length ? "" : `<small style="color:var(--muted);">No pending requests.</small>`;
-    myRequests.forEach(r => {
-      const el = document.createElement("div"); el.className = "room-card";
-      el.innerHTML = `<div><strong>${esc(r.fromName)}</strong><br><small style="color:var(--muted);">ID: ${esc(r.fromNumId)}</small></div>
-        <div style="display:flex;gap:6px;"><button class="btn green" onclick="respondRequest('${r.id}',true)">Accept</button><button class="btn red" onclick="respondRequest('${r.id}',false)">Decline</button></div>`;
-      reqList.appendChild(el);
-    });
+    myRequests.forEach(r => { const el = document.createElement("div"); el.className = "room-card"; el.innerHTML = `<div><strong>${esc(r.fromName)}</strong><br><small style="color:var(--muted);">ID: ${esc(r.fromNumId)}</small></div><div style="display:flex;gap:6px;"><button class="btn green" onclick="respondRequest('${r.id}',true)">Accept</button><button class="btn red" onclick="respondRequest('${r.id}',false)">Decline</button></div>`; reqList.appendChild(el); });
   }
   function renderFriends() {
-    friendsList.innerHTML = myFriends.length ? "" : `<small style="color:var(--muted);">No friends yet.</small>`;
-    dmPeers.innerHTML = "";
+    friendsList.innerHTML = myFriends.length ? "" : `<small style="color:var(--muted);">No friends yet.</small>`; dmPeers.innerHTML = "";
     myFriends.forEach(f => {
-      const row = document.createElement("div"); row.className = "room-card";
-      row.innerHTML = `<div><strong>${esc(f.name)}</strong><br><small style="color:var(--muted);">ID: ${esc(f.numId || "-")}</small></div><button class="btn blue">Chat</button>`;
-      row.querySelector("button").onclick = () => openDm(f.key, f.name);
-      friendsList.appendChild(row);
-      const p = document.createElement("div"); p.className = "room-card"; p.textContent = `${f.name} (ID: ${f.numId || "-"})`;
-      p.onclick = () => openDm(f.key, f.name); dmPeers.appendChild(p);
+      const row = document.createElement("div"); row.className = "room-card"; row.innerHTML = `<div><strong>${esc(f.name)}</strong><br><small style="color:var(--muted);">ID: ${esc(f.numId || "-")}</small></div><button class="btn blue">Chat</button>`;
+      row.querySelector("button").onclick = () => openDm(f.key, f.name); friendsList.appendChild(row);
+      const p = document.createElement("div"); p.className = "room-card"; p.textContent = `${f.name} (ID: ${f.numId || "-"})`; p.onclick = () => openDm(f.key, f.name); dmPeers.appendChild(p);
     });
   }
   window.openDm = (peerKey, peerName) => {
     if (!myFriends.some(f => f.key === peerKey)) return openInfoModal("Private Chat", "Accept friend request first.");
     activeFriend = { key: peerKey, name: peerName }; dmPeerTitle.textContent = `Private Chat: ${peerName}`; go("msg");
     if (unDm) unDm();
-    unDm = onSnapshot(query(collection(db, "dmChats", [getMyKey(), peerKey].sort().join("__"), "messages"), orderBy("createdAt", "asc")), (s) => {
-      dmBox.innerHTML = ""; s.forEach(m => { const x = m.data(); dmBox.innerHTML += `<div><b>${esc(x.sender)}:</b> ${esc(x.text)}</div>`; });
-      dmBox.scrollTop = dmBox.scrollHeight;
-    }, () => {});
+    unDm = onSnapshot(query(collection(db, "dmChats", [getMyKey(), peerKey].sort().join("__"), "messages"), orderBy("createdAt", "asc")), (s) => { dmBox.innerHTML = ""; s.forEach(m => { const x = m.data(); dmBox.innerHTML += `<div><b>${esc(x.sender)}:</b> ${esc(x.text)}</div>`; }); dmBox.scrollTop = dmBox.scrollHeight; }, () => {});
   };
-  dmSend.onclick = async () => {
-    if (!activeFriend || !dmText.value.trim()) return;
-    await addDoc(collection(db, "dmChats", [getMyKey(), activeFriend.key].sort().join("__"), "messages"), {
-      sender: getMyName(), text: dmText.value.trim(), createdAt: serverTimestamp()
-    });
-    dmText.value = "";
-  };
+  dmSend.onclick = async () => { if (!activeFriend || !dmText.value.trim()) return; await addDoc(collection(db, "dmChats", [getMyKey(), activeFriend.key].sort().join("__"), "messages"), { sender: getMyName(), text: dmText.value.trim(), createdAt: serverTimestamp() }); dmText.value = ""; };
 
   window.openGameModal = (name) => { activeGame = name; gameTitle.textContent = name; gameStatus.textContent = "1 coin entry • Roll to win."; gameModal.classList.add("open"); };
-  gameRollBtn.onclick = () => {
-    if (coins < 1) return gameStatus.textContent = "Not enough coins.";
-    coins -= 1;
-    const r = Math.floor(Math.random() * 6) + 1;
-    coins += r; paintCoins();
-    gameStatus.textContent = `${activeGame}: rolled ${r} (net ${r - 1 >= 0 ? "+" : ""}${r - 1} coins)`;
-  };
-  window.buyBff = (k, lbl, cost) => {
-    if (ownedBff.includes(k)) return openInfoModal("Shop", `${lbl} already owned.`);
-    if (coins < cost) return openInfoModal("Shop", "Not enough coins.");
-    coins -= cost; paintCoins(); ownedBff.push(k); localStorage.setItem("abr_bff", JSON.stringify(ownedBff)); paintBff();
-  };
+  gameRollBtn.onclick = () => { if (coins < 1) return gameStatus.textContent = "Not enough coins."; coins -= 1; const r = Math.floor(Math.random() * 6) + 1; coins += r; paintCoins(); gameStatus.textContent = `${activeGame}: rolled ${r} (net ${r - 1 >= 0 ? "+" : ""}${r - 1} coins)`; };
+  window.buyBff = (k, lbl, cost) => { if (ownedBff.includes(k)) return openInfoModal("Shop", `${lbl} already owned.`); if (coins < cost) return openInfoModal("Shop", "Not enough coins."); coins -= cost; paintCoins(); ownedBff.push(k); localStorage.setItem("abr_bff", JSON.stringify(ownedBff)); paintBff(); };
 
-  document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
-    filter = b.dataset.f;
-    document.querySelectorAll("[data-f]").forEach(x => x.classList.toggle("blue", x === b));
-    drawRooms();
-  });
+  document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; document.querySelectorAll("[data-f]").forEach(x => x.classList.toggle("blue", x === b)); drawRooms(); });
   roomSearchInput.oninput = drawRooms;
-
   onSnapshot(query(collection(db, "rooms"), orderBy("createdAt", "desc")), (s) => { rooms = s.docs.map(d => ({ id: d.id, ...d.data() })); drawRooms(); }, () => {});
   function drawRooms() {
-    const q = roomSearchInput.value.trim().toLowerCase();
-    roomsList.innerHTML = "";
-    rooms.filter(r => {
-      const matchFilter = filter === "all" || (filter === "joined" ? joinedRooms.includes(r.id) : r.mode === filter);
-      const matchQuery = !q || (r.title || "").toLowerCase().includes(q) || r.id.toLowerCase().includes(q);
-      return matchFilter && matchQuery;
-    }).forEach(r => {
-      const el = document.createElement("div"); el.className = "room-card";
-      el.innerHTML = `<div><strong>${esc(r.title)}</strong><br><small style="color:var(--muted)">${esc(r.mode)} • ID: ${r.id.slice(0,6)}</small></div><button class="btn blue">Join</button>`;
-      el.querySelector("button").onclick = () => openRoom(r.id);
-      roomsList.appendChild(el);
+    const q = roomSearchInput.value.trim().toLowerCase(); roomsList.innerHTML = "";
+    rooms.filter(r => (filter === "all" || (filter === "joined" ? joinedRooms.includes(r.id) : r.mode === filter)) && (!q || (r.title || "").toLowerCase().includes(q) || r.id.toLowerCase().includes(q))).forEach(r => {
+      const el = document.createElement("div"); el.className = "room-card"; el.innerHTML = `<div><strong>${esc(r.title)}</strong><br><small style="color:var(--muted)">${esc(r.mode)} • ID: ${r.id.slice(0,6)}</small></div><button class="btn blue">Join</button>`;
+      el.querySelector("button").onclick = () => openRoom(r.id); roomsList.appendChild(el);
     });
   }
 
   rConfirm.onclick = async () => {
     if (coins < 10) return openInfoModal("Room", "10 coins required.");
     coins -= 10; paintCoins();
-    const seats = Array.from({ length: 9 }, () => ({ user: null, key: null, numId: null, avatar: "", muted: false, locked: false }));
-    const ref = await addDoc(collection(db, "rooms"), {
-      title: rName.value.trim() || "EVERYONE", host: getMyName(), hostKey: getMyKey(),
-      mode: rMode.value, locked: rLock.checked, partnerSeat: false, ytUrl: "", seats, createdAt: serverTimestamp()
-    });
+    const seats = Array.from({ length: 9 }, (_, i) => ({ user: null, key: null, numId: null, avatar: "", muted: false, locked: i === 1 }));
+    const ref = await addDoc(collection(db, "rooms"), { title: rName.value.trim() || "EVERYONE", host: getMyName(), hostKey: getMyKey(), mode: rMode.value, videoEnabled: rMode.value === "video", locked: rLock.checked, partnerSeat: false, ytUrl: "", seats, createdAt: serverTimestamp() });
     closeModals(); openRoom(ref.id);
   };
 
@@ -624,22 +486,30 @@
     if (unR) unR(); if (unC) unC();
     unR = onSnapshot(doc(db, "rooms", id), (s) => {
       const d = s.data(); if (!d) return; curRoom = d;
-      stTitle.textContent = d.title; stMeta.textContent = `${d.mode.toUpperCase()} • ID: ${id.slice(0,7)}`;
-      ytWrap.classList.toggle("hidden", d.mode !== "video");
-      partnerStatus.textContent = `Partner Seat: ${d.partnerSeat ? "ON" : "OFF"}`;
+      const vidOn = d.videoEnabled ?? (d.mode === "video");
+      stTitle.textContent = d.title;
+      stMeta.textContent = `${vidOn ? "VIDEO" : d.mode.toUpperCase()} • ID: ${id.slice(0,7)}${d.partnerSeat ? " • PARTNER" : ""}`;
+      ytWrap.classList.toggle("hidden", !vidOn);
       const vid = ytId(d.ytUrl || "");
       if (vid) { ytFrame.src = `https://www.youtube.com/embed/${vid}`; ytSearchLink.href = `https://www.youtube.com/watch?v=${vid}`; }
       drawSeats(d.seats || []);
     }, () => {});
-    unC = onSnapshot(query(collection(db, "rooms", id, "messages"), orderBy("createdAt", "asc")), (s) => {
-      rChat.innerHTML = ""; s.forEach(m => { const x = m.data(); rChat.innerHTML += `<div><b>${esc(x.sender)}:</b> ${esc(x.text)}</div>`; });
-      rChat.scrollTop = rChat.scrollHeight;
-    }, () => {});
+    unC = onSnapshot(query(collection(db, "rooms", id, "messages"), orderBy("createdAt", "asc")), (s) => { rChat.innerHTML = ""; s.forEach(m => { const x = m.data(); rChat.innerHTML += `<div><b>${esc(x.sender)}:</b> ${esc(x.text)}</div>`; }); rChat.scrollTop = rChat.scrollHeight; }, () => {});
   }
 
-  togglePartnerBtn.onclick = async () => {
-    if (!curRoomId || !curRoom) return;
-    await updateDoc(doc(db, "rooms", curRoomId), { partnerSeat: !curRoom.partnerSeat });
+  stSettingsBtn.onclick = () => {
+    if (!curRoom) return;
+    setRoomTitle.value = curRoom.title || "EVERYONE";
+    setVideoToggle.checked = curRoom.videoEnabled ?? (curRoom.mode === "video");
+    setPartnerToggle.checked = Boolean(curRoom.partnerSeat);
+    setLockToggle.checked = Boolean(curRoom.locked);
+    roomSettingsModal.classList.add("open");
+  };
+  saveRoomSettingsBtn.onclick = async () => {
+    if (!curRoomId) return;
+    const videoEnabled = setVideoToggle.checked;
+    await updateDoc(doc(db, "rooms", curRoomId), { title: setRoomTitle.value.trim() || "EVERYONE", videoEnabled, mode: videoEnabled ? "video" : "normal", partnerSeat: setPartnerToggle.checked, locked: setLockToggle.checked });
+    closeModals();
   };
 
   function drawSeats(seats) {
@@ -647,38 +517,35 @@
     seats.forEach((seat, i) => {
       const slot = document.createElement("div");
       slot.className = "seat-slot" + (seat.locked ? " locked" : seat.muted ? " muted" : seat.user ? " taken" : "");
-      const inner = seat.locked ? "🔒" : seat.avatar ? `<img src="${seat.avatar}" />` : (seat.user ? esc(seat.user[0].toUpperCase()) : `+${i+1}`);
-      slot.innerHTML = `<div class="seat-ring">${inner}</div><div class="seat-lbl">${seat.locked ? `Locked ${i+1}` : seat.user ? `${seat.muted?"🔇":""}${esc(seat.user)}` : `Seat ${i+1}`}</div>`;
-      slot.onclick = () => openSeatModal(i);
-      box.appendChild(slot);
+      const av = seat.avatar || (seat.key === getMyKey() ? avatarData : "");
+      const inner = seat.locked ? "🔒" : av ? `<img src="${av}" alt="p" />` : (seat.user ? esc(seat.user[0].toUpperCase()) : `+${i+1}`);
+      const badge = curRoom?.partnerSeat && i === 0 ? `<span class="seat-badge">P</span>` : "";
+      slot.innerHTML = `<div class="seat-ring">${inner}${badge}</div><div class="seat-lbl">${seat.locked ? `Locked ${i+1}` : seat.user ? `${seat.muted?"🔇":""}${esc(seat.user)}` : `Seat ${i+1}`}</div>`;
+      slot.onclick = () => openSeatModal(i); box.appendChild(slot);
     });
   }
 
   function openSeatModal(i) {
     curSeatIdx = i;
     const seat = (curRoom?.seats || [])[i] || {};
-    seatModalTitle.textContent = `Seat ${i+1}`;
-    seatUserCard.textContent = seat.user ? `User: ${seat.user} (ID: ${seat.numId || "-"}) ${seat.muted ? "• Muted" : ""}` : seat.locked ? "Locked" : "Empty";
+    const av = seat.avatar || (seat.key === getMyKey() ? avatarData : "");
+    seatModalTitle.textContent = `Seat ${i+1} Profile & Controls`;
+    seatProfileAv.innerHTML = seat.locked ? "🔒" : av ? `<img src="${av}" alt="p" />` : (seat.user ? esc(seat.user[0].toUpperCase()) : `+${i+1}`);
+    seatProfileName.textContent = seat.locked ? `Locked ${i+1}` : (seat.user || `Seat ${i+1}`);
+    seatProfileMeta.textContent = seat.user ? `ID: ${seat.numId || "-"} ${seat.muted ? "• Muted" : "• Active"}` : seat.locked ? "Seat is locked" : "Empty seat";
     seatReqBtn.classList.toggle("hidden", !seat.key || seat.key === getMyKey());
     seatModal.classList.add("open");
   }
 
-  seatTakeBtn.onclick = async () => {
-    const seats = [...curRoom.seats], s = seats[curSeatIdx], me = getMyName(), mk = getMyKey();
-    if (s.locked) return openInfoModal("Seat", "Seat is locked.");
-    seats[curSeatIdx] = s.key === mk ? { user:null, key:null, numId:null, avatar:"", muted:false, locked:false }
-      : { user:me, key:mk, numId:myNumId, avatar:avatarData.length<180000?avatarData:"", muted:false, locked:false };
-    await updateDoc(doc(db, "rooms", curRoomId), { seats }); closeModals();
-  };
+  seatTakeBtn.onclick = async () => { const seats = [...curRoom.seats], s = seats[curSeatIdx], me = getMyName(), mk = getMyKey(); if (s.locked) return openInfoModal("Seat", "Seat is locked."); seats[curSeatIdx] = s.key === mk ? { user:null, key:null, numId:null, avatar:"", muted:false, locked:false } : { user:me, key:mk, numId:myNumId, avatar:avatarData.length<180000?avatarData:"", muted:false, locked:false }; await updateDoc(doc(db, "rooms", curRoomId), { seats }); closeModals(); };
   seatMuteBtn.onclick = async () => { const seats = [...curRoom.seats]; seats[curSeatIdx] = { ...seats[curSeatIdx], muted: !seats[curSeatIdx].muted }; await updateDoc(doc(db, "rooms", curRoomId), { seats }); closeModals(); };
   seatKickBtn.onclick = async () => { const seats = [...curRoom.seats]; seats[curSeatIdx] = { user:null, key:null, numId:null, avatar:"", muted:false, locked:false }; await updateDoc(doc(db, "rooms", curRoomId), { seats }); closeModals(); };
   seatLockBtn.onclick = async () => { const seats = [...curRoom.seats], nextLock = !seats[curSeatIdx].locked; seats[curSeatIdx] = { user:null, key:null, numId:null, avatar:"", muted:false, locked:nextLock }; await updateDoc(doc(db, "rooms", curRoomId), { seats }); closeModals(); };
   seatReqBtn.onclick = async () => { const s = curRoom.seats[curSeatIdx]; if (s?.key) await sendFriendRequest(s.key, s.user, s.numId || "-"); closeModals(); };
 
-  stMode.onclick = async () => { if (!curRoom) return; const m = ["normal","auction","video","games"]; await updateDoc(doc(db, "rooms", curRoomId), { mode: m[(m.indexOf(curRoom.mode)+1)%m.length] }); };
   stMusic.onclick = () => musicBox.classList.toggle("hidden");
   songAdd.onclick = () => { if (!songInput.value.trim()) return; songs.push(songInput.value.trim()); songInput.value = ""; songList.innerHTML = songs.map((s,i)=>`<div>${i+1}. ${esc(s)}</div>`).join(""); };
-  ytPlay.onclick = async () => { const q = ytInput.value.trim(); ytSearchLink.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(q || "drama")}`; await updateDoc(doc(db, "rooms", curRoomId), { ytUrl: q, mode: "video" }); };
+  ytPlay.onclick = async () => { const q = ytInput.value.trim(); ytSearchLink.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(q || "drama")}`; await updateDoc(doc(db, "rooms", curRoomId), { ytUrl: q, videoEnabled: true, mode: "video" }); };
   stMic.onclick = async () => { if (!micStream) micStream = await navigator.mediaDevices.getUserMedia({ audio: true }); micOn = !micOn; micStream.getAudioTracks().forEach(t => t.enabled = micOn); stMic.textContent = micOn ? "Mic ON" : "Mic OFF"; };
   window.sendRChat = async (t) => { if (curRoomId && t) await addDoc(collection(db, "rooms", curRoomId, "messages"), { sender: getMyName(), text: t, createdAt: serverTimestamp() }); };
   window.sendGift = async (lbl, cost) => { if (coins < cost) return openInfoModal("Gift", "Not enough coins."); coins -= cost; paintCoins(); await sendRChat(`sent ${lbl} (-${cost})`); };
@@ -690,13 +557,7 @@
   mUpload.onclick = () => { const f = mFile.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { moments.unshift({ type: f.type, url: rd.result }); localStorage.setItem("abr_mo", JSON.stringify(moments.slice(0,9))); drawMoments(); }; rd.readAsDataURL(f); };
   function drawMoments() { mGrid.innerHTML = moments.map(m => m.type.startsWith("video") ? `<video src="${m.url}" controls></video>` : `<img src="${m.url}" alt="m" />`).join(""); }
   drawMoments();
-
-  vSave.onclick = () => {
-    const c = vCode.value.replace(/.*content=["']([^"']+)["'].*/i, "$1").trim();
-    let meta = document.querySelector('meta[name="google-site-verification"]');
-    if (!meta) { meta = document.createElement("meta"); meta.name = "google-site-verification"; document.head.appendChild(meta); }
-    meta.content = c; openInfoModal("Verification", "Meta tag updated.");
-  };
+  vSave.onclick = () => { const c = vCode.value.replace(/.*content=["']([^"']+)["'].*/i, "$1").trim(); let meta = document.querySelector('meta[name="google-site-verification"]'); if (!meta) { meta = document.createElement("meta"); meta.name = "google-site-verification"; document.head.appendChild(meta); } meta.content = c; openInfoModal("Verification", "Meta tag updated."); };
 
   function ytId(u) { const m = u.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : null; }
   function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
