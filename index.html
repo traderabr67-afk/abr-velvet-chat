@@ -1,230 +1,210 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ABR Hub</title>
-
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#100f1d;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- padding:20px;background:#1b1930;
- display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #34304c;
-}
-.logo{font-size:25px;font-weight:bold;color:#bd91ff}
-button{
- border:0;border-radius:12px;padding:12px;
- background:#9660ed;color:white;
- font-weight:bold;cursor:pointer;
-}
-input{
- width:100%;padding:14px;margin:7px 0;
- border-radius:10px;border:1px solid #45405d;
- background:#25223b;color:white;
-}
-.container{max-width:900px;margin:auto;padding:18px}
-.card{
- background:#211e35;padding:17px;
- border-radius:17px;margin:12px 0;
- border:1px solid #37314e;
-}
-.grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:12px;
-}
-.game{
- background:#292441;padding:20px 10px;
- text-align:center;border-radius:15px;
- cursor:pointer;
-}
-.game span{font-size:35px}
-.tabs{
- display:flex;justify-content:space-around;
- position:fixed;bottom:0;left:0;width:100%;
- background:#1c1930;padding:12px 3px;
- border-top:1px solid #39334e;
-}
-.tabs button{
- background:transparent;color:white;
- padding:9px 5px;font-size:12px;
-}
-.page{display:none;padding-bottom:90px}
-.page.active{display:block}
-#auth{max-width:420px;margin:50px auto;padding:20px}
-.small{color:#aaa;font-size:13px}
+:root{--bg:#100e1b;--panel:#201c32;--panel2:#2b2542;--line:#3b3454;--purple:#a879ff;--pink:#e58bda;--muted:#b9b2ca}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#1b172b;border-bottom:1px solid var(--line);padding:14px 17px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:24px;font-weight:900;color:#c49aff;letter-spacing:1px}.online{font-size:12px;color:#bdb3d2}
+main{max-width:760px;margin:auto;padding:16px 14px 90px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:13px 0}
+h1{font-size:24px;margin:5px 0 10px}h2{font-size:20px;margin:20px 0 12px}.muted{color:var(--muted);font-size:13px}
+button{background:linear-gradient(120deg,#8c58df,#bd73d6);color:white;border:0;border-radius:12px;padding:12px 15px;font-weight:700;cursor:pointer}
+button.secondary{background:#39304f}button.danger{background:#743a59}button:disabled{opacity:.5}
+input{width:100%;padding:13px;border-radius:11px;border:1px solid var(--line);background:#151222;color:white;margin:7px 0}
+.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row input{flex:1}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tile{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:18px 10px;text-align:center;min-height:105px;cursor:pointer}
+.tile .emoji{font-size:30px;display:block;margin-bottom:9px}.room{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#29233e;padding:13px;border-radius:13px;margin:9px 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#1b172b;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 2px calc(9px + env(safe-area-inset-bottom));z-index:8}
+nav button{background:transparent;padding:7px 5px;font-size:12px;color:#e9e2f4;line-height:1.5}
+.page{display:none}.page.active{display:block}
+#auth{max-width:430px;margin:55px auto;padding:15px}
+#feed{max-height:260px;overflow:auto;background:#151222;border-radius:12px;padding:10px}
+.msg{padding:7px;border-bottom:1px solid #302a43;font-size:13px;overflow-wrap:anywhere}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:13px;background:#08070d}
+.hidden{display:none!important}.notice{font-size:12px;color:#c9bddb;line-height:1.5}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
-
 <body>
+<header><div class="brand">ABR HUB</div><div class="online">● SOCIAL · GAMES · ROOMS</div></header>
 
-<header>
- <div class="logo">ABR HUB</div>
- <div>🟣 Online Gaming</div>
-</header>
-
-<section id="auth">
- <div class="card">
-  <h1>Welcome to ABR Hub</h1>
-  <p class="small">Login or create your account</p>
-
-  <input id="email" type="email" placeholder="Email address">
-  <input id="password" type="password" placeholder="Password">
-
-  <button style="width:100%" onclick="register()">Create Account</button>
-  <br><br>
-  <button style="width:100%;background:#51436f" onclick="login()">Login</button>
-  <p id="message" class="small"></p>
- </div>
+<section id="auth" class="panel">
+ <h1>Welcome to ABR Hub ✨</h1><p class="muted">Sign in to join your community</p>
+ <input id="email" type="email" placeholder="Email address" autocomplete="email">
+ <input id="password" type="password" placeholder="Password (at least 6 characters)" autocomplete="current-password">
+ <div class="row"><button style="flex:1" onclick="signIn()">Login</button><button class="secondary" style="flex:1" onclick="signUp()">Create account</button></div>
+ <p id="authMsg" class="notice"></p>
 </section>
 
-<main id="app" style="display:none">
-
- <section id="home" class="page active container">
-  <div class="card">
-   <h2>Welcome to ABR Hub 🎮</h2>
-   <p>Play, Connect and Enjoy!</p>
-   <p>🏆 Ranking　 🎁 Rewards　 👥 Friends</p>
-  </div>
-
-  <h2>Mini Games</h2>
+<main id="app" class="hidden">
+ <section id="home" class="page active">
+  <div class="panel"><h1>Welcome to ABR Hub 🎮</h1><div class="muted">Play · Connect · Watch Together</div><p>🏆 Ranking　 🎁 Rewards　 👥 Community</p></div>
+  <h2>Featured Games</h2>
   <div class="grid">
-   <div class="game" onclick="comingSoon()"><span>🎨</span><p>Paint Game</p></div>
-   <div class="game" onclick="comingSoon()"><span>✈️</span><p>Crazy Airlines</p></div>
-   <div class="game" onclick="comingSoon()"><span>🕵️</span><p>Who's the Spy</p></div>
-   <div class="game" onclick="comingSoon()"><span>🏃</span><p>Hide & Seek</p></div>
-   <div class="game" onclick="comingSoon()"><span>🍔</span><p>Food Rush</p></div>
-   <div class="game" onclick="comingSoon()"><span>⛽</span><p>Petrol Game</p></div>
+   <div class="tile" onclick="openGame()"><span class="emoji">⭕</span>Tic Tac Toe</div>
+   <div class="tile" onclick="openRooms()"><span class="emoji">🎤</span>Voice Rooms</div>
+   <div class="tile" onclick="openRooms()"><span class="emoji">📺</span>Watch Together</div>
+   <div class="tile" onclick="openRooms()"><span class="emoji">🕵️</span>Who's the Spy <small class="muted">Coming next</small></div>
+   <div class="tile" onclick="openRooms()"><span class="emoji">🎨</span>Paint Game <small class="muted">Coming next</small></div>
+   <div class="tile" onclick="openRooms()"><span class="emoji">🏃</span>Hide & Seek <small class="muted">Coming next</small></div>
   </div>
+  <h2>Live Rooms</h2><div id="homeRooms" class="panel"><p class="muted">Loading rooms…</p></div>
+ </section>
 
-  <h2>Voice Rooms</h2>
-  <div class="card">
-   🎤 Create your own room
-   <p class="small">Connect with other players.</p>
-   <button onclick="comingSoon()">Create Room</button>
+ <section id="rooms" class="page">
+  <h1>Live Rooms 🎙️</h1>
+  <div class="panel"><h2 style="margin-top:0">Create a room</h2>
+   <input id="roomName" maxlength="40" placeholder="Room name">
+   <button onclick="createRoom()">＋ Create Room</button>
+   <p class="notice">This creates a real shared room with live text chat and synced YouTube video. Live microphone audio is not enabled in this starter version.</p>
+  </div>
+  <h2>Discover Rooms</h2><div id="roomList" class="panel">Loading rooms…</div>
+ </section>
+
+ <section id="room" class="page">
+  <div class="row" style="justify-content:space-between"><h1 id="activeRoomName">Room</h1><button class="secondary" onclick="leaveRoom()">Leave</button></div>
+  <div class="panel"><div class="muted">Room members</div><div id="members">You</div></div>
+  <div class="panel"><h2 style="margin-top:0">Watch Together 📺</h2>
+   <input id="youtubeUrl" placeholder="Paste an embeddable YouTube video URL">
+   <button onclick="setVideo()">Share video</button>
+   <p class="notice">All room members see the shared video. Some videos disable embedding and may not play.</p>
+   <div id="playerWrap" class="hidden"><iframe id="player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+  </div>
+  <div class="panel"><h2 style="margin-top:0">Room Chat 💬</h2><div id="feed"></div>
+   <div class="row"><input id="chatText" placeholder="Write a message…" maxlength="500"><button onclick="sendMessage()">Send</button></div>
   </div>
  </section>
 
- <section id="discover" class="page container">
-  <h2>Discover 🔎</h2>
-  <div class="card">🌟 Popular Players</div>
-  <div class="card">🔥 Trending Rooms</div>
-  <div class="card">🎮 Gaming Community</div>
-  <div class="card">📸 Moments</div>
+ <section id="games" class="page">
+  <h1>Mini Games 🎮</h1><div class="panel"><h2>Tic Tac Toe</h2><p class="muted">A local two-player practice game on this device.</p><div id="board" class="grid"></div><p id="gameStatus">X's turn</p><button class="secondary" onclick="resetGame()">Restart game</button></div>
  </section>
 
- <section id="friends" class="page container">
-  <h2>Friends 👥</h2>
-  <div class="card">
-   <p>Find and connect with friends.</p>
-   <input placeholder="Search user">
-   <button onclick="comingSoon()">Search</button>
-  </div>
-  <div class="card">💬 Private Messages</div>
-  <div class="card">🟢 Online Friends</div>
- </section>
-
- <section id="profile" class="page container">
-  <h2>My Profile 👤</h2>
-  <div class="card">
-   <h1>👤</h1>
-   <h3 id="userEmail"></h3>
-   <p>ABR Hub Member</p>
-   <p>🏅 Badges　 🎁 Gifts　 ⭐ Level</p>
-  </div>
-  <div class="card">⚙️ Account Settings</div>
-  <button onclick="logout()">Logout</button>
- </section>
-
- <nav class="tabs">
-  <button onclick="showPage('home')">🏠<br>Home</button>
-  <button onclick="showPage('discover')">🔎<br>Discover</button>
-  <button onclick="showPage('friends')">👥<br>Friends</button>
-  <button onclick="showPage('profile')">👤<br>Profile</button>
- </nav>
-
+ <section id="friends" class="page"><h1>Friends 👥</h1><div class="panel"><p>Signed in as <b id="profileEmail"></b></p><p class="muted">Friend requests and private messaging will be added with the next database module.</p></div></section>
+ <section id="profile" class="page"><h1>My Profile 👤</h1><div class="panel"><p id="profileName"></p><p class="muted">ABR Hub Member</p><button class="danger" onclick="signOut()">Logout</button></div></section>
 </main>
+<nav id="nav" class="hidden">
+ <button onclick="showPage('home')">🏠<br>Home</button><button onclick="showPage('rooms')">🎙️<br>Rooms</button><button onclick="showPage('games')">🎮<br>Games</button><button onclick="showPage('friends')">👥<br>Friends</button><button onclick="showPage('profile')">👤<br>Profile</button>
+</nav>
 
 <script>
-// ABR HUB FIREBASE CONFIGURATION
-
-const firebaseConfig = {
- apiKey: "AIzaSyBvUNQgIs1oE6df-MgI8o1NcA6nDBNUAIE",
- authDomain: "abr-velvet-lounge.firebaseapp.com",
- projectId: "abr-velvet-lounge",
- storageBucket: "abr-velvet-lounge.firebasestorage.app",
- messagingSenderId: "935205644449",
- appId: "1:935205644449:web:241c17c05e7df88f3528e0",
- measurementId: "G-8G18R408FF"
+const firebaseConfig={
+ apiKey:"AIzaSyBvUNQgIs1oE6df-MgI8o1NcA6nDBNUAIE",
+ authDomain:"abr-velvet-lounge.firebaseapp.com",
+ projectId:"abr-velvet-lounge",
+ storageBucket:"abr-velvet-lounge.firebasestorage.app",
+ messagingSenderId:"935205644449",
+ appId:"1:935205644449:web:241c17c05e7df88f3528e0",
+ measurementId:"G-8G18R408FF"
 };
-
 firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-
-function register(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
-
- if(!email || !password){
-  message("Enter email and password");
-  return;
- }
-
- auth.createUserWithEmailAndPassword(email,password)
- .catch(e=>message(e.message));
+const auth=firebase.auth(), db=firebase.firestore();
+let currentUser=null, activeRoomId=null, roomUnsub=null, chatUnsub=null, roomData=null;
+const $=id=>document.getElementById(id);
+function say(id,t){$(id).textContent=t}
+function signUp(){
+ const e=$('email').value.trim(),p=$('password').value;
+ if(!e||p.length<6){say('authMsg','Enter a valid email and a password of at least 6 characters.');return}
+ auth.createUserWithEmailAndPassword(e,p).catch(x=>say('authMsg',x.message));
 }
-
-function login(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
-
- if(!email || !password){
-  message("Enter email and password");
-  return;
- }
-
- auth.signInWithEmailAndPassword(email,password)
- .catch(e=>message(e.message));
+function signIn(){
+ const e=$('email').value.trim(),p=$('password').value;
+ if(!e||!p){say('authMsg','Enter email and password.');return}
+ auth.signInWithEmailAndPassword(e,p).catch(x=>say('authMsg',x.message));
 }
-
-function logout(){
- auth.signOut();
-}
-
-auth.onAuthStateChanged(user=>{
- if(user){
-  document.getElementById("auth").style.display="none";
-  document.getElementById("app").style.display="block";
-  document.getElementById("userEmail").innerText=user.email;
- }else{
-  document.getElementById("auth").style.display="block";
-  document.getElementById("app").style.display="none";
- }
+function signOut(){auth.signOut()}
+auth.onAuthStateChanged(async u=>{
+ currentUser=u;
+ $('auth').classList.toggle('hidden',!!u);$('app').classList.toggle('hidden',!u);$('nav').classList.toggle('hidden',!u);
+ if(u){say('profileEmail',u.email||'ABR member');say('profileName',u.email||'ABR member');listenRooms();}
+ else{if(roomUnsub)roomUnsub();if(chatUnsub)chatUnsub();activeRoomId=null;}
 });
-
-function message(text){
- document.getElementById("message").innerText=text;
+function showPage(id){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ $(id).classList.add('active');
 }
-
-function showPage(page){
- document.querySelectorAll(".page").forEach(p=>{
-  p.classList.remove("active");
- });
- document.getElementById(page).classList.add("active");
+function openRooms(){showPage('rooms')}
+function openGame(){showPage('games');resetGame()}
+async function createRoom(){
+ if(!currentUser)return;
+ const name=$('roomName').value.trim();
+ if(!name){alert('Enter a room name first.');return}
+ try{
+  const ref=await db.collection('rooms').add({name,ownerId:currentUser.uid,ownerEmail:currentUser.email||'Member',createdAt:firebase.firestore.FieldValue.serverTimestamp(),youtubeId:null,memberCount:1});
+  $('roomName').value='';joinRoom(ref.id);
+ }catch(e){alert('Could not create room: '+e.message)}
 }
-
-function comingSoon(){
- alert("This ABR Hub feature is coming soon!");
+function listenRooms(){
+ db.collection('rooms').orderBy('createdAt','desc').limit(30).onSnapshot(s=>{
+  const rooms=s.docs.map(d=>({id:d.id,...d.data()}));
+  renderRooms(rooms);
+ },e=>{say('roomList','Room list error: '+e.message);});
+}
+function renderRooms(rooms){
+ const html=rooms.length?rooms.map(r=>`<div class="room"><div><b>${esc(r.name||'ABR Room')}</b><div class="muted">Host: ${esc(r.ownerEmail||'Member')}</div></div><button onclick="joinRoom('${r.id}')">Join</button></div>`).join(''):'<p class="muted">No rooms yet. Create the first room.</p>';
+ $('roomList').innerHTML=html;$('homeRooms').innerHTML=html;
+}
+async function joinRoom(id){
+ try{
+  if(roomUnsub)roomUnsub();if(chatUnsub)chatUnsub();
+  activeRoomId=id;
+  const ref=db.collection('rooms').doc(id);
+  const snap=await ref.get();if(!snap.exists){alert('This room no longer exists.');return}
+  roomData=snap.data();say('activeRoomName',roomData.name||'ABR Room');showPage('room');
+  roomUnsub=ref.onSnapshot(s=>{
+   if(!s.exists){alert('Room was closed.');leaveRoom();return}
+   roomData=s.data();say('activeRoomName',roomData.name||'ABR Room');
+   const vid=roomData.youtubeId;
+   if(vid){$('playerWrap').classList.remove('hidden');$('player').src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(vid)+'?rel=0';}
+   else{$('playerWrap').classList.add('hidden');$('player').src='';}
+  });
+  chatUnsub=ref.collection('messages').orderBy('createdAt','asc').limit(100).onSnapshot(s=>{
+   $('feed').innerHTML=s.docs.map(d=>{const m=d.data();return `<div class="msg"><b>${esc(m.email||'Member')}:</b> ${esc(m.text||'')}</div>`}).join('');
+   $('feed').scrollTop=$('feed').scrollHeight;
+  },e=>say('feed','Chat error: '+e.message));
+ }catch(e){alert('Could not join room: '+e.message)}
+}
+async function sendMessage(){
+ const text=$('chatText').value.trim();if(!text||!activeRoomId)return;
+ $('chatText').value='';
+ try{await db.collection('rooms').doc(activeRoomId).collection('messages').add({uid:currentUser.uid,email:currentUser.email||'Member',text,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}
+ catch(e){alert('Message not sent: '+e.message)}
+}
+function extractYoutube(v){
+ try{const u=new URL(v);let id='';
+ if(u.hostname.includes('youtu.be'))id=u.pathname.slice(1);
+ else if(u.hostname.includes('youtube.com')){if(u.pathname==='/watch')id=u.searchParams.get('v');else if(u.pathname.startsWith('/embed/'))id=u.pathname.split('/')[2];else if(u.pathname.startsWith('/shorts/'))id=u.pathname.split('/')[2];}
+ return id&&/^[A-Za-z0-9_-]{11}$/.test(id)?id:null;
+ }catch{return null}
+}
+async function setVideo(){
+ const id=extractYoutube($('youtubeUrl').value.trim());
+ if(!id){alert('Paste a valid YouTube video URL.');return}
+ try{await db.collection('rooms').doc(activeRoomId).update({youtubeId:id});$('youtubeUrl').value='';}
+ catch(e){alert('Could not share video: '+e.message)}
+}
+function leaveRoom(){
+ if(roomUnsub)roomUnsub();if(chatUnsub)chatUnsub();roomUnsub=null;chatUnsub=null;activeRoomId=null;$('player').src='';showPage('rooms');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+// Local practice Tic Tac Toe
+let board=Array(9).fill(''),turn='X',done=false;
+function resetGame(){board=Array(9).fill('');turn='X';done=false;drawBoard()}
+function drawBoard(){
+ $('board').innerHTML=board.map((v,i)=>`<button class="secondary" style="height:72px;font-size:25px" onclick="playCell(${i})">${v||'·'}</button>`).join('');
+ say('gameStatus',done?'Game over':turn+"'s turn");
+}
+function playCell(i){
+ if(done||board[i])return;board[i]=turn;
+ const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ const win=wins.some(a=>a.every(x=>board[x]===turn));
+ if(win){done=true;drawBoard();say('gameStatus',turn+' wins!');return}
+ if(board.every(Boolean)){done=true;drawBoard();say('gameStatus',"It's a draw!");return}
+ turn=turn==='X'?'O':'X';drawBoard();
 }
 </script>
-
-</body>
-</html>
+</body></html>
